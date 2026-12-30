@@ -1,0 +1,82 @@
+dialog.wide:has(#meters){width:min(1040px,97vw);max-height:95dvh}
+#meterJump{margin:0 0 12px}
+#content:has(#meters){padding:12px 22px 16px}
+#meters{font-size:13px;color:var(--body);font-variant-numeric:tabular-nums}
+#meters [hidden]{display:none!important}
+.mtLine,#mtKinds,#mtPorts,#mtTiming,#mtSpectral,#mtTop label{display:flex;align-items:center;gap:6px}
+.mtLine{justify-content:space-between;min-height:38px}
+#meters button,#meters select{font-size:13px;height:30px;padding:0 10px}
+#meters select{width:auto;background:white;border:1px solid var(--edge);border-radius:4px;appearance:auto}
+#mtTop{margin-bottom:9px;border-bottom:1px solid var(--line);padding-bottom:12px}
+#meters #mtKinds button{font-size:14px;height:34px}
+#meters button[aria-pressed=true]{background:#e8f2fe;color:#0056ab;font-weight:600}
+#mtGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#mtGrid>div{min-width:0}
+#mtGrid canvas{border:1px solid var(--line)}
+#mtMap{cursor:grab;touch-action:none}
+#mtPhysical .mtLine:nth-child(3),#mtTime,#mtBand{color:#50657e;font-size:12px}
+#mtMount,#mtNote,#mtSource{line-height:1.65;color:#506177;font-size:12px}
+#mtMount{margin-top:3px}
+#mtNote{padding:7px 0 10px}
+#mtNote b{color:#93430b}
+#mtPhysical b{font-size:14px;color:var(--ink)}
+#meters #mtReset{padding:0}
+#mtValues{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;color:#5a697b;font-size:12px;margin-top:3px}
+#mtValues strong{display:block;color:#183958;font-size:15px;white-space:nowrap;margin-top:2px}
+#mtReadControls{min-height:41px}
+#mtAdjust{background:#f3f7fb;padding:9px 12px;border-radius:4px;gap:14px}
+#mtValue{min-width:70px}
+#mtPower{border-left:1px solid var(--edge);color:var(--accent);padding-left:17px;min-width:132px}
+#mtLever{min-width:60px;flex:1;cursor:pointer;accent-color:var(--accent)}
+#mtSave{background:white;border:1px solid var(--edge)}
+#mtSource{padding-top:10px}
+#mtSource details{display:inline}
+#mtSource summary{color:var(--accent);display:inline-block;cursor:pointer}
+#mtSource summary:after{content:" ＋"}
+#mtSource details[open] summary:after{content:" −"}
+#mtSource a{color:var(--accent);white-space:nowrap}
+#mtDetails{padding:7px 0;line-height:1.85}
+@media(max-width:990px){
+ #mtKinds button span{display:none}
+ #mtGrid{gap:12px}
+ #mtTop{flex-wrap:wrap}
+ #mtAdjust{gap:4px}
+ #mtValue{min-width:52px}
+ #mtReadControls{flex-wrap:wrap}
+ #meters button,#meters select{padding-inline:6px}
+ #mtTime{white-space:normal}
+ #mtValues strong{font-size:13px}
+}
+@media(max-width:735px){
+ #content:has(#meters){padding:8px 12px 15px}
+ #mtGrid{grid-template-columns:1fr}
+ #mtPhysical{order:2}
+ #mtTop{justify-content:space-around}
+ #mtTop label{width:100%;justify-content:space-between}
+ #mtTop select{max-width:76%}
+ #mtPhysical canvas{max-width:355px;margin:auto}
+ #mtAdjust{flex-wrap:wrap;padding-inline:6px}
+ #mtLever{flex-basis:calc(100% - 182px)}
+ #mtUndo{order:3}
+ #mtPower{min-width:0;padding:0 6px;border:none}
+ #mtValues{gap:2px;font-size:11px}
+ #mtValues strong{font-size:12px}
+ #mtPorts,#mtTiming,#mtSpectral{gap:2px}
+ #mtSource details{display:block}
+ #meters button,#meters select{font-size:12px;padding-inline:5px}
+ #mtReadControls{gap:3px}
+}
+@media(max-width:500px){
+ header nav{gap:1px;padding:0;margin-inline:-6px}
+ header nav button{padding:0 1px;font-size:clamp(10px,3.42vw,13px)}
+}
+#mtTop label{white-space:nowrap}
+#mtLever{width:100%;min-height:22px}
+#mtValues strong{font-weight:600}
+@media(min-width:736px) and (max-height:790px){
+ #meters #mtGrid{max-width:min(895px,118vh);margin:auto}
+ #meters #mtTop{padding-bottom:7px;margin-bottom:3px}
+ #content:has(#meters){padding-block:7px}
+ dialog.wide:has(#meters) .dhead{padding-block:6px}
+ #meters #mtSource{padding-block:5px}
+}

@@ -1,0 +1,180 @@
+.benchHeader{gap:22px;padding-inline:21px}
+.benchHeader #home{padding:0;color:var(--ink)}
+.benchHeader .brand{letter-spacing:-.4px;font-size:20px}
+.benchHeader .brand svg{width:26px}
+.benchHeader nav{gap:12px;overflow:visible;flex:none}
+.benchHeader .actions{gap:8px}
+.benchHeader .actions button,.benchHeader nav button{height:33px;font-size:13px;border-radius:4px;gap:5px;padding-inline:11px}
+#sourceMode{display:flex;background:#f1f4f8;border:1px solid #dce4ed;border-radius:6px;padding:3px;gap:2px}
+#sourceMode button{height:28px;padding:0 14px;color:#485f76;border:1px solid transparent}
+#sourceMode [aria-pressed=true]{background:#fff;color:#075cb4;border-color:#cfdae7;font-weight:600;box-shadow:0 1px 2px #17314f0b}
+.benchHeader #sourceSetup{color:#36526e}
+#analysisToggle[aria-expanded=true],#sourceSetup[aria-expanded=true],.benchHeader #sourceSetup:hover{background:#eaf3fd;color:var(--accent)}
+#analysisPanel{position:fixed;z-index:46;min-width:212px;padding:5px 7px 8px;border:1px solid var(--edge);border-radius:7px;box-shadow:0 8px 28px #20385724;background:#fff}
+#analysisPanel b{font-size:12px;color:#566b82;font-weight:500;display:block;padding:8px 11px 4px}
+#analysisPanel button{font-size:13px;display:flex;justify-content:start;gap:10px;width:100%;height:35px}
+#analysisPanel #resultLinks{border-bottom:1px solid var(--line);padding-bottom:6px}
+#layoutMenu .toolsLinks{display:flex;justify-content:space-between;margin:6px -7px}
+#layoutMenu .toolsLinks button{color:var(--accent)}
+.beamEditor{--inset:18px}
+@media(min-width:821px){
+ main>aside.beamEditor{display:grid;grid-template-rows:auto minmax(155px,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:auto;scrollbar-gutter:stable}
+ .beamEditor #point,.beamEditor #metrics,.beamEditor #settings{padding:12px var(--inset)}
+ .beamEditor #metrics{background:#f8fafd;border-top:1px solid #cfdae7}
+ .beamEditor #point .line:first-child{height:27px}
+ .beamEditor h2{font-size:14px;gap:7px;letter-spacing:0}
+ .beamEditor #point h2 svg{color:var(--accent)}
+ .beamEditor #point #near{margin-left:auto}
+ .beamEditor #point #zero{margin-left:12px;font-size:12px}
+ .beamEditor #pulseBar{margin-top:9px;gap:12px}
+ .beamEditor #pulseBar>div{flex:1;display:grid;grid-template-columns:repeat(3,1fr);border-color:#cedaea;overflow:hidden}
+ .beamEditor #pulseBar button{height:29px;font-weight:500;font-size:12px;padding:0 3px;border-radius:0}
+ .beamEditor #pulseBar button[aria-pressed=true]{color:#064f9e;background:#e8f2ff;font-weight:650;box-shadow:inset 0 -2px #0963bf}
+ .beamEditor .pointGrid{grid-template-columns:min(40%,142px) minmax(0,1fr);margin:13px 0 8px;gap:16px}
+ .beamEditor .field{height:29px;min-width:97px;justify-content:flex-end;box-shadow:none;border-color:#c9d6e4;border-radius:4px}
+ .beamEditor .field:focus-within{border-color:#4583c4;box-shadow:0 0 0 2px #0d68ba16}
+ .beamEditor .field input,.beamEditor #axes .field input{font:500 14px/1.25 Arial;flex:1;width:54px;min-width:48px}
+ .beamEditor .field span{font-size:11px;color:#4b6077;min-width:31px}
+ .beamEditor .slider input[type=range]{height:19px;margin:0}
+ .beamEditor .slider input[type=range]::-webkit-slider-thumb{height:12px;width:12px;background:white;border:3px solid #1266bc;box-shadow:0 0 0 1px #0d5daa18}
+ .beamEditor #controls .slider{display:grid;grid-template-columns:minmax(100px,1.25fr) minmax(63px,1fr) 100px;gap:10px;align-items:center;margin:0;min-height:40px}
+ .beamEditor #controls .sliderTop{display:contents}
+ .beamEditor #controls .sliderTop label{font-size:12px;line-height:1.35}
+ .beamEditor #controls .field{grid-column:3;grid-row:1}
+ .beamEditor #controls .slider>input{grid-column:2;grid-row:1}
+ .beamEditor #controls .slider:hover:not(:focus-within){background:#f6f9fd}
+ .beamEditor #settings{padding-block:8px 0}
+ .beamEditor #settings .select{margin:7px 0}
+ .beamEditor #scrollFields{margin:0 -10px 0 -4px;padding:2px 8px 8px 4px;scrollbar-gutter:stable}
+ .beamEditor #results{margin-top:4px}
+ .beamEditor .metric{min-height:29px;font-size:12.5px}
+ .beamEditor .columnNames{min-height:23px;font-size:11.5px}
+ .beamEditor .metric .value{font-size:14px}
+ .beamEditor #metrics .readLine{margin-top:4px;min-height:20px}
+ .beamEditor #point .aimHelp{height:22px}
+ .beamEditor #metrics h2{font-weight:600}
+ .beamEditor #readout{font-size:12px}
+ .beamEditor #fuQuick{margin:0}
+}
+#editTabs{display:none}
+.focusUp #editTabs{display:flex;gap:19px;height:36px;align-items:center;flex:none;border-bottom:1px solid var(--line);margin-bottom:6px}
+#editTabs button{height:100%;padding:0 2px;border-radius:0;font-size:13px}
+#editTabs button[aria-pressed=true]{color:#075cb4;font-weight:600;box-shadow:inset 0 -2px #1265b9}
+.focusUp #settings>.line:first-of-type h2,.focusUp #settings>div.line h2,.focusUp .beamEditor #pointDetails,.focusUp #scrollFields>.line:last-child,.focusUp #fuQuick>span{display:none}
+.focusUp #settings>.line{justify-content:space-between;height:25px}
+.focusUp #fuQuick{justify-content:flex-end;gap:9px}
+.focusUp [data-editor=optics] #linkRow,.focusUp [data-editor=optics] #controls .timedParam,.focusUp [data-editor=timing] #controls .slider:not(.timedParam),.focusUp [data-editor=timing] #fuQuick{display:none}
+@media(max-height:800px) and (min-width:821px){
+ .beamEditor .pointGrid{grid-template-columns:110px minmax(0,1fr);margin-block:8px 4px}
+ .beamEditor #point,.beamEditor #metrics{padding-block:7px}
+ .beamEditor #settings{padding-top:2px}
+ .beamEditor #pulseBar{margin-top:4px}
+ .beamEditor .metric{min-height:23px}
+ .beamEditor #controls .slider{min-height:36px}
+ .beamEditor #editTabs{height:31px;margin-bottom:4px}
+}
+@media(max-width:1199px){
+ .benchHeader{gap:12px;padding-inline:14px}
+ .benchHeader nav,.benchHeader .actions{gap:4px}
+ .benchHeader .actions button,.benchHeader nav button,#sourceMode button{padding-inline:7px;font-size:12px}
+ .benchHeader #reset span{display:none}
+}
+.benchHeader #sourceSetup{min-width:89px}
+.benchHeader #home:hover{background:var(--hover)}
+.benchHeader #analysisToggle{color:var(--body)}
+.benchHeader #scenarios{width:148px;justify-content:space-between}
+.benchHeader #scenario{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.beamEditor #controls .slider>input{min-width:0}
+.beamEditor input[type=checkbox]{accent-color:var(--accent)}
+.beamEditor #point .line:first-child h2{min-width:84px}
+.beamEditor #settings .error:not(:empty){margin:3px 0}
+#scrollFields #linkRow{margin:5px 0 6px}
+.benchHeader .brand{display:flex}
+@media(max-width:1300px){
+ .benchHeader #scenarios{width:123px}
+ .benchHeader{gap:14px}
+ .beamEditor{--inset:14px}
+ .beamEditor #controls .slider{gap:7px;grid-template-columns:minmax(88px,1.3fr) minmax(41px,1fr) 98px}
+}
+@media(min-width:821px) and (max-width:1110px){
+ .benchHeader .actions button,.benchHeader nav button,#sourceMode button{padding-inline:5px}
+ .benchHeader .brand{font-size:16px;gap:4px}
+ .benchHeader{padding-inline:10px;gap:8px}
+ .benchHeader #scenarios{width:94px}
+ .benchHeader #sourceSetup{min-width:0}
+}
+.benchHeader #scenarios{width:166px}
+.benchHeader #scenario{font-size:12.5px}
+.beamEditor #axes .field input,.beamEditor .field input{font-variant-numeric:tabular-nums}
+@media(max-width:1250px){.benchHeader #scenarios{width:132px}}
+@media(min-width:821px) and (max-width:1000px){
+ .benchHeader #reset span,.benchHeader #layoutToggle>svg:first-child,.benchHeader #export svg{display:none}
+ .benchHeader #scenarios{width:87px}
+}
+@media(max-width:820px){
+ .benchHeader #home{grid-column:1;grid-row:1}
+ .benchHeader .actions{flex-wrap:wrap;justify-content:flex-end;gap:2px}
+ .benchHeader nav{grid-row:2;grid-column:1/-1;flex-wrap:wrap}
+ #sourceMode button,.benchHeader nav button{padding:0 4px}
+ .benchHeader #scenarios{width:94px}
+ .benchHeader #analysisToggle,.benchHeader #layoutToggle{font-size:11px;height:27px}
+ .benchHeader .actions{grid-column:2;max-width:calc(100vw - 119px)}
+ .benchHeader .brand{font-size:16px}
+}
+@media(min-width:1200px) and (max-width:1370px){
+ .timeView article:not(.sideDocked) .scene:not(.big) #fuCameraBar{top:16px;left:46%}
+ .timeView article:not(.sideDocked) #fuCameraBar #fuViews button{padding-inline:8px;font-size:11.5px}
+ .timeView article:not(.sideDocked) #fuTargetLock kbd{display:none}
+ .timeView article:not(.sideDocked) #shotStamp{top:77px}
+}
+.focusUp [data-editor=timing] #localReset{font-size:12px}
+#settings .line .link:disabled{opacity:.52}
+/* Keep navigation quiet. The blue primary action belongs to transport. */
+@media (min-width:821px) {
+ .benchHeader .actions #export{background:white;color:#24527d;border:1px solid var(--edge);font-weight:500}
+ .benchHeader .actions #export:hover{background:var(--hover);color:var(--accent)}
+ .benchHeader :is(#analysisToggle,#layoutToggle){border:1px solid transparent}
+ .benchHeader :is(#analysisToggle,#layoutToggle):hover,.benchHeader :is(#analysisToggle,#layoutToggle)[aria-expanded=true]{background:var(--hover);color:var(--accent)}
+ .benchHeader #scenarios{background:#f8fafd;border-color:var(--line)}
+ .benchHeader #mini{box-shadow:none}
+ .benchHeader #topContext #mini #clockOpen{font-variant-numeric:tabular-nums}
+ #sections button[aria-pressed=true]{color:#075fb8}
+ #switches #modes{background:#f4f7fa;border:1px solid var(--line);border-radius:5px;padding:2px;gap:2px}
+ #switches #modes button{height:25px;background:transparent;border:1px solid transparent;border-radius:3px;color:#53657c}
+ #switches #modes button:hover{background:#e6edf5}
+ #switches #modes button[aria-pressed=true]{background:white;border-color:#d3deea;color:#145891;font-weight:600}
+ .timeView .scene:not(.big) #view{width:151px;justify-content:flex-start}
+ .timeView .scene:not(.big) #view svg:last-child{margin-left:auto}
+ .timeView .scene:not(.big) .sceneTop>div:first-child{align-self:flex-start}
+ .timeView .scene:not(.big) .sceneTop .tools,.timeView .scene:not(.big) #fuCameraBar #fuViews{background:#fffffff5;box-shadow:0 1px 3px #1d3e6507}
+ .timeView #fuViews button#timeModeOpen svg{display:none}
+}
+#quickPair{display:flex;align-items:center;gap:3px;margin-left:auto}
+#quickPair button{padding:0 6px;height:25px;gap:4px;font-size:12px;border:1px solid var(--line);background:#fff;color:#24527d}
+#quickPair button:hover:not(:disabled),#quickPair #quickA[aria-pressed=true]{color:var(--accent);background:#eaf3ff;border-color:#c7dcef}
+#quickPair svg{width:13px}
+.receiving #quickPair{display:none}
+.beamEditor .slider.different .field{border-color:#8cb2d8;background:#f4f9ff;box-shadow:inset 2px 0 #1664ac}
+.beamEditor .slider.different .field input{color:#095dab}
+.beamEditor #metrics>.line:first-child{gap:6px;white-space:nowrap}
+.beamEditor #metrics .line #details{padding-inline:0;margin-left:4px}
+.beamEditor #metrics>.line:first-child h2{margin-right:auto}
+.beamEditor .metric{font-variant-numeric:tabular-nums}
+.beamEditor #metrics .metric .same{color:#5e748c}
+.beamEditor #settings #fuQuick{margin:0;gap:8px}
+.focusUp #settings .line:has(#localReset){height:29px;margin:0 0 3px;gap:6px}
+.focusUp #settings .line:has(#localReset) button{font-size:12px;padding-inline:1px}
+.focusUp #settings .line:has(#localReset) #sourceSwitch{font-size:12px}
+@media(min-width:821px) and (max-width:1310px){
+ .beamEditor #quickPair button{padding-inline:4px}
+ .beamEditor #quickPair svg{display:none}
+ .beamEditor #metrics .line #details{font-size:12px}
+}
+@media(min-width:1150px) and (max-height:750px){
+ .focusUp .beamEditor #controls .slider{min-height:32px}
+ .focusUp .beamEditor #scrollFields{padding-block:0}
+ .focusUp .beamEditor #settings .line:has(#localReset){height:26px;margin:0}
+}
+.scene[data-view="9"] .compat{top:auto;bottom:3px;right:24px;font-size:10px}
+.scene[data-view="9"] .legend{font-variant-numeric:tabular-nums;font-size:12px}
+@media(max-width:1199px){.scene[data-view="9"] .legend{font-size:10.5px}}

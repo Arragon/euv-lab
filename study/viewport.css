@@ -1,0 +1,222 @@
+/* Windowed object-space views share tokens and move handles with measurement panels. */
+#layoutMenu{width:366px;padding:13px 15px 8px}
+#layoutMenu .wmSection{margin-top:12px;font-weight:550;color:#364d66}
+#camCount{color:#667c95;float:right;font-size:12px;font-weight:400}
+#layoutMenu #triad{margin-top:9px;width:100%;height:39px;border:1px solid #bad3ee;background:#f0f6fd;color:#094e99;gap:8px;font-weight:600}
+#layoutMenu #triad span{margin-left:auto;font-size:12px;font-weight:400;color:#325c87}
+#layoutMenu #triad:hover{background:#dfedfc}
+#layoutMenu .wmCameras button{padding-inline:3px;white-space:nowrap;gap:3px}
+#layoutMenu .wmCameras button:disabled{opacity:.48}
+#layoutMenu .wmOpen,#layoutMenu .wmTools{margin-top:6px}
+#layoutMenu .wmTools button{height:52px;gap:3px}
+#layoutMenu .wmTools svg{width:19px;height:19px}
+#camList{display:flex;gap:4px;flex-wrap:wrap}
+#layoutMenu #camList button{height:24px;margin-top:6px;color:#174f8b;font-size:12px;background:#eef4fb}
+#layoutMenu #camList button:hover{background:#dfedfb}
+#layoutMenu #layoutStatus{margin-bottom:6px}
+#layoutMenu #myLayouts{max-height:104px}
+#layoutMenu #myLayouts>div{padding-block:1px}
+#popScene{display:none}
+.timeView .scene:not(.big) .tools #popScene{display:inline-flex;gap:4px;align-items:center;width:auto;font-size:12px;padding-inline:7px}
+.scene.sideDocked #popScene span{display:none}
+.scene.stageCovered{visibility:hidden}
+#winLayer .viewWin{grid-template-rows:34px minmax(0,1fr)}
+.viewWin[data-place=stage].hasBelow [data-edge=s],.viewWin[data-place=stage].hasRight [data-edge=e]{display:block}
+.viewWin[data-place=stage] [data-edge=s]:after,.viewWin[data-place=stage] [data-edge=e]:after{content:'';position:absolute;background:#97aec5;border-radius:2px}
+.viewWin[data-place=stage] [data-edge=s]:after{height:3px;width:40px;top:4px;left:calc(50% - 20px)}
+.viewWin[data-place=stage] [data-edge=e]:after{height:40px;width:3px;top:calc(50% - 20px);left:4px}
+.viewWin .winPositions button{width:47px;height:44px}
+.viewWin .winBody{padding:0;display:grid;grid-template-rows:36px minmax(0,1fr);min-height:0;min-width:0;overflow:hidden}
+.camBar,.camTools,.camOptions label,.camOptions button{display:flex;align-items:center;gap:4px}
+.camBar{border-bottom:1px solid #e1e8f0;padding:0 7px;gap:5px;background:#fff}
+.camBar select,.camOptions select{color:#163a5d;font-weight:550;appearance:auto;border:1px solid #bdcddd;border-radius:4px;padding:2px 4px;background:#fff;height:25px;cursor:pointer;font-size:12px}
+.camBar select{width:100px}
+.camBar button,.camTools button,.camOptions button{padding:0 6px;height:25px;min-width:25px;color:#335578;font-size:12px}
+.camBar button:hover,.camTools button:hover,.camOptions button:hover{background:#eaf3fd}
+.camBar [aria-pressed=true],.camBar [aria-expanded=true]{color:#005fbc;background:#e9f3ff}
+.camAxes,.camLock{display:flex;margin-right:auto;font:550 12px Arial}
+.camAxes button{font-weight:600;font-size:12px}
+.camAxes [data-cam=x]{color:#b13535}
+.camAxes [data-cam=y]{color:#09725f}
+.camAxes [data-cam=z]{color:#155cb4}
+.camLock{color:#47647e;font-size:11px}
+.camFixed .camAxes,.camFixed .freeOpt,.viewBody:not(.camFixed) .camLock{display:none}
+.camBar button[data-cam=light]{margin-left:auto}
+.cameraSurface{position:relative;background:linear-gradient(#f4f8fd,#fff 65%,#f4f8fd);overflow:hidden;isolation:isolate}
+.cameraSurface canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;outline-offset:-2px}
+.cameraSurface canvas:active{cursor:grabbing}
+.camFixed canvas{cursor:move}
+.camTools{position:absolute;bottom:7px;right:7px;gap:0;border-radius:4px;border:1px solid #c6d3e0;background:#fffffff5}
+.camTools button{padding-inline:3px}
+.camTools button[data-cam=zoom]{min-width:42px;font-size:11px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.camTools button[data-cam=reset]{border-radius:0;border-left:1px solid #d7e0e9}
+.camScale{position:absolute;right:9px;top:8px;pointer-events:none;display:grid;justify-items:center;color:#344d68;background:#ffffffce;font:11px Arial;padding:2px 3px}
+.camScale i{height:4px;border:solid #455f79;border-width:0 1px 1px}
+.camOptions{position:absolute;top:3px;right:5px;display:grid;padding:5px 9px;border:1px solid #c4d3e3;border-radius:5px;background:#fff;box-shadow:0 3px 12px #26466721;min-width:148px;color:#304d6a;max-height:calc(100% - 7px);overflow:auto}
+.camOptions label,.camOptions button{padding:3px 2px;min-height:27px;font-size:12px;gap:6px}
+.camOptions select{margin-left:auto;width:66px}
+.camOptions input{margin:0}
+.camOptions button{margin-top:4px;border-top:1px solid var(--line);color:#075db5}
+.viewWin .winMove time{font-size:11px}
+.viewWin .winMove b{font-size:13px}
+@container instrument (max-width:335px){
+ .viewWin .winMove time{font-size:10px}
+ .camBar{gap:2px;padding-inline:4px}
+ .camBar select{width:88px}
+ .camBar button{min-width:22px;padding-inline:3px}
+ .viewWin .winPositions button{width:41px}
+}
+@container instrument (max-width:274px){
+ .viewWin .winMove time{display:none}
+ .camBar select{width:84px}
+ .camLock{font-size:10px}
+ .viewWin .winPositions{flex-wrap:wrap;left:4px}
+}
+@container instrument (max-height:245px){
+ #winLayer .viewWin .winBody{grid-template-rows:31px minmax(0,1fr)}
+ .camOptions{grid-template-columns:1fr 1fr;max-width:calc(100% - 10px);gap:3px}
+ .camOptions button{margin:0;border:none}
+ .camScale{top:4px;right:4px}
+ .camTools{bottom:4px;right:4px}
+}
+@media(max-width:1160px){#popScene span{display:none}}
+@media(max-width:820px){.timeView .scene:not(.big) .tools #popScene{display:none}}
+
+.camOptions label{margin:0}
+@container instrument (min-width:245px){
+ .viewWin .winMove time{display:block;font-size:10.5px}
+ .viewWin .winMove:has(time){gap:4px}
+}
+@container instrument (max-width:290px){
+ .viewWin .winMove b{font-size:12px}
+ .viewWin .winBar{padding-inline:4px}
+ .viewWin .winMove time{font-size:10px}
+ .viewWin .winBar button{width:23px}
+}
+@container instrument (max-height:280px){
+ .camFixed .camLock{display:none}
+ .camFixed .camTools{top:5px;bottom:auto}
+ .camFixed .camScale{top:auto;bottom:3px;right:auto;left:4px}
+ .camFixed .camOptions{z-index:2}
+}
+@container instrument (min-height:420px) and (max-width:510px){
+ .winBody .miCaption{line-height:1.2}
+ .winBody .miCaption button{height:19px;min-height:0}
+}
+/* Leave room for the extra window button at intermediate desktop widths. */
+@container fu (min-width:761px) and (max-width:975px){
+ .timeView .scene:not(.big) #fuCameraBar{top:61px}
+ .timeView .scene:not(.big) #shotStamp{top:98px}
+}
+@media (min-width:821px) and (max-width:1299px){
+ .timeView #popScene span{display:none}
+}
+@container instrument (max-height:173px){
+ #winLayer .viewWin .winBody{grid-template-rows:29px minmax(0,1fr)}
+ .viewWin .winMove{gap:2px}
+ .viewWin .camScale{top:3px;bottom:auto;left:3px;right:auto}
+ .viewWin .camTools{bottom:3px;top:auto}
+}
+
+/* Chamber inset. Keep the primary chamber and all metrology rows visible. */
+#shotLayers{justify-content:space-between;padding:4px 1px 6px}
+#shotLayers[hidden]{display:none}
+#shotLayers label{font-size:12px}
+body:has(.targetOpen .scene.big) #winLayer{visibility:hidden}
+.scene[data-view="9"]:not(.big){container:chamber / inline-size}
+@container chamber (max-width:875px){
+ #lifeMarks>div{display:none}
+ .sceneTop,.sceneBottom{left:12px;right:12px}
+ .sceneTop .tools #zoomChamber{width:auto;padding:0 7px}
+ .sceneTop .tools button{padding-inline:5px}
+ .scene[data-view="9"] .sceneBottom .legend{position:absolute;bottom:0;left:0;display:block;background:#ffffffea;font-size:11px;line-height:17px;padding:0 2px}
+ .sceneBottom{justify-content:flex-end}
+ .scene[data-view="9"] #ruler{bottom:56px;right:14px}
+}
+@container chamber (max-width:670px){
+ .scene[data-view="9"] .key{width:93px;padding:3px;height:36px;font-size:11px}
+ .scene[data-view="9"] .key span,.scene[data-view="9"] .key small{font-size:11px}
+ .scene[data-view="9"] .compat{display:none}
+ .sceneTop .hint{font-size:11px}
+ .scene[data-view="9"] #ruler{display:none}
+}
+#winLayer .viewWin .targetBody{grid-template-rows:34px minmax(0,1fr) auto}
+.targetBody .camBar{gap:10px;padding-inline:10px}
+.targetBody .camBar label{display:flex;align-items:center;gap:5px;color:#274462;cursor:pointer;white-space:nowrap}
+.targetBody .camBar input{margin:0;height:14px;width:14px;accent-color:#0965bd;cursor:pointer}
+.targetBody .camBar label:has(:disabled){color:#798da4}
+.targetBody .camAxes{margin-left:auto;gap:0}
+.targetBody .camBar button[data-cam=light]{margin-left:0}
+.targetBody .cameraSurface{background:linear-gradient(170deg,#f4f8fd,#fdfefe 60%,#f3f8fc)}
+.targetBody .camScale{background:transparent}
+.winMove .targetKey{display:flex;align-items:center;margin-left:6px;gap:8px;font-size:11px;color:#455d74}
+.winMove .targetKey span{display:inline}
+.targetKey[hidden]{display:none}
+.targetTable{background:white;border-top:1px solid #d7e2ed;position:relative;padding:0 6px 4px;font-size:12px;line-height:1.2}
+.targetHead,.targetRow{display:grid;grid-template-columns:47px minmax(0,1fr) 15% 14% 15%;align-items:center;text-align:right;width:100%;white-space:nowrap;gap:2px;padding:0 6px;min-height:24px}
+.targetHead{font-size:11px;color:#4f6680;min-height:25px}
+.targetHead button{justify-content:center;color:#075fb8;font-size:11.5px;min-height:22px;padding:0}
+.targetHead button:hover{background:#e8f3ff}
+.targetHead span:first-child{text-align:left}
+.targetRow{color:#243f5c;font:12px var(--font-num);border-top:1px solid #e7edf4;border-radius:0}
+.targetRow .posXYZ{display:flex;align-items:center;justify-content:center;text-align:right;gap:3px}
+.targetRow .posXYZ span{flex:1;min-width:0}
+.targetRow b{font:600 12px Arial;text-align:left;color:var(--pulse)}
+.targetRow b:before{content:'';display:inline-block;vertical-align:1px;width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1.5px solid currentColor;margin-right:6px}
+.targetRow[data-impact=rp] b:before{border-radius:0;transform:rotate(45deg)}
+.targetRow[data-inside=in] b:before{background:currentColor}
+.targetRow:disabled b{color:#7a8da1}
+.targetRow:disabled b:before{border-color:transparent}
+.targetRow:not(:disabled):hover{background:#edf5fc}
+.targetRow[aria-pressed=true]{background:color-mix(in srgb,var(--pulse) 7%,white);box-shadow:inset 2px 0 var(--pulse)}
+.targetTable.sourceOnly :is(.targetHead,.targetRow){visibility:hidden}
+.targetEmpty{position:absolute;inset:0;display:grid;place-items:center;color:#526981;font-size:12px}
+.targetEmpty[hidden]{display:none}
+@container instrument (max-width:403px){
+ .targetBody .camBar{gap:6px;padding-inline:6px}
+ .targetTable{padding-inline:3px;font-size:11px}
+ .targetHead,.targetRow{grid-template-columns:37px minmax(0,1fr) 15% 12% 15%;padding-inline:4px;gap:1px;font-size:11px}
+ .targetRow b{font-size:11px}
+}
+@container instrument (max-height:355px){
+ #winLayer .viewWin .targetBody{grid-template-rows:30px minmax(0,1fr) auto}
+ .targetHead,.targetRow{min-height:20px;font-size:11px}
+ .targetTable{padding-bottom:1px}
+ .winMove .targetKey{gap:5px;margin-left:2px}
+}
+@container instrument (max-height:278px){
+ .targetHead,.targetRow{min-height:18px;line-height:16px}
+ .targetHead button{min-height:18px}
+ .targetBody .camTools{bottom:4px;right:4px}
+ .targetBody .camScale{top:3px}
+}
+.winBody.targetBody .targetRow,.winBody.targetBody .targetHead button{height:auto}
+.winBody.targetBody .targetRow{font:12px var(--font-num);gap:2px;padding-inline:6px}
+.winBody.targetBody .targetRow[aria-pressed=true]{color:#183451;box-shadow:inset 2px 0 var(--pulse);background:color-mix(in srgb,var(--pulse) 7%,white)}
+.winBody.targetBody .targetHead button{font-size:11.5px;color:#075fb8;padding:0 2px}
+.targetRow:focus-visible,.targetHead button:focus-visible,.targetBody input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@container instrument (max-width:403px){
+ .winBody.targetBody .targetRow{font-size:11px;gap:1px;padding-inline:4px}
+ .winMove .targetKey{gap:5px;margin-left:0}
+}
+@container instrument (max-width:337px){
+ .winMove .targetKey{display:none}
+ .targetRow>span:nth-child(2){letter-spacing:-.4px;gap:1px}
+}
+@container instrument (min-width:705px) and (max-height:350px){
+ #winLayer .viewWin .targetBody{grid-template-columns:minmax(0,1fr) minmax(340px,46%);grid-template-rows:32px minmax(0,1fr)}
+ .targetBody .cameraSurface{grid-column:1;grid-row:2}
+ .targetTable{grid-column:2;grid-row:1/3;border-left:1px solid #d5e0eb;display:grid;align-content:center;border-top:0}
+ .targetHead,.targetRow{min-height:clamp(26px,17cqh,40px)}
+}
+.targetTable{container:shotGrid / inline-size}
+.targetTable .otherXYZ{display:none;text-align:center}
+@container shotGrid (min-width:565px){
+ .targetHead,.targetRow{grid-template-columns:48px 1fr 1fr 14% 10% 13%}
+ .targetTable .otherXYZ{display:flex;justify-content:center}
+}
+@container shotGrid (max-width:320px){
+ .targetHead,.winBody.targetBody .targetRow{grid-template-columns:30px minmax(0,1fr) 40px 34px 44px;padding-inline:2px;font-size:10.5px}
+ .targetRow b:before{margin-right:3px}
+ .targetRow .posXYZ{gap:1px;letter-spacing:-.45px}
+}

@@ -1,0 +1,168 @@
+#timePanel{grid-template-columns:31fr 31fr 38fr;gap:6px 17px;grid-template-rows:auto auto auto}
+.timeView #timePanel{display:grid!important}
+#meterTitle{display:flex;align-items:center;font-size:12px;gap:12px;grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:5px}
+#meterTitle b{color:var(--ink);font-size:14px}
+#meterTitle strong{color:#075fb8;font-size:15px}
+#meterTitle button{height:24px;font-size:12px;padding:0 4px}
+#showProbe{margin-left:auto}
+.timeHeader{grid-row:2;grid-column:1;gap:5px}
+#timeImages{grid-row:3;grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0;align-items:start}
+#timeImages .gate{position:relative;display:block}
+#timeImages .gate canvas,.pcPair canvas{width:100%;display:block;max-height:clamp(75px,11.6vh,135px);object-fit:contain}
+#timeImages .tRead>div,#timeImages .tModel,#gateInfo{display:none}
+#timeImages .tRead strong,.pcPair span{text-align:center;font-size:11.5px;display:block;line-height:20px;font-weight:500}
+#pcams,#liveEPD{grid-row:2/4;min-width:0}
+#liveEPD{grid-column:3}
+#pcams{grid-column:2}
+.metersLabel{height:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px}
+#liveLayout{appearance:auto;padding:0 5px;border:1px solid var(--edge);border-radius:4px;font-size:12px;width:auto}
+.pcPair{display:flex;gap:7px}
+.pcPair>div{flex:1;min-width:0}
+.pcPair canvas{background:#081a2f}
+#epdscope{width:100%;height:clamp(95px,13.8vh,155px);touch-action:none;cursor:crosshair}
+.timeHeader{flex-wrap:nowrap!important}
+.timeHeader label{font-size:11px}
+.probeLabel{position:absolute;transform:translate(-50%,-50%);background:#ffffffea;color:#135694;border:1px solid #9eb5cc;padding:0 5px;font:bold 11px Arial;height:21px}
+#livePorts{position:absolute;inset:0;pointer-events:none}
+#livePorts button{pointer-events:auto}
+#livePorts{z-index:2}
+#livePorts i{position:absolute;opacity:.48;height:1px;transform-origin:left}
+.probeLabel[aria-pressed=true],.probeLabel:hover{outline:2px solid #2881ce;border-color:white;background:#f2f8ff}
+#showProbe[aria-pressed=false]{color:#506579;text-decoration:line-through}
+
+#timePanel{grid-template-columns:minmax(0,31fr) minmax(0,30fr) minmax(0,39fr);gap:5px 16px}
+#timePanel .timeHeader,.metersLabel{height:26px;min-height:0;gap:5px;white-space:nowrap;margin:0;justify-content:space-between}
+.metersLabel{margin-bottom:5px}
+.metersLabel small{font-size:11px;color:#50657b;font-weight:500}
+#timePanel .timeHeader b,.metersLabel,.metersLabel b{font-size:12.5px}
+#timePanel .timeHeader label{margin-left:0;gap:3px}
+.metersLabel button,#liveEntry{font-size:12px;padding-inline:0;height:24px}
+#liveEntry{margin-left:auto;flex-shrink:0}
+#liveEntry+#openAll{margin-left:14px}
+#pcBand,#liveLayout{font-weight:400;height:24px;font-size:12px;border:1px solid var(--edge);border-radius:4px;background:white;padding:0 2px;appearance:auto;color:var(--body)}
+#timeImages .gate,.pcPair>button{display:block;height:auto;padding:0;cursor:pointer;border:0;flex:1;min-width:0;border-radius:2px;align-self:start}
+#timePanel [data-port].chosen canvas,#timePanel [data-port]:hover canvas{outline:2px solid #2479c2;outline-offset:1px}
+#timeImages .tRead:not(.tModel){display:block}
+#timeImages .tRead strong,.pcPair span{margin:0;font-size:11.5px;line-height:21px;color:#2b445c}
+#timePanel #timeImages .gate canvas,#pcams canvas{max-height:clamp(70px,11.6vh,135px);aspect-ratio:400/260}
+#epdscope{display:block;height:clamp(111px,13.9vh,156px)}
+#liveEPD:has(option[value=asml]:checked) #epdscope{min-height:127px}
+#liveNote{color:#607287}
+.zoomPC canvas{max-height:none}
+.zoomPC{gap:16px}
+.zoomPC span{font-size:14px;font-weight:600;line-height:32px}
+.zoomPC p{font-size:13px}
+#sensors{container-type:inline-size}
+@container (max-width:900px){
+ #timePanel{gap:4px 10px;grid-template-columns:minmax(0,32fr) minmax(0,28fr) minmax(0,40fr)}
+ #timeLarge svg,#liveNote{display:none}
+ #meterTitle{gap:7px}
+ #timePanel .timeHeader b,.metersLabel,.metersLabel b{font-size:11.5px}
+ #timePanel .timeHeader label{font-size:10.5px}
+ #pcBand,#liveLayout{font-size:11px}
+ #timeImages .tRead strong,.pcPair span{font-size:10.5px}
+ #timeImages .tRead strong{word-spacing:-2px}
+}
+@container (max-width:735px){
+ #timePanel{grid-template-columns:minmax(0,33fr) minmax(0,28fr) minmax(0,39fr)}
+ #timePanel .timeHeader,.metersLabel{gap:3px}
+ #timePanel .timeHeader label{font-size:10px}
+ #liveCSV,#timeLarge svg{display:none}
+ #timePanel .timeHeader b,.metersLabel b{font-size:11px}
+ #meterTitle span{font-size:11px}
+ #timePanel .timeHeader input{width:11px}
+ #meterTitle strong{font-size:13px}
+ #timePanel #timeImages .gate canvas,#pcams canvas{max-height:none}
+ #timeImages .tRead strong,.pcPair span{font-size:10px;white-space:normal}
+ #pcBand{max-width:87px}
+ #liveEntry+#openAll{margin-left:5px}
+}
+@container (max-width:640px){
+ #timePanel{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
+ #liveEPD{grid-column:1/-1;grid-row:4}
+ #liveCSV{display:block}
+ #timePanel .timeHeader label{font-size:11px}
+ #meterTitle{flex-wrap:wrap;gap:2px 8px}
+ #meterTitle span:first-of-type{order:5;flex-basis:100%}
+ #timePanel #timeImages .gate canvas,#pcams canvas{max-height:108px}
+ #liveEPD .metersLabel{justify-content:start;gap:12px}
+ #liveLayout{margin-left:auto}
+ #sensors>.line{flex-wrap:wrap}
+}
+@container (max-width:440px){
+ #timePanel{grid-template-columns:1fr}
+ #timePanel .timeHeader b,.metersLabel b,.metersLabel{font-size:12px}
+ #timeImages .tRead strong,.pcPair span{font-size:11px}
+ #pcams{grid-row:2;grid-column:1}
+ #liveEPD{grid-row:3}
+ .timeHeader{grid-row:4}
+ #timeImages{grid-row:5}
+ #meterTitle{gap:2px 7px}
+ #meterTitle b{font-size:13px}
+ #meterTitle button{font-size:11px}
+ #meterTitle strong{margin-left:auto}
+ #showProbe{margin-left:0}
+ #meterTitle span:first-of-type{order:0;flex-basis:auto;margin-right:auto;font-size:10px}
+ #meterTitle{display:grid;grid-template-columns:1fr auto auto}
+ #meterTitle b{grid-column:1}
+ #meterTitle strong{grid-column:2/-1}
+ #meterTitle span:first-of-type{white-space:nowrap;letter-spacing:-.2px}
+ #pcBand{max-width:none}
+ .zoomPC{flex-wrap:wrap}
+ .zoomPC>div{flex-basis:100%}
+}
+#liveFocus,.homeMeters #openAll{display:none}
+.homeMeters #liveFocus{display:inline-flex;margin-left:auto}
+.homeMeters #showProbe{margin-left:0}
+.homeMeters #sensors>.line{margin-bottom:6px}
+.homeMeters #timePanel{display:grid!important}
+.homeMeters #sensors{display:flex;flex-direction:column}
+.homeMeters #timePanel{order:1}
+.homeMeters #liveEntry{border-bottom:2px solid var(--accent);border-radius:0;height:28px;font-weight:600}
+.homeMeters #sensors{padding-block:8px}
+.homeMeters #meterTitle>b{display:none}
+@media(max-width:820px){
+ main.homeMeters:not(.diagnostics) #sensors{display:none}
+ .homeMeters #sensors>.line{flex-wrap:wrap}
+}
+@container (max-width:640px){
+ .homeMeters #meterTitle{display:flex}
+ .homeMeters #meterTitle span:first-of-type{display:none}
+ .homeMeters #meterTitle strong{margin-left:0}
+}
+@media(min-width:821px) and (max-width:1100px){
+ main.timeView{min-height:730px}
+ .timeView .scene:not(.big){min-height:266px}
+}
+@media(min-width:821px) and (max-width:975px){
+ .timeView #sensors{padding-block:6px}
+ .timeView #timePanel #timeImages .gate canvas,.timeView #pcams canvas{max-height:69px}
+ .timeView #epdscope{height:104px}
+ .timeView #timeTicks button{height:28px}
+}
+
+/* Phase locks don't add a row to the measurement strip. */
+#meterTitle #gateOpen{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;width:92px;padding:0 6px;background:white;color:#294967;border:1px solid var(--edge);border-radius:5px;white-space:nowrap}
+#meterTitle #gateOpen:is(:hover,.locked,[aria-expanded=true]){border-color:#8db7df;background:#edf5ff;color:#0759a6}
+#gatePanel{inset:auto;position:fixed;margin:0;padding:14px 16px;width:414px;max-height:calc(100vh - 20px);overflow:auto;background:white;color:var(--ink);border:1px solid #c4d4e4;border-radius:8px;box-shadow:0 6px 24px #19395026;font-size:12px;font-variant-numeric:tabular-nums}
+.gateHead,.gateFoot{display:flex;align-items:center;gap:8px}
+.gateHead b{font-size:14px}
+.gateHead .link,.gateFoot .link{margin-left:auto}
+#gateShot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:208px;color:#4e667f}
+.gateGrid{display:grid;grid-template-columns:48px 91px 83px 1fr;align-items:center;gap:8px;margin:10px 0 14px}
+.gateGrid label{font-weight:600}
+.gateGrid span,.gateGrid output{color:#4a6178;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gateGrid .warn{color:#9c460a}
+#gatePanel :is(select,input,button){font:inherit;height:28px;border-radius:4px}
+#gatePanel :is(select,input,button:not(.link)){border:1px solid #bed0e2;background:#fff;padding:0 7px;color:#234361}
+#gatePanel :is(select,input){min-width:0;width:100%}
+#gatePanel input{text-align:right;appearance:textfield}
+#gatePanel input:disabled{background:#f3f6f9;color:#79899a}
+#gatePanel input::-webkit-inner-spin-button{appearance:none}
+#gatePanel button:hover{background:#e8f3ff;color:#0759a6}
+#gatePanel p{font-size:12px;line-height:1.55;color:#4b647d;margin:10px 0 0;border-top:1px solid #e3ebf3;padding-top:9px}
+#timePanel .miniPop[data-lock]{color:#0759a6}
+#timePanel .miniPop[data-lock]::after{content:attr(data-lock);font-size:11px;font-weight:500;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+#timePanel:has(.miniPop[data-lock]) .winUnit{display:none}
+@media(max-width:1450px){#meterTitle:has(#gateOpen)>span:first-of-type{display:none}}
+#gatePanel select{appearance:auto}

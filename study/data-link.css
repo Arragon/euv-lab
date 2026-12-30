@@ -1,0 +1,280 @@
+#rxToggle.outlier,.outlier small,.outlier div span{color:#954209}
+#connection label:not(.recordOption),#seekForm label{display:flex;flex-direction:column;gap:7px}
+#connection select,#connection input:not([type=checkbox]),#seekForm input{width:100%;height:36px;border:1px solid var(--edge);padding:0 10px;appearance:auto;font:14px var(--font-ui)}
+#connection,#seekForm{display:grid;gap:16px;padding:3px 0}
+#connection .recordOption,.connActions{display:flex;align-items:center;gap:8px}
+#connection p,#seekForm p{font-size:13px;line-height:1.65;color:var(--dim);margin:0}
+#connection #server p{margin-top:7px}
+.connActions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}
+.connError:empty{display:none}
+#sensors{position:relative}
+#sourcePane{position:absolute;inset:0;z-index:3;background:white;padding:9px 18px 10px;display:flex;flex-direction:column;gap:5px;overflow:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.rxHead{display:flex;align-items:center;gap:15px}
+.rxHead b{font-size:13px;max-width:40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rxHead button{margin-left:auto;font-size:12px;height:25px}
+.rxGrid{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;min-height:78px}
+.rxGrid>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rxGrid>div>div{position:relative;flex:1;display:grid;place-items:center;background:#f4f7fb;min-height:40px}
+.rxGrid canvas{width:100%;height:100%;object-fit:contain;position:absolute}
+.rxGrid small{font-size:11px;text-align:center;white-space:nowrap}
+.rxFoot,.rxHead span{color:var(--dim);font-size:11.5px}
+.rxFoot{padding-top:5px;border-top:1px solid var(--line)}
+.receiving [inert]{opacity:.63;cursor:default}
+.receiving #pad,.receiving #axes,.receiving #controls{opacity:1}
+.receiving #controls input,.receiving #axes input{color:var(--dim);cursor:default}
+.receiving #point h2::after{content:'只读';color:var(--dim);font-size:11px;font-weight:400}
+.receiving #metrics>.line h2::before,body:has(#dataBar[data-mode=sim][data-model=true]) #metrics>.line h2::before{content:'本地 · ';color:var(--dim);font-size:12px;font-weight:500}
+.receiving #shotSetup{font-size:0}
+.receiving #shotSetup:after{content:'间隔详情';font-size:12px}
+#frameGate.away{background:#e5f2ff;color:var(--accent)}
+#sourcePane.sixEPD .rxGrid{grid-template-columns:repeat(10,minmax(0,1fr))}
+#sourcePane.sixEPD .rxGrid small{white-space:normal}
+@container(max-width:1000px){#sourcePane.sixEPD .rxGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1200px){#dataBar #frameGate{padding:0;min-width:80px;font-size:11px}}
+/* Window layouts collapse the instruments to a title row. Reserve room for the source view. */
+#sensors:has(#sourcePane:not([hidden])){min-height:clamp(164px,20vh,205px)}
+#sensors:has(#sourcePane:not([hidden]))>:not(#sourcePane){visibility:hidden}
+@media(max-height:780px){
+ #sourcePane{padding:6px 14px;gap:3px}
+ #sensors:has(#sourcePane:not([hidden])){min-height:153px}
+}
+#mini,#compareTools{display:flex;align-items:center;padding:2px;border:1px solid #cddbe9;border-radius:6px;background:#fff;gap:1px;flex:none}
+#mini button,#compareTools button{height:28px;padding:0 8px;font-size:12px;border:1px solid transparent}
+#compareTools{background:#f5f8fc}
+#compareTools [aria-pressed=true]{color:#075cb4;background:white;border-color:#c9d9ed;font-weight:600}
+#compareTools #showDelta{border-left:1px solid var(--edge);border-radius:0;color:#075ba9;min-width:57px}
+#compareTools #showDelta.outlier,.fault{color:#994408}
+#mini #clockOpen{width:124px;font:12px ui-monospace,monospace;color:#174973;background:#f3f7fc}
+#clockOpen[aria-expanded=true]{outline:1px solid #73a8de}
+#mini button:not(#clockOpen){width:29px;padding:0}
+#mini #recordPlay{background:#075fb7;color:#fff}
+#mini #past svg,#mini #back10 svg{transform:rotate(180deg)}
+#mini.simClock button:not(#clockOpen),.receiving .benchHeader .actions :is(#scenarios,#reset,#export){display:none}
+#mini.simClock #clockOpen{width:auto;font-family:inherit}
+.floatTool.ui{--control:28px;position:fixed;z-index:51;right:16px;top:58px;background:#fff;box-shadow:0 8px 32px #203c5b29,0 1px 4px #203c5b0c;border:1px solid #cfdce9;border-radius:9px;width:min(560px,98vw);padding:10px 15px 13px;font:12px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;max-height:calc(100dvh - 72px);overflow:auto;color:#203855}
+.floatTool.ui:not(.opened){display:none}
+.floatTool.ui:focus-within{z-index:52}
+.floatTool.ui button{padding-inline:8px}
+.floatTool.ui .barGrip{cursor:move;touch-action:none;margin-right:auto;font-size:14px;font-weight:600;padding:0 5px}
+.barRow,.barHead,#sourceValues{display:flex;align-items:center;gap:7px}
+.barHead{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.barRow:not(:empty){margin-top:10px}
+.barHead .barPin[aria-pressed=true]{color:#075bb3;background:#e8f2ff}
+#connState{color:#45627e}
+#connState[data-kind=ok]{color:#047362}
+#connState[data-kind=warn],#ioMessage,#compareStatus,#rangeError{color:#98400b;overflow-wrap:anywhere}
+:is(#ioMessage,#compareStatus,#rangeError):not(:empty){padding-top:9px}
+#dataBar :is(select,input[type=datetime-local]){height:30px;background:white;border:1px solid #ccd9e8;min-width:0;padding:0 5px;border-radius:4px;appearance:auto;font:12px var(--font-ui)}
+#dataBar :is(#since,#until){flex:1 1 0%;font-size:11.5px;padding-inline:3px}
+#dataBar #timeFilter{background:#f2f6fb;padding:8px;border-radius:5px}
+#dataBar #zoomBack{margin-left:auto}
+#dataBar :is(#zoomIn,#zoomOut){border:1px solid var(--edge);width:30px;font-size:17px}
+#track{margin-top:9px;width:100%;height:66px;display:block;cursor:crosshair;touch-action:none}
+#scaleLabels{display:flex;justify-content:space-between;color:#526780;font:11px/20px ui-monospace,monospace}
+#dataBar #recordRate{width:68px;flex:none}
+#recordRail{width:0;min-width:90px;cursor:pointer;flex:1;margin:0}
+#historyList,#timeMarks{flex:1}
+#frameNumber{min-width:63px;text-align:center}
+#dataBar #stamp{color:#14548d;font:12px ui-monospace,monospace;padding-inline:0}
+#cursorInfo,#ioFacts{justify-content:space-between}
+#ioFacts{border-top:1px solid var(--edge);padding-top:10px}
+#origin{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#sourceValues{gap:11px;flex:none}
+#sourceValues b{color:#075ab1;font-size:14px}
+#runTools:has(#historyOpen[hidden]) #recordSave{margin-left:auto}
+#ioOps button{color:#135999}
+#ioOps:not(:has(button:not([hidden]))){display:none}
+#deviation{left:16px;right:auto;width:min(546px,98vw)}
+#compareName{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#deviation .barRow button{color:#075caf;border-color:var(--edge)}
+#compareStamp{margin:8px 0;color:#51667c;font:12px/1.5 ui-monospace,monospace}
+#compareRows table{border-collapse:collapse;width:100%;margin-top:11px;white-space:nowrap}
+#compareRows :is(td,th){text-align:right;padding:5px 7px;border-bottom:1px solid #e6ecf2}
+#compareRows th{font-weight:500;background:#f3f7fc;color:#506881}
+#compareRows tr>:first-child{text-align:left}
+#deviation p{color:#526981;margin:10px 0 2px}
+#alphaRow{color:#075caf}#alphaRow span:last-child{color:#a44a09}
+#alpha{flex:1}
+@media(max-width:1380px){
+ .benchHeader:has(#compareTools:not([hidden])){gap:10px;padding-inline:12px}
+ .benchHeader:has(#compareTools:not([hidden])) :is(.actions,nav){gap:5px}
+ .benchHeader:has(#compareTools:not([hidden])) :is(.actions,nav) button{padding-inline:7px}
+}
+
+#dataBar #recordSave,#dataBar #catchUp{border:1px solid var(--edge)}
+#dataBar #liveStop{color:#823d0c}
+#dataBar #cursorInfo{margin-top:4px}
+#dataBar #quickRanges{margin-top:5px}
+#dataBar #runTools select{width:0}
+#dataBar #timeFilter{margin-top:9px}
+#dataBar #quickRanges button:disabled,#dataBar #removeTime:disabled{color:#607286;opacity:.68}
+#dataBar #cursorStrip{margin-top:3px}
+#dataBar #quickRanges button[data-secs]{padding:0 6px}
+#dataBar .barHead{gap:4px}
+#dataBar #ioOps{margin-top:7px}
+#dataBar #frameGate.away{font-weight:600}
+#dataBar #clockStatus{font-weight:500}
+#dataBar[data-mode=sim] .barGrip{font-size:13px}
+#dataBar .barHead .barPin,#deviation .barHead .barPin{min-width:54px}
+#mini button:disabled{opacity:.45}
+#mini #clockOpen{white-space:nowrap}
+#mini #clockOpen[data-fault=true]{color:#954209;background:#fff3dc}
+#dataBar #historyList{max-width:none}
+#dataBar .barRow:has(#timeMarks){border-top:1px solid var(--line);padding-top:9px;margin-top:6px}
+#deviation #compareRows td:last-child{color:#294869}
+#deviation #compareRows tr{height:27px}
+#deviation #compareRows tbody tr:hover{background:#f5f9ff}
+#deviation #compareRows td:has(.fault){text-align:left}
+#deviation .barHead{position:sticky;top:-10px;background:white;z-index:1}
+#deviation .barHead:before{content:"";position:absolute;top:-10px;left:0;right:0;height:10px;background:white}
+@media(max-width:1310px){
+ .benchHeader:has(#compareTools:not([hidden])) .actions button{padding-inline:6px}
+
+}
+/* The left context slot and central mode switch never change width. */
+.floatTool.ui#dataBar{right:auto;left:14px}
+.floatTool.ui#deviation{right:14px;left:auto}
+#topContext{display:flex;align-items:center;gap:8px;flex:0 0 388px}
+#topContext :is(#scenarios,#reset){height:33px;font-size:13px;padding-inline:10px;gap:6px}
+#topContext #home{margin-right:10px;flex:none}
+.receiving #topContext :is(#scenarios,#reset){display:none}
+.receiving #topContext #home .brand{font-size:0;gap:0}
+.receiving #topContext #home{width:29px;min-width:0;margin-right:2px}
+#topContext #mini{margin-left:2px}
+#topContext #mini #clockOpen{width:142px}
+#topContext #mini button:not(#clockOpen){width:34px;height:30px}
+#topContext #mini #recordPlay svg{width:17px;height:17px}
+#topContext #mini button:hover:not(:disabled,#recordPlay){background:#eff6ff;color:#075fb8}
+@media(min-width:821px){
+ .benchHeader,.benchHeader:has(#compareTools:not([hidden])){gap:15px;padding-inline:18px}
+ .benchHeader nav,.benchHeader:has(#compareTools:not([hidden])) nav{gap:8px}
+ .benchHeader #sourceSetup{width:111px}
+ .benchHeader #sourceMode button,.benchHeader:has(#compareTools:not([hidden])) #sourceMode button{width:78px;padding:0 6px}
+ .benchHeader .actions,.benchHeader:has(#compareTools:not([hidden])) .actions{gap:5px}
+ .benchHeader .actions button,.benchHeader:has(#compareTools:not([hidden])) .actions button{padding-inline:7px}
+ .benchHeader #mini.simClock{order:-1}
+}
+@media(min-width:821px) and (max-width:1410px){
+ #topContext{flex-basis:341px;gap:5px}
+ #topContext #scenarios{width:131px}
+ #topContext #home{margin-right:4px}
+ #topContext #mini #clockOpen{width:132px}
+ #topContext #mini button:not(#clockOpen){width:31px}
+ .benchHeader,.benchHeader:has(#compareTools:not([hidden])){gap:10px;padding-inline:11px}
+ .benchHeader .actions #layoutToggle>svg:first-child,.benchHeader .actions #export svg{display:none}
+ .benchHeader #sourceMode button,.benchHeader:has(#compareTools:not([hidden])) #sourceMode button{width:68px}
+ .benchHeader:has(#compareTools:not([hidden])) .actions button{padding-inline:4px}
+ #compareTools button{padding-inline:6px}
+ #mini.simClock #clockOpen{font-size:12px}
+}
+@media(min-width:821px) and (max-width:1250px){
+ #topContext{flex-basis:297px;gap:3px}
+ #topContext #reset span{display:none}
+ #topContext #mini button:not(#clockOpen){width:26px}
+ #topContext #mini #clockOpen{width:117px}
+ .benchHeader #sourceSetup{width:86px}
+ .benchHeader:has(#compareTools:not([hidden])) #sourceMode button,.benchHeader #sourceMode button{width:58px}
+ #compareTools button{padding-inline:4px}
+}
+
+#topContext{min-width:0}
+#topContext #mini{justify-content:space-between}
+#topContext #home{min-width:0}
+#dataBar #ioMessage{max-height:48px;overflow:auto}
+#compareTools #showDelta{width:63px}
+#compareTools{width:max-content}
+#deviation #compareRows{overflow:auto}
+#deviation .barRow #refChoice{width:124px;padding:0 5px;height:29px}
+#deviation #compareStamp{white-space:normal}
+#deviation #compareName{font-size:12px}
+#deviation #devWarning{margin:5px 0;color:#98400b}
+#deviation #devWarning:empty{display:none}
+#timePanel canvas[data-display=diff]{background:#f6f8fb}
+#timePanel [data-port][data-feed]:after{content:attr(data-feed);position:absolute;top:2px;left:2px;background:#ffffffdb;color:#214666;font:10px/15px var(--font-ui);padding:0 4px;border-radius:2px;pointer-events:none}
+#timePanel [data-port][data-feed]{position:relative}
+#timePanel [data-port][data-feed="异常"]:after{color:#98400b}
+#epdscope:focus-visible,#track:focus-visible{outline:2px solid #1768be}
+/* A single fixed slot for UTC / pulse controls. Neither timeline inserts rows into the header. */
+.benchHeader #topContext #home .brand{font-size:0;gap:0}
+.benchHeader #topContext #home{width:29px;min-width:0;margin-right:2px}
+.benchHeader nav :is(#scenarios,#reset){height:32px;padding:0 6px;gap:4px;font-size:12px}
+.benchHeader nav #scenarios{width:141px}
+.receiving nav :is(#scenarios,#reset),nav:has(#compareTools:not([hidden])) :is(#scenarios,#reset){display:none}
+#dataBar .barRow[hidden],#dataBar #clockStatus[hidden],#shotPane[hidden]{display:none!important}
+#timeScope button[aria-pressed=true],#quickMarks button[aria-pressed=true],#shotLoop[aria-pressed=true]{background:#e6f1fc;color:#0658ac}
+#eventOrigin,#shotID{color:#435f7d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shotID{flex:1;min-width:0;text-align:right}
+#eventOrigin{margin-left:auto}
+#quickMarks{display:flex;justify-content:space-between;gap:2px}
+#quickMarks button{height:44px;flex-direction:column;gap:2px;flex:1;line-height:1.1}
+#quickMarks small{font:11px ui-monospace,monospace;color:#4d6479}
+#shotPhase{margin-right:auto;white-space:nowrap}
+#quickRail{width:100%;margin:9px 0 7px;accent-color:var(--accent)}
+#shotPane .timeField{flex-direction:row;gap:6px;border:1px solid var(--edge);height:30px;padding:0 7px}
+#shotPane .timeField input{height:26px}
+#topContext #mini #clockOpen{overflow:hidden;text-overflow:ellipsis;display:block;padding:0 3px}
+#sourceSetup[data-state=warn]{color:#98400b}
+@media(max-width:1300px){
+ .benchHeader nav #scenarios{width:125px}
+ .benchHeader nav #reset{font-size:0}
+}
+#topContext #mini #clockOpen{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:-.25px;font-variant-numeric:tabular-nums}
+#topContext #mini #clockOpen[data-following=true]{box-shadow:inset 3px 0 #088376}
+#eventOrigin{max-width:185px}
+#dataBar #frameGate{flex:none}
+@media(max-width:1220px){#topContext #mini #clockOpen{font-size:11px}}
+@media(max-width:960px){
+ .benchHeader nav{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:thin}
+ .benchHeader nav>*{flex:none}
+ #topContext{overflow-x:auto;scrollbar-width:thin}
+}
+
+/* The local reference is a different quantity from the matching source frame. */
+.beamEditor #metrics{position:relative}
+.beamEditor #metrics>.line:first-child{min-height:26px}
+#metrics:has(#sampleResults:not([hidden]))>:not(#sampleResults){visibility:hidden}
+#sampleResults{position:absolute;inset:9px var(--inset);display:grid;grid-template-rows:28px 1fr 24px;align-items:center;font-size:12px;color:var(--body);font-variant-numeric:tabular-nums}
+#sampleResults[hidden]{display:none}
+#sampleResults>.line{gap:9px;white-space:nowrap}
+#sampleResults #sampleMode{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;flex:1;color:#526981}
+#sampleResults #sampleDetail{font-size:12px;padding:0;gap:1px;flex-shrink:0}
+#sampleResults table{table-layout:fixed;width:100%;border-collapse:collapse;height:100%}
+#sampleResults th,#sampleResults td{text-align:right;padding:0 2px;font:13px var(--font-num);white-space:nowrap;border-bottom:1px solid #e0e8f0}
+#sampleResults td{font-size:14px}
+#sampleResults th{font-family:var(--font-ui);font-size:12px;font-weight:500}
+#sampleResults th:first-child{text-align:left;width:26%}
+#sampleResults th:last-child{width:29%}
+#sampleResults th small{font:11px var(--font-num);color:var(--dim)}
+#sampleResults thead th{font-size:11.5px;color:#496079}
+#sampleResults tr:first-child td{font-weight:600}
+#sampleResults td:nth-child(2){color:#944310}
+#sampleResults td:nth-child(3){color:#155d9c}
+#sampleResults td:last-child{color:var(--ink)}
+#sampleQuality{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+#returnGate{position:absolute;bottom:0;right:0;height:24px;font-size:12px;background:#f8fafd}
+#sampleResults:has(#returnGate:not([hidden])) #sampleQuality{padding-right:96px}
+@media(max-width:1350px){
+ #sampleResults td{font-size:12.5px}
+ #sampleResults th small{font-size:10px}
+}
+@media(max-height:800px){#sampleResults{inset-block:5px}}
+/* One exposure row shared by all instruments, including the six-channel layout. */
+@media(min-width:1101px){
+ article:not(.usingWindows) #timePanel{--scope-height:clamp(94px,11.5vh,135px);grid-template-rows:30px 26px calc(var(--scope-height) + 21px);row-gap:5px}
+ #timePanel #timeImages{margin:0;align-items:start}
+ #timePanel .metersLabel{margin-bottom:5px}
+ #timePanel #pcams .pcPair{margin:0;align-items:start}
+ #timePanel #timeImages .gate canvas,#timePanel #pcams canvas{width:100%;height:var(--scope-height);max-height:none;object-fit:contain;border-radius:2px}
+ #timePanel #timeImages .gate canvas{background:#eaf1f7}
+ #timePanel #liveEPD #epdscope,#timePanel #liveEPD:has(option[value=asml]:checked) #epdscope{height:calc(var(--scope-height) + 21px);min-height:0}
+ #timePanel .timeHeader,#timePanel .metersLabel{align-self:start}
+ #timePanel .pcPair span,#timePanel .tRead strong{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #timePanel #liveNote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #timePanel #meterTitle{white-space:nowrap}
+ #timePanel #livePower{font-variant-numeric:tabular-nums}
+ #timePanel #livePower:not(:only-child){min-width:159px}
+ #timePanel #pcams,#timePanel #liveEPD{align-self:start}
+ #timePanel #timeImages .gate{min-width:0}
+ #timePanel #timeImages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #timePanel #pcams [data-port] span{font-size:11px}
+}

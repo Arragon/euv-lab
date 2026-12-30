@@ -1,0 +1,194 @@
+.benchHeader #regOpen{color:#105b9e;border:1px solid #cad9eb;padding-inline:11px;height:32px}
+.benchHeader #regOpen[aria-pressed=true]{background:#075fb8;border-color:#075fb8;color:white}
+@media(max-width:1450px){
+ .benchHeader:has(#regOpen) #sourceSetup{width:auto;padding-inline:5px}
+ .benchHeader:has(#regOpen) :is(nav,.actions){gap:4px}
+ .benchHeader:has(#regOpen) #regOpen{padding-inline:7px}
+ .benchHeader:has(#regOpen) .actions button{padding-inline:6px}
+}
+@media(max-width:1340px){
+ .benchHeader:has(#regOpen){gap:7px;padding-inline:10px}
+ .benchHeader:has(#regOpen) #sourceMode button{width:62px;padding:0 4px}
+ .benchHeader:has(#regOpen) #topContext{flex-basis:318px}
+}
+@media(max-width:1250px){.benchHeader:has(#regOpen) #sourceSetup{width:78px;font-size:12px}
+ .benchHeader:has(#regOpen) #topContext{flex-basis:282px}
+}
+.regDock :is(button,select){font-size:12.5px;padding-inline:9px}
+.regDock #regStamp{color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.regButtons{gap:0;border:1px solid #ccdae8;border-radius:5px;padding:2px;background:#f7f9fc}
+.regDock .regButtons button{height:24px;padding:0 9px;border-radius:3px}
+.regDock .regButtons [aria-pressed=true]{border-color:#bad0ea;background:#fff;color:var(--accent);font-weight:600;box-shadow:0 1px 2px #1947730d}
+.regLegend{font-size:12px;gap:16px;white-space:nowrap}
+.regLegend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:currentColor;vertical-align:1px}
+.regA{color:var(--a)}.regB{color:var(--b)}.regCommon{color:var(--teal)}
+.regDock .regBox{display:flex;flex-direction:column;min-width:0;min-height:0;background:white;border:1px solid #d3deea;border-radius:5px;overflow:hidden}
+.regDock .regHead{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-bottom:1px solid #e1e8f0;flex:none}
+.regHead strong{font-size:14px;color:#142d46;white-space:nowrap}
+.regHead .grow{flex:1;min-width:0}
+.regDock .regHead select{min-width:0;height:27px;border-color:var(--edge)}
+.regDock .regHead button:not(.sub){padding-inline:4px;color:#31577c}
+.regDock .regHead label{display:flex;align-items:center;gap:3px;font-size:12px}
+.regHead :is(label,small){white-space:nowrap}
+.regDock .regHead input{margin:0;width:14px;height:14px}
+.regDock .regBox .regBody{flex:1;min-height:0;min-width:0;position:relative}
+.regBody>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.regBody>#regVolume{cursor:grab}
+.regBody>#regVolume:active{cursor:grabbing}
+#regSpace{background:radial-gradient(ellipse at 45% 45%,#fff 0%,#f9fbfe 75%,#f2f6fb)}
+.regFoot{border-top:1px solid #e0e8f1;min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:0 12px;font:12px var(--font-ui);color:#506882;white-space:nowrap}
+.regFoot b{color:#172f4a;font:600 13px var(--font-num)}
+.regDock .regFoot button{height:25px;color:#075fb8;padding:0 5px}
+.regPose{position:absolute;top:9px;right:10px;display:flex;gap:3px}
+.regDock .regPose button{height:24px;width:26px;padding:0;border:1px solid #dbe3ed;background:#fff;font:600 12px Arial;color:#406081}
+.regDock .regPose button:hover{border-color:var(--accent);color:var(--accent)}
+#regTag{position:absolute;top:12px;left:14px;font-size:12px;color:#536981;pointer-events:none}
+#regNotice,#regChartEmpty,#regWaveEmpty{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;color:#5b7086;font-size:13px}
+.regImages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:24px 1fr 1fr;gap:6px;padding:0 10px 7px;align-items:stretch}
+.regImages>span{font-size:12px;font-weight:600;text-align:center;padding-top:5px}
+.regImages>div{position:relative;overflow:hidden;border:1px solid #dde5ee;background:#f6f9fc;border-radius:3px}
+.regImages>div canvas{width:100%;height:100%;position:absolute;cursor:crosshair}
+.regImages>div small{position:absolute;left:4px;top:4px;font:600 11px Arial;background:#fffffff0;border-radius:3px;color:#284663;padding:2px 4px;pointer-events:none}
+.regImages>div i{position:absolute;pointer-events:none;top:0;left:0;border:1px solid white;background:#b5222f;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%}
+.regDock .regResults{overflow:auto;scrollbar-width:thin;flex:1}
+.regResults table{width:100%;border-collapse:collapse;text-align:right;font:12.5px var(--font-num);table-layout:fixed}
+.regResults tr{height:clamp(25px,3.5vh,42px)}
+.regResults :is(td,th){padding:0 9px;border-bottom:1px solid #ebf0f5;font-weight:400}
+.regResults :is(th,td):first-child{text-align:left;width:35%;padding-left:12px;font:12px var(--font-ui);white-space:nowrap}
+.regResults th{background:#f7f9fc;font:12px var(--font-ui)}
+.regResults tr.group td{background:#f7f9fc;color:#344c67;font-weight:600}
+.regResults small{font-size:10.5px;color:#5f758d;margin-left:4px}
+.regDock .regResults td:last-child{font-weight:600}
+#regQuality{font-size:12px;line-height:1.6;padding:8px 12px;color:#566d86;white-space:pre-line}
+#regQuality.warn{color:var(--caution)}
+.regDock .regHelp{font:600 12px Georgia,serif;height:17px;width:17px;color:var(--accent);border:1.5px solid currentColor;border-radius:50%;padding:0}
+.regDock .regHead .regHelp{color:var(--accent)}
+#regProgress,#regStatus{color:#536981;font-size:12px}
+.regDock #regStatus{color:#924208;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#regSetup{width:min(700px,90vw);padding:18px 22px}
+#regSetup h3{font-size:16px;color:var(--ink);margin-bottom:12px}
+#regSetup .regFields{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;max-height:54vh;overflow:auto;padding:8px 4px 8px 0}
+#regSetup label{display:flex;justify-content:space-between;align-items:center}
+#regSetup input[type=number]{width:90px}
+#regSetup .regLine{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:12px}
+.regDock .regHead #regMetric{max-width:128px}
+@media(max-height:800px){
+ .regDock .regHead{min-height:37px}
+ .regFoot{min-height:30px}
+ .regDock #regQuality{padding:5px 10px}
+ .regResults tr{height:24px}
+}
+@media(max-width:1380px){
+ .regDock .regHead{gap:6px;padding-inline:9px}
+ .regDock .regButtons button{padding:0 6px}
+ .regDock .regHead strong{font-size:13px}
+ .regResults :is(td,th){padding:0 6px}
+ .regFoot{padding-inline:8px}
+}
+.regDock select{appearance:auto;width:auto;flex:none}
+.regDock #regChannel{width:96px}
+.regDock #regEngine{width:108px}
+.regDock #regGates{max-width:300px;flex:none}
+.regDock #regGates select{max-width:158px}
+.regDock .regHead>span{white-space:nowrap;font-size:12px}
+.regDock .regHelp{flex:none}
+.regDock #regStamp{font-family:var(--font-num);overflow:visible;flex:none}
+.regDock #regOrigin{color:#39526d}
+.regDock #regStatus:empty{display:none}
+.regDock .regLegend span:before{vertical-align:0}
+.regDock .regHead .regButtons{flex:none}
+.regDock .regHead #regLayer button{font-size:12px}
+.regDock .regButtons button{line-height:1}
+.regDock .regBox .regPose button{height:26px}
+@media(max-width:1380px){
+ .regDock #regEngine{width:94px}
+}
+@media(min-width:821px) and (max-width:1340px){
+ header.benchHeader:has(#regOpen):has(#sourceMode){padding-inline:10px;gap:7px}
+ header.benchHeader:has(#regOpen):has(#sourceMode) #sourceMode button{width:62px;padding-inline:4px}
+}
+.regDock .regAlert{color:#98400b}
+.regDock #regGates button{min-width:35px}
+.regDock #regGates button:focus-visible{outline:2px solid var(--focus)}
+.regDock #regStamp{min-width:146px}
+#regSetup select{appearance:auto;background-image:none}
+#regSetup input:invalid,#regProblem{color:#a53220}
+.regDock .regHead #regMetric{width:115px}
+.regDock .regHead #regChannel{width:86px}
+.regDock .regHead #regBatch{min-width:78px}
+.regDock{--control:28px;--a:#a54a0a;--b:#075fb8;--teal:#087768;color:#263e57;font-size:12px;min-height:0;min-width:0}
+.regDock .regLine{display:flex;align-items:center;gap:9px;min-height:30px}
+.regDock .grow{flex:1}
+.regDock select{background-image:none;padding:0 6px}
+.regDock .regButtons button{white-space:nowrap}
+#regMenu,#regSceneMenu{position:fixed;z-index:1100;width:365px;background:white;border:1px solid #c1d0e2;box-shadow:0 6px 20px #1b355723;border-radius:6px;padding:12px 14px;display:grid;gap:9px;max-height:calc(100vh - 16px);overflow:auto}
+#regMenu strong,#regSceneMenu b{font-size:14px}
+#regMenu .regLine:first-child{border-bottom:1px solid #dce6f0;padding-bottom:8px}
+#regMenu #regExit{color:#075fb8;padding-right:0}
+#regMenu #regPolicy,#regState{color:#516981}
+#regMenu #regAt{font:12px var(--font-num);justify-content:space-between;gap:4px}
+#regMenu #regGates button{padding:0 6px;min-width:29px;font-size:12px}
+#regMenu #regStamp{min-width:0}
+#regMenu .regShortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-block:1px solid #e1e9f3;padding:10px 0}
+#regMenu .regShortcuts button{border:1px solid #d7e2f0;background:#f7f9fc;color:#204c77;white-space:nowrap;padding:0 4px}
+#regMenu .regShortcuts button:hover{background:#e7f3ff}
+#regMenu #regOrigin{font-size:12px}
+#regSceneMenu{width:388px}
+#regSceneMenu #regMix{justify-content:space-between}
+#regSceneMenu #regMix button{padding-inline:6px}
+#registeredField{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#regBoard[hidden],body:not(.regression) .regLaunch,body.regression #quickPair{display:none!important}
+.regression .regLaunch{color:#075fb8;white-space:nowrap;font-weight:550;min-width:30px}
+.regression .tools #regScene,.regression .winBar .regLaunch{width:auto;padding:0 8px;font-size:12px}
+.regression .tools #regScene[aria-pressed=true],.regression .winBar .regLaunch[aria-pressed=true]{background:#eaf3ff;color:#075fb8}
+.regression #metrics .regLaunch{margin-left:auto}
+.regression #metrics>.line h2::before{content:'B · ';color:#075fb8}
+.regEditable #point h2::after{content:'模型 B';color:#075fb8}
+.regEditable :is(#controls,#axes) input{cursor:auto;color:#16324d}
+.regEditable :is(#controls,#axes) input[type=range]{cursor:pointer}
+.regression #timePanel :is(.metersLabel,.timeHeader){gap:4px}
+.regression #timePanel .regLaunch{font-size:12px;padding:0 2px}
+.regression #pcBand{min-width:0}
+.regression #liveEPD .metersLabel{gap:5px;justify-content:space-between}
+.regDock.winBody{overflow:hidden;display:block;padding:0}
+.winBody.regDock .regBox{height:100%;width:100%;border:0;border-radius:0}
+.winBody.regDock .regHead{min-height:36px;gap:6px;padding:0 9px}
+.winBody.regDock .regHead strong{display:none}
+.winBody.regDock .regHead .regButtons button{padding-inline:6px}
+.winBody.regDock .regFoot{min-height:30px;font-size:11.5px;padding:0 9px;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.winBody.regDock .regFoot b{font-size:12px}
+.regDock .regResults th{position:sticky;top:0}
+.regDock .regResults tr{height:26px}
+.regDock .regResults :is(td,th){padding-inline:6px}
+#regNotice button{pointer-events:auto}
+.regResume{margin:14px}
+.regDock #regQuality{white-space:normal}
+@container instrument (max-width:470px){
+ .winBody.regDock .regHead{gap:4px;overflow-x:auto;scrollbar-width:thin}
+ .regDock .regHead button{white-space:nowrap;padding-inline:4px}
+ .regDock .regPose{top:auto;bottom:7px;left:52px;right:auto}
+ #regProgress{display:none}
+ .regDock .regResults :is(td,th){font-size:11px;padding-inline:4px}
+ .winBody.regDock .regFoot,.winBody.regDock .regFoot b{font-size:11px}
+ #regTag{top:5px;left:8px}
+}
+@media(max-width:1340px){
+ .regression #timePanel .winUnit,.regression #timePanel .miniPop svg,.regression #timePanel #liveCSV{display:none}
+}
+#switches #regScene{margin-left:auto;border:1px solid #c9d8e8;background:white;height:28px;min-width:86px;font-size:12px;padding-inline:7px;border-radius:4px}
+#switches #regScene[aria-pressed=true]{background:#edf5ff;color:#075fb8;border-color:#b6d4ef}
+#switches #regScene[aria-pressed=true]:before{content:'';display:inline-block;width:7px;height:7px;border:1.5px solid #cb5b0b;border-radius:50%;margin-right:3px}
+#regSceneMenu{width:442px}
+#regSceneMenu .regLegend{display:flex}
+.regression #metrics .change{color:#345d83}
+.regression #metrics .columnNames span:last-child{color:#485e76}
+@media(max-width:1350px){.regression #sections{gap:4px}.regression #sections button{padding-inline:3px}.regression #modes button{padding-inline:8px}}
+@media(max-width:1200px){.regression #sections button{font-size:11.5px}.regression #modes button{padding-inline:5px}}
+.regEditable #controls input.overridden,.regEditable #axes input.overridden{border-color:#4382ca;background:#eef6ff;color:#07539e}
+#regOverrideRows{max-height:166px;overflow:auto;scrollbar-width:thin}
+#regOverrideRows>div{display:grid;align-items:center;grid-template-columns:1fr auto 52px;gap:6px;padding:3px 0}
+#regOverrideRows b{font:12px var(--font-num);color:#125598}
+#regOverrideRows span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#regOverrideRows button{height:25px}
+.benchHeader #regOpen{min-width:96px;font-variant-numeric:tabular-nums}
+#regSetup p{font-size:13px;line-height:1.75;margin:8px 0}

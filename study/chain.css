@@ -1,0 +1,48 @@
+#compareChain[data-pinned=true]:before{content:"";position:absolute;top:11px;right:-5px;background:#1a66b1;width:6px;height:6px;border-radius:50%}
+@media(min-width:821px) and (max-width:1360px){header{gap:clamp(14px,2vw,26px)}nav{gap:clamp(9px,1.2vw,17px)}}
+#content:has(#ab){padding:14px 22px 18px}
+#ab{color:#33475f;font-size:13px;font-variant-numeric:tabular-nums}
+#ab button{font-size:13px;color:var(--accent);height:29px;padding:0 9px;white-space:nowrap}
+#ab button:not(:disabled):hover{background:var(--hover)}
+#ab button:disabled{color:#788797}
+.abTools,.abTabs,#abNote,.abBudget div{display:flex;align-items:center;gap:8px}
+.abTools span{font-weight:600;margin-right:10px}
+.abTools button{border:1px solid var(--edge)}
+#abPin,#abDiagnose{margin-left:auto}
+.abKPIs{display:grid;grid-template-columns:repeat(5,1fr);margin:13px 0;background:#f4f8fc;padding:10px 0;color:#425975}
+.abKPIs div{padding-left:14px;border-right:1px solid #dbe4ee}
+.abKPIs div:last-child{border:0}
+.abKPIs strong{display:block;font-size:19px;font-weight:600;color:#162d47;line-height:1.55}
+.abKPIs small{font-size:11px}
+#ab .up{color:#006954}
+#ab .down{color:#ad3d10}
+#ab .zero{color:#63758b}
+.abTabs{border-bottom:1px solid var(--edge);gap:4px}
+#ab .abTabs button{border-radius:0;height:34px}
+#ab .abTabs [data-ab-tab]{color:#455977}
+#ab .abTabs button[aria-pressed=true]{border-bottom:2px solid #145fae;color:var(--accent);font-weight:600}
+#abNote{align-items:start;padding:9px 2px;justify-content:space-between;color:#506681;font-size:12px}
+#abNote.warn{color:#a6420e}
+#abNote details{max-width:450px}
+#abNote summary{cursor:pointer;color:var(--accent);text-align:right}
+#abBody{height:clamp(245px,calc(88vh - 297px),590px);overflow:auto;scrollbar-gutter:stable}
+#abBody p{font-size:13px;line-height:1.7;margin:10px 4px}
+#ab .abRows{width:100%;margin:0;border-collapse:collapse;table-layout:auto}
+#ab .abRows :is(td,th){font-size:13px;text-align:right;padding:6px 9px;line-height:20px;font-weight:400;border-bottom:1px solid #e2e9f1}
+#ab .abRows th{position:sticky;top:0;background:#f1f5f9;color:#425975}
+#ab .abRows :is(td,th):first-child{text-align:left}
+#ab .abRows button{height:21px;padding:0}
+#ab .abRows .important td{font-weight:600;background:#f6faff}
+.abBudget div{gap:14px;padding:8px;border-bottom:1px solid var(--line);justify-content:space-between}
+.abBudget span{width:155px}
+.abBudget b:last-child{text-align:right;width:110px}
+.abBudget i{position:relative;flex:1;height:20px;background:linear-gradient(to right,transparent calc(50% - .5px),#abc 50%,transparent calc(50% + .5px))}
+.abBudget em{position:absolute;top:4px;height:12px;background:currentColor}
+.abSensor{font-size:13px;color:#773b13;background:#fff6ed;line-height:32px;padding:0 10px}
+#ab:has(.abSensor) #abBody{height:clamp(218px,calc(88vh - 329px),558px)}
+/* Keep the new item inside the existing compact header's scroll area. */
+@media(max-width:1080px){
+ header nav{min-width:0;overflow-x:auto;justify-content:safe space-around;scrollbar-width:thin}
+ header nav button{flex:none}
+}
+@media(max-width:500px){header nav button{font-size:clamp(10px,3.04vw,12px)}}

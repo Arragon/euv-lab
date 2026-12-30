@@ -1,0 +1,52 @@
+/* Registered object-plane overlay. All lengths in the frame come from
+   projected physical corners, never the CSS size of the camera card. */
+#observer,#sightPlane{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#observer{--obs:#1262ae}
+.scene[data-observer^=S] #observer{--obs:#007568}
+#sightPlane{z-index:1;overflow:hidden}
+#planeShade{fill:#eaf1f9;fill-opacity:.54}
+#planeRim,#planeGrid,#planeAxis{fill:none;stroke:var(--obs);stroke-width:1.35;stroke-linejoin:round}
+#planeGrid{stroke-width:1;stroke-dasharray:4 5;opacity:.4}
+#planeAxis{stroke-width:2.1}
+#sightPlane text{text-anchor:middle;font:600 13px Arial;fill:var(--obs);paint-order:stroke;stroke:white;stroke-width:3.5}
+#planePicture{position:absolute;left:0;top:0;transform-origin:0 0;opacity:.50;pointer-events:none}
+#planeInfo{position:absolute;left:var(--pad);top:47%;z-index:2;display:grid;gap:4px;color:#38536d;font-size:12px;line-height:17px;font-variant-numeric:tabular-nums;pointer-events:auto;background:#f7faffd9;border-left:2px solid var(--obs);padding:5px 0 5px 10px}
+#planeTitle{color:var(--obs);font-size:13px}
+#planeBasis{white-space:pre;font:12px/17px ui-monospace,monospace}
+#planeInfo>div,#planeInfo label{display:flex;align-items:center;gap:5px}
+#planeInfo label{cursor:pointer}
+#blendPlane{margin:0;accent-color:var(--obs);width:14px;height:14px}
+#alignPlane{color:var(--obs);font-size:12px;height:23px;padding:0 5px;background:white;border:1px solid var(--edge)}
+#planeRack{font:12px/30px Arial;position:absolute;text-align:right;color:#435a73;z-index:2}
+#planeRack b{display:block}
+#leavePlane{gap:5px;font-size:12px;font-weight:500;color:#0a559d;background:#eef6ff;border:1px solid #a8c7e8;border-radius:4px;padding-inline:8px;height:auto}
+#leavePlane kbd{font:11px Arial}
+.observing #fuTargetLock,.observing :is(#fuPivot,#fuLabels,#fuBeamKey){display:none!important}
+.observing #livePorts .probeLine{opacity:.17}
+.observing #livePorts .probeLine.selected{opacity:.72}
+.observing #livePorts .probeLine.pole{opacity:1}
+.observing #livePorts .probeLine.pole{background:transparent}
+.observing #livePorts .probeLabel{background:#fff}
+.observing #livePorts .probeLabel[aria-pressed=true]{background:#edf5ff}
+.observing #livePorts .probeLabel[aria-pressed=true]:focus-visible{outline:2px solid var(--accent)}
+.observing .sceneTop,.observing .sceneBottom,.observing #shotStamp,.observing #ruler,.observing #fuLegend{z-index:3}
+.observing .sceneBottom{pointer-events:none}
+.observing .sceneBottom>*{pointer-events:auto}
+#timePanel [data-port].comparing{position:relative}
+#timePanel [data-port].comparing canvas{outline:2px solid var(--accent);outline-offset:1px}
+#timePanel [data-port^=S].comparing canvas{outline-color:#007568}
+#timePanel [data-port].comparing :is(span,strong){font-weight:700;color:var(--accent)}
+#timePanel [data-port^=S].comparing strong{color:#007568}
+#planeProbe,#mappedPixel{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #0e588e;box-shadow:0 0 0 1.5px white;z-index:3;pointer-events:none}
+#planeProbe:after{content:attr(data-read);position:absolute;bottom:12px;left:0;white-space:pre;transform:translateX(-50%);background:#fff;color:#234866;padding:4px 7px;border:1px solid #b8cde0;border-radius:3px;font:12px Arial}
+#summary .ds-view{display:inline-block;height:auto;color:var(--accent);font:inherit;padding:0;text-decoration:underline;text-underline-offset:3px}
+#summary [data-ds-camera]{cursor:pointer}
+@container fu (max-width:870px){
+ #leavePlane kbd{display:none}
+ #leavePlane{font-size:11px;padding-inline:5px}
+ #planeInfo{font-size:11px;left:12px}
+}
+@media(max-height:850px){
+ .scene:not(.big) #planeInfo{top:43%;gap:2px;line-height:16px}
+ .observing:not(.big) #shotStamp{top:65px;line-height:1.45}
+}

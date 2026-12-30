@@ -1,0 +1,67 @@
+/* FocusUp cameras. The target lock is independent of the axis constraint. */
+#fuScene{container:fu / inline-size}
+#fuCameraBar{display:flex;align-items:stretch;position:absolute;top:16px;left:50%;transform:translateX(-50%);gap:8px;pointer-events:auto;white-space:nowrap;z-index:3}
+#fuCameraBar #fuViews{position:static;transform:none}
+#fuTargetLock{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 9px;background:#fff;border:1px solid var(--edge);border-radius:4px;color:#415b76;font-size:12px;height:auto}
+#fuTargetLock svg{width:15px;height:15px}
+#fuTargetLock kbd{font:11px/15px Arial,sans-serif;min-width:16px;margin-left:2px;color:#627b98;border-radius:3px;border:1px solid #c4d2e2}
+#fuTargetLock:hover,#fuTargetLock[aria-pressed=true]{background:#eaf3ff;color:#075eb5;border-color:#abc8e8}
+#fuTargetLock[aria-pressed=true] span{font-weight:600}
+#fuScene[data-tracking=pending] #fuTargetLock{color:#805225;border-color:#dfc39e;background:#fff9ef}
+#fuPivot{position:absolute;width:17px;height:17px;border:1.5px solid #1566b2;border-radius:50%;box-shadow:0 0 0 1px #ffffffb0,inset 0 0 0 1px #ffffffb0;transform:translate(-50%,-50%);pointer-events:none}
+@container fu (max-width:830px){
+ #fuTargetLock kbd{display:none}
+ #fuCameraBar #fuViews button{padding-inline:9px;font-size:11px}
+ #fuCameraBar{gap:6px}
+}
+@container fu (max-width:650px){
+ #fuCameraBar{top:58px}
+ #fuCameraBar #fuViews button{height:27px;padding-inline:10px}
+ #fuTargetLock{font-size:11px;padding-inline:8px;gap:4px}
+}
+@container fu (max-width:345px){
+ #fuCameraBar #fuViews button{padding-inline:7px}
+ #fuTargetLock{padding-inline:6px}
+ #fuLegend{bottom:48px}
+}
+@media(max-width:985px){
+ .focusUp .sceneTop{top:10px}
+ .focusUp .sceneTop .hint{margin-top:2px;line-height:1.2}
+}
+@media(min-width:986px) and (max-width:995px),(min-width:651px) and (max-width:820px){
+ .focusUp .compat{top:54px;right:15px;left:auto}
+}
+/* Full screen covers the normal pulse selector. Reuse its PP, RP and MP
+   colours and place this copy in the view-title slot. */
+#fuPulsePick{display:none}
+.focusUp .scene.big #view{visibility:hidden}
+.scene.big #fuPulsePick{display:flex;position:absolute;top:18px;left:24px;pointer-events:auto;background:#fff;border:1px solid var(--edge);border-radius:4px}
+#fuPulsePick button{width:41px;height:26px;padding:0;font-size:12px;border-radius:3px}
+#fuPulsePick button+button{border-left:1px solid var(--line)}
+#fuPulsePick [aria-pressed=true]{font-weight:600;background:#fdf1e8;color:#a93d0c}
+#fuPulsePick [data-fu-pulse=rp][aria-pressed=true]{background:#f0ecfa;color:#63459b}
+#fuPulsePick [data-fu-pulse=pp][aria-pressed=true]{background:#e5f5f5;color:#046d6a}
+#fuPulsePick [aria-disabled=true]{color:#8393a7}
+@media(max-height:850px),(max-width:1100px){
+ .scene.big #fuPulsePick{top:9px;left:12px}
+}
+@media(max-width:985px){
+ #fuPulsePick button{width:34px}
+}
+/* Separate a no-target propagation reference from the incident field.
+   Keep the line samples distinguishable without relying on hue. */
+#fuBeamKey{display:flex;align-items:center;gap:14px;position:absolute;bottom:30px;left:0;white-space:nowrap;pointer-events:auto;color:#3f566f;font-size:11px;line-height:18px}
+#fuBeamKey span{display:flex;align-items:center;gap:5px}
+#fuBeamKey span::before{content:'';width:23px;border-top:2px solid var(--beam)}
+#fuBeamKey span+span::before{border-top-style:dashed}
+@media(max-width:700px),(min-width:821px) and (max-width:950px){
+ .scene:not(.big) #fuBeamKey{bottom:-17px}
+ .focusUp .scene:not(.big) #ruler.isNote{left:auto;right:13px;bottom:50px}
+}
+@media(max-width:480px){
+ #fuBeamKey{gap:9px;font-size:10.5px}
+ #fuBeamKey span::before{width:19px}
+}
+@media(max-width:540px){
+ .focusUp .scene.big #ruler.isNote{left:auto;right:13px;bottom:84px}
+}

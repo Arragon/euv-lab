@@ -1,0 +1,308 @@
+/* A non-modal, page-local measuring surface. The transparent parent never
+   captures the scene or the time rail. */
+#winLayer{position:absolute;pointer-events:none;isolation:isolate;z-index:9}
+#winLayer:has(.moving){cursor:grabbing}
+.measureWin{position:absolute;pointer-events:auto;display:grid;grid-template-rows:36px minmax(0,1fr);font-size:12px;background:white;border:1px solid #c0cfdf;box-shadow:0 1px 4px #203d5810;container:instrument / size;min-width:0;min-height:0}
+.measureWin[data-place=float],.measureWin.moving{border-radius:6px;box-shadow:0 6px 24px #203d5824,0 1px 5px #24466a17}
+.measureWin.front[data-place=float],.measureWin.moving{border-color:#6e9cc9;box-shadow:0 7px 24px #1d3e6226,0 1px 4px #24466a21}
+.measureWin.moving{opacity:.88;cursor:grabbing}
+#winPreview{position:absolute;display:grid;place-items:center;z-index:2147483646;background:#c5e2ff99;border:2px dashed #1768bd;color:#084b8a;font-weight:600;pointer-events:none}
+.winBar,.winMove,.winPositions,#winQuick,#layoutToggle,.wmHead,.wmOpen,.wmTools,.wmFoot,#saveLayout,#myLayouts>div{display:flex;align-items:center}
+.winBar{background:#f4f7fb;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:1px solid #d5e0eb;padding:0 6px;gap:1px;user-select:none}
+.front .winBar{background:#eef5fc}
+.winMove{gap:8px;cursor:grab;touch-action:none;height:100%;flex:1;min-width:0;padding-right:7px;color:#516881;white-space:nowrap;overflow:hidden}
+.winMove:active{cursor:grabbing}
+.winMove b{font:650 14px Arial;color:#19324d;letter-spacing:.1px}
+.winMove svg{color:#7c91a9}
+.winMove time{margin-left:auto;color:#114f8c;font:600 12px/1.3 ui-monospace,Consolas,monospace}
+.winBar button{height:26px;width:27px;color:#465e79;padding:0}
+.winBar button:hover,.winBar button[aria-expanded=true]{background:#dce9f7;color:#075fb8}
+.winPositions{position:absolute;right:5px;top:33px;z-index:5;border:1px solid var(--edge);border-radius:5px;padding:5px;gap:2px;box-shadow:0 5px 16px #1b3c6024;background:white}
+.winPositions button{height:46px;width:53px;padding:0;flex-direction:column;gap:3px}
+.winGrip{position:absolute;touch-action:none;display:none;z-index:3}
+.measureWin[data-place=float] .winGrip,.measureWin[data-place=bottom] [data-edge=n],.measureWin[data-place=bottom]:not(.lastDock) [data-edge=e],.measureWin[data-place=left] [data-edge=e],.measureWin[data-place=right] [data-edge=w]{display:block}
+.winGrip:is([data-edge=n],[data-edge=s]){width:calc(100% - 14px);height:8px;left:7px;cursor:ns-resize}
+.winGrip[data-edge=n]{top:-5px}
+.winGrip[data-edge=s]{bottom:-4px}
+.winGrip:is([data-edge=w],[data-edge=e]){top:6px;height:calc(100% - 12px);width:8px;cursor:ew-resize}
+.winGrip[data-edge=w]{left:-5px}
+.winGrip[data-edge=e]{right:-5px}
+.winGrip:is([data-edge=sw],[data-edge=ne],[data-edge=se],[data-edge=nw]){width:15px;height:15px}
+.winGrip[data-edge=se]{bottom:-4px;right:-4px;cursor:nwse-resize}
+.winGrip[data-edge=se]:after{content:"";position:absolute;bottom:6px;right:6px;width:9px;height:9px;background:repeating-linear-gradient(135deg,transparent 0 2px,#88a1b8 2px 3px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.winGrip[data-edge=ne]{top:-6px;right:-6px;cursor:nesw-resize}
+.winGrip[data-edge=nw]{top:-6px;left:-6px;cursor:nwse-resize}
+.winGrip[data-edge=sw]{bottom:-6px;left:-6px;cursor:nesw-resize}
+.measureWin:not([data-place=float]) .winGrip:hover{background:#a3cdfa88}
+.measureWin:not([data-place=float]) [data-edge=n]:after{content:"";position:absolute;left:calc(50% - 20px);width:40px;top:2px;height:3px;background:#a8b9cb;border-radius:3px}
+#layoutToggle{gap:6px;font-size:13px;height:33px}
+#layoutToggle.lit,#layoutToggle[aria-expanded=true]{background:#edf5ff;border-color:#a5c6ea;color:#075fb8}
+#layoutMenu{position:fixed;z-index:45;width:345px;max-height:calc(100dvh - 79px);overflow:auto;border:1px solid #c7d3e2;border-radius:7px;background:#fff;box-shadow:0 7px 25px #25446723,0 2px 5px #2544670a;padding:14px 16px 10px;font-size:13px}
+.wmHead{justify-content:space-between}
+.wmHead b{font-size:15px}
+#layoutMenu button{font-size:13px;height:30px;padding:0 8px;gap:6px}
+#layoutMenu #clearWindows{color:#175ea8}
+#layoutMenu #clearWindows:disabled{color:#78899b}
+.wmOpen,.wmTools,#saveLayout{gap:7px;margin-top:9px}
+.wmOpen button,.wmTools button{flex:1;border:1px solid var(--edge);font-weight:550}
+.wmOpen i{border:1px solid #9cafc3;border-radius:50%;width:7px;height:7px}
+.wmOpen [aria-pressed=true] i{background:#0b68c6;border-color:#0b68c6}
+.wmOpen button[aria-pressed=true],.winPositions button[aria-pressed=true],#meterTitle #winQuick [aria-pressed=true]{color:#075fb8;background:#e9f3ff;border-color:#a0c2e9}
+.wmSection{margin-top:18px;font-weight:600}
+#layoutMenu .wmTools button{height:66px;flex-direction:column;gap:5px;font-weight:500}
+.wmTools button svg{color:#3b648d}
+#myLayouts{max-height:160px;overflow:auto}
+#myLayouts>div{border-bottom:1px solid #e4eaf1;padding:3px 0}
+#layoutMenu .wmRecall{flex:1;min-width:0;display:block;text-align:left;text-overflow:ellipsis;overflow:hidden;color:var(--accent)}
+#saveLayout input{min-width:0;flex:1;border:1px solid #bdccdc;padding:7px 9px;border-radius:4px;color:var(--ink)}
+#layoutMenu #saveLayout button{height:34px;padding-inline:18px}
+#layoutStatus{color:var(--dim);font-size:12px;line-height:1.65;margin:7px 0 13px}
+.wmFoot{border-top:1px solid var(--line);justify-content:space-between;padding-top:8px}
+#winQuick{display:none;gap:4px}
+.usingWindows #winQuick{display:flex}
+.usingWindows #timePanel>:not(#meterTitle),.usingWindows #liveNote{display:none!important}
+.usingWindows #meterTitle{border-bottom:none;padding:0}
+.usingWindows #timePanel{grid-template-columns:1fr;grid-template-rows:32px;gap:0}
+.usingWindows #sensors:has(#timePanel:not([hidden])){padding-block:5px}
+.usingWindows{background:#edf2f7}
+.usingWindows #guide,.usingWindows #sensors,.usingWindows #topLayers{background:white}
+#meterTitle #winQuick button{font-size:12px;font-weight:500;border:1px solid #d1deed;background:#fff;padding:0 7px;gap:4px;height:25px}
+#meterTitle #winQuick button:hover{background:#e4effc}
+#meterTitle #winQuick #winHide{border-color:transparent;color:#536980}
+#timePanel .miniPop{display:inline-flex;padding:0 2px;font-size:13px;font-weight:650;color:#145c9e;gap:4px;height:24px}
+#timePanel .miniPop:hover{background:#e4effc}
+#timePanel .winUnit{font-size:11px;font-weight:500;color:#526980}
+#timePanel .miExpand{color:#566e85}
+#meterTitle #livePower{min-width:154px}
+@container (max-width:1020px){
+ .usingWindows #meterTitle>span:first-of-type,#timePanel .winUnit{display:none}
+}
+@container (max-width:890px){
+ #meterTitle #winQuick button svg,#timePanel .miniPop svg{display:none}
+ #timePanel .miniPop{font-size:12px}
+ .usingWindows #meterTitle>b{display:none}
+}
+@container (max-width:735px){
+ #timePanel .miniPop{font-size:11px;padding:0}
+ #meterTitle #livePower{min-width:0}
+ #meterTitle #winQuick button{padding-inline:4px}
+ #meterTitle #winQuick #winArrange{display:none}
+ .usingWindows #meterTitle{display:flex;flex-wrap:wrap}
+}
+@media(min-width:821px) and (max-width:1340px){
+ #layoutToggle{padding:0 8px}
+ header .actions{gap:7px}
+}
+@media(max-width:1210px){
+ #layoutToggle span,#layoutToggle svg+span+svg{display:none}
+ #layoutToggle{height:31px;width:31px;padding:0}
+}
+@media(min-width:821px) and (max-width:1090px){header nav{gap:9px}header{gap:12px;padding-inline:10px}}
+@media(max-width:820px){#layoutToggle{display:none}}
+/* All measurements use the original image and waveform controllers. */
+.winBody.miDisplay{padding:0 10px;grid-template-rows:39px minmax(0,1fr) 27px;min-width:0}
+.winBody .miTools{gap:6px;white-space:nowrap;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.winBody button,.winBody select{font-size:12px;height:26px;gap:4px;padding:0 7px;color:#314b66}
+.winBody .miTools button,.winBody .miTools select{border-radius:4px;border:1px solid var(--edge);background:#fff}
+.winBody .miTools button:hover{background:#edf5ff;color:#075fb8}
+.winBody .miSelect{flex-shrink:0}
+.winBody .miSelect button{border-radius:0}
+.winBody .miSelect button:first-child{border-radius:4px 0 0 4px}
+.winBody .miSelect button:last-child{border-radius:0 4px 4px 0}
+.winBody .miSelect button+button{margin-left:-1px}
+.winBody button[aria-pressed=true]:not([data-signal]){position:relative;background:#e7f2ff;border-color:#9bbfe5;color:#075fb8;z-index:1}
+.winBody .miTools select{min-width:72px;appearance:auto;max-width:119px;font-weight:400}
+.winBody .miTools label{gap:3px;font-size:12px}
+.winBody .miTools input{height:13px;width:13px}
+.winBody .miScale,#winEPDmiSpan{margin-left:auto}
+.winBody .miPair{display:grid;min-height:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);margin:0}
+.winBody .miPair.single{grid-template-columns:minmax(0,1fr)}
+.winBody .miCamera{grid-template-rows:28px minmax(0,1fr) 55px}
+.winBody .miCaption{padding:0 7px;gap:6px;min-width:0}
+.winBody .miCaption b,.winBody .miCaption span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.winBody .miCaption button{margin-left:auto;padding:0;color:var(--accent)}
+.winBody .miFrame{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.winBody .miFrame canvas{max-width:100%;max-height:100%;touch-action:none;cursor:crosshair}
+.winBody .miFrame canvas:focus-visible{outline-offset:-2px}
+.winBody .miStats>div{font-size:11px;padding-left:6px}
+.winBody .miStats strong{font-size:12px;margin-top:1px;line-height:1.35}
+.winBody .miStatus{overflow:hidden;min-width:0;white-space:nowrap;gap:6px;font-size:11px}
+.winBody .miStatus span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.winBody .miStatus strong{flex-shrink:0;font-size:12px}
+.winBody .miStatus button{padding:0;height:23px;color:#075fb8}
+.winBody .miFrame output{font-size:11px;padding:1px 4px;right:3px;top:3px}
+.winBody .miFrame output.noLight{font-size:12px;text-align:center;padding:4px}
+#winEPDmiLanes{--col:230px;--start:78px;display:grid;grid-template-rows:26px minmax(0,1fr) 25px;font-size:12px;overflow:hidden}
+#winEPDmiWave{position:absolute;top:0;left:var(--start);width:calc(100% - var(--start) - var(--col) - 8px);height:100%;touch-action:none;cursor:crosshair}
+#winEPDmiWave:focus-visible{outline-offset:-2px}
+#winEPDmiLanes .miLane :is(button,strong){display:flex;padding:0 0 0 8px;font:600 12px Arial;align-items:center;justify-content:start;height:100%;gap:4px;color:var(--series);border-radius:0}
+#winEPDmiLanes .miAxis>b{padding-left:8px}
+#winEPDmiLanes .miNums{font-size:12px;padding:0 8px 0 0;gap:2px}
+#winEPDmiLanes .miNums span{font-size:12px}
+#winEPDmiLanes .miUnits span,#winEPDmiLabels span{font-size:10.5px}
+#winEPDmiLabels{margin-right:8px}
+#winEPDmiBand{display:none}
+#winEPDmiTable table{width:max-content;min-width:100%}
+#winEPDmiTable :is(th,td){font-size:12px;padding:4px 6px}
+#winEPDmiTable td:first-child{padding:0}
+#winEPDmiTable button{height:21px}
+#winEPDmiTable th{z-index:2}
+@container instrument (max-width:810px){
+ .winBody .miTools button[id$=CSV],#winEPDmiExport,.winBody button[id$=miOrigin]{font-size:0;gap:0;padding:0 5px}
+ .winBody .miTools button[id$=CSV] svg,#winEPDmiExport svg,.winBody button[id$=miOrigin] svg{width:14px}
+ .winBody .miCaption span{display:none}
+ .winBody .miPair:not(.single) .miStats{grid-template-columns:1fr 1fr;row-gap:2px}
+ .winBody .miPair:not(.single) .miStats>div{display:flex;gap:4px;align-items:center;justify-content:space-between;padding:0 6px}
+ .winBody .miPair:not(.single) .miStats strong{white-space:nowrap}
+ .winBody .miPair:not(.single) .miStats>div:nth-child(odd){border:0}
+}
+@container instrument (max-width:715px){
+ #winEPDmiLanes{--start:66px;--col:135px}
+ #winEPDmiLanes .miNums:not(.miUnits .miNums){grid-template-columns:1fr 1fr}
+ #winEPDmiLanes .miNums:not(.miUnits .miNums)>:last-child{display:none}
+ .hasReference #winEPDmiLanes .miNums:not(.miUnits .miNums)>:last-child{display:block}
+ .hasReference #winEPDmiLanes .miNums:not(.miUnits .miNums)>:nth-child(2){display:none}
+ #winEPDmiLanes .miUnits .miNums{display:none}
+ #winEPDmiLanes .miLane small{font-size:10px}
+ .winBody .miPair:not(.single) .miStats{grid-template-columns:1fr;row-gap:0;padding:3px 0}
+ .winBody .miPair:not(.single) .miStats>div{border:0;line-height:1.15}
+ .winBody .miPair:not(.single) .miStats>div:nth-child(2),.winBody .miPair:not(.single) .miStats>div:nth-child(4){display:none}
+ .winBody .miPair:not(.single) .miStats>div:nth-child(3){grid-row:2}
+ .winBody[data-kind=PCAM] .miPair:not(.single) .miStats>div:nth-child(2){display:flex}
+ .winBody[data-kind=PCAM] .miPair:not(.single) .miStats>div:nth-child(3){display:none}
+ .winBody .miCamera{grid-template-rows:27px minmax(0,1fr) 47px}
+}
+@container instrument (max-width:538px){
+ .winMove span,#winEPDmiLanes .miLane small,.winBody .miStatus span{display:none}
+ .winBody .miStatus{justify-content:center}
+ .winBody .miStatus strong{font-size:11.5px}
+ #winEPDmiLanes{--start:45px;--col:75px}
+ #winEPDmiLanes .miNums:not(.miUnits .miNums){display:flex;justify-content:end}
+ #winEPDmiLanes .miNums:not(.miUnits .miNums)>:nth-child(n+2),
+ .hasReference #winEPDmiLanes .miNums:not(.miUnits .miNums)>:first-child{display:none}
+ .hasReference #winEPDmiLanes .miNums:not(.miUnits .miNums)>:last-child{display:block}
+
+ .winBody .miTools button{padding:0 5px}
+ .winBody .miTools label{font-size:11px}
+ .winBody .miSelect button{padding:0 5px;font-size:11.5px}
+ .winBody .miTools select{font-size:11px;max-width:90px;padding:0 2px}
+ #winEPDmiSpan,#winEPDmiRef{font-size:0;gap:0;padding:0 5px}
+ .winBar button[data-action=inspect]{display:none}
+}
+@container instrument (max-width:436px){
+ .winBody.miDisplay{padding:0 6px}
+ .winBody .miTools{gap:4px}
+
+ .winBody .miScale{margin-left:auto}
+ .winBody .miPair{gap:5px}
+ .winBody .miStats>div{font-size:10px;padding:0 3px}
+ .winBody .miStats strong{font-size:11px}
+ .winMove{gap:4px;padding-right:4px}
+ .winMove time{font-size:11px}
+ .winBody .miPair.single .miStats{grid-template-columns:1fr 1fr;gap:2px}
+ .winBody .miPair.single .miStats>div{display:flex;align-items:center;justify-content:space-between;padding:0 5px}
+ #winEPDmiLayout{width:85px}
+ .winBody .miFrame output.noLight{font-size:11px}
+ .winBody .miCaption button{font-size:11px}
+}
+@container instrument (max-width:330px){
+ .winBody .miCaption button{font-size:0}
+ .winBody .miCaption button:after{content:"↗";font-size:14px}
+ .winMove svg{display:none}
+ .winBar{padding:0 3px}
+ .winBar button{width:24px}
+ .winBody .miTools button{padding-inline:3px}
+ .winBody .miPair:not(.single) .miStats>div{padding-inline:3px}
+}
+@container instrument (max-height:307px){
+ .winBody.miDisplay{grid-template-rows:34px minmax(0,1fr) 21px}
+ .winBody .miCamera{grid-template-rows:23px minmax(0,1fr) 41px}
+ .winBody .miStats>div{line-height:1.08}
+ .winBody .miStats strong{line-height:1.12}
+ #winEPDmiLanes{grid-template-rows:20px minmax(0,1fr) 20px}
+ #winEPDmiLanes .miLane{min-height:0}
+ #winEPDmiLanes .miLane :is(button,strong){min-height:0}
+}
+@container instrument (min-height:435px) and (max-width:510px){
+ .winBody .miPair:not(.single){grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+.winBody .winCameraPrefs{display:flex;align-items:center;gap:7px}
+.winBody [data-action=prefs]{display:none}
+.winBody .miCaption button{height:21px}
+.winBody .miStats>div{line-height:1.3}
+.winUnits{font:500 11px Arial;color:#415b78;white-space:nowrap}
+#winEPDmiLanes .miUnits b{visibility:hidden}
+#winEPDmiLanes .miUnits{border-bottom:none}
+#winEPDmiLanes .miLane {line-height:1}
+#winEPDmiLanes .miUnits .miNums{white-space:nowrap}
+#winEPDmiNote{margin-left:5px;flex:1}
+#winEPDmiSee{font-size:11px}
+@container instrument (max-width:538px){
+ .winBody[data-kind=EPD] .miStatus{justify-content:space-between;padding-inline:5px}
+ .winBody .miTools [data-action=prefs]{display:flex;padding-inline:4px}
+ .winBody .winCameraPrefs{display:none;position:absolute;padding:12px;background:#fff;top:69px;left:7px;box-shadow:0 4px 14px #173f661f;z-index:6;border:1px solid var(--edge);border-radius:4px;gap:13px}
+ .winBody .miTools .winCameraPrefs select{max-width:145px;font-size:13px}
+ .winBody .miTools .winCameraPrefs label{font-size:13px}
+ .winBody [data-action=prefs][aria-expanded=true]+.winCameraPrefs{display:flex}
+ .winBody .miPair:not(.single) .miStats>div{min-height:15px}
+}
+@container instrument (max-width:600px){
+ .winBody .miTools button[data-img=pair]{font-size:0;gap:0}
+ .winBody .miTools button[data-img=pair]:after{content:"双路";font-size:12px}
+}
+@container instrument (max-width:302px){
+ .winBody .miTools button[id$=CSV]{display:none}
+ .winBody .miTools .miSelect button{padding-inline:3px}
+ #winEPDmiLayout{width:66px;min-width:0}
+}
+@container instrument (max-width:260px){
+ .winBody .miTools button[id$=miOrigin]{display:none}
+ .winMove time{font-size:10px}
+ .winMove b{font-size:12px}
+ .winBody .miTools .miSelect button{padding-inline:2px}
+ #winEPDmiExport{display:none}
+}
+@container instrument (max-height:307px){
+ .winBody .miPair:not(.single) .miStats>div{line-height:1.25}
+ .winBody .miPair:not(.single) .miStats strong{line-height:1.25}
+}
+@media(max-width:975px) and (min-width:821px){
+ header .actions{gap:3px}
+ header #scenarios{min-width:92px}
+}
+#mi3D{color:#075eb7;background:#edf5ff;border:1px solid #abc7e5;height:32px;padding:0 10px;font-size:13px}
+#mi3D:hover{background:#dfeeff}
+.winBar button[data-action=pair]{width:auto;color:#075fb8;padding:0 6px;gap:4px}
+.winBar button[data-action=pair]:hover{background:#dcecff}
+.measureWin.linked3D .winMove{cursor:default}
+.measureWin.linked3D .winBar button:not([data-action=pair]),.withLinked3D #winQuick :is(#winHide,#winArrange){display:none}
+.measureWin.linked3D .winBar button[data-action=pair]{border:1px solid #aac8ea;background:white}
+.measureWin.linked3D [data-edge=w]:after{content:"";position:absolute;left:0;top:calc(50% - 23px);height:46px;width:3px;border-radius:2px;background:#98aec2}
+.measureWin.linked3D .miCaption button{font-size:12px}
+.measureWin.linked3D .miCaption button:after{content:none}
+@container instrument (max-width:396px){
+ .measureWin:not(.linked3D) .winBar button[data-action=pair] span{display:none}
+ .measureWin:not(.linked3D) .winBar button[data-action=pair]{width:25px;padding:0}
+}
+@container instrument (max-width:280px){
+ .winMove time{font-size:10px;font-family:Arial,sans-serif}
+}
+@container instrument (min-height:420px) and (max-width:655px){
+ .winBody .miPair:not(.single){grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .winBody .miPair:not(.single) .miStats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .winBody .miPair:not(.single) .miStats>div:nth-child(n){display:block;grid-row:auto;line-height:1.4}
+ .winBody .miPair:not(.single) .miStats>div:not(:first-child){border-left:1px solid var(--line)}
+ .winBody .miPair:not(.single) .miStats strong{font-size:12px}
+ .winBody .miCaption span{display:block}
+}
+@media(max-width:1160px){#miPhase{display:none}#mi3D{margin-left:auto}}
+/* Reserve a separate baseline for coordinates above the view controls. */
+@container fu (max-width:700px){
+ .sideDocked #fuLegend{left:14px;bottom:54px;font-size:11px;gap:7px}
+ .sideDocked #fuBeamKey{bottom:24px}
+ .sideDocked #fuCameraBar{top:62px}
+ .timeView .sideDocked #shotStamp{top:99px}
+ .sideDocked .sceneTop .hint{font-size:11px}
+}
+.usingWindows .scene.big{margin:0!important;z-index:10}
+body:has(.usingWindows .scene.big) #winLayer{visibility:hidden}

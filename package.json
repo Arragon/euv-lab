@@ -1,0 +1,28 @@
+{
+  "name": "euv-lab",
+  "version": "9.2.0",
+  "description": "Interactive EUV optics laboratory",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs",
+    "dev": "node serve.mjs",
+    "gateway": "node connect/gateway.mjs",
+    "guides:check": "node tools/guides.mjs",
+    "guides:sync": "node tools/guides.mjs --sync",
+    "prebuild": "npm run guides:check",
+    "qa:desktop": "python qa/unified.py && python qa/connect.py && python qa/fusion.py && python qa/kit.py && python qa/gateway.py"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

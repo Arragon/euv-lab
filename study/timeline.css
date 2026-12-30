@@ -1,0 +1,270 @@
+#topLayers{min-width:0}
+#timeDeck,#timePanel,#shotStamp,#rayPicker[hidden],.pure :is(#tags,#leaders,#fuFaceKey,#fuPivot,#fuLabels){display:none!important}
+.timeHeader label{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;cursor:pointer}
+.timeHeader input{margin:0;accent-color:var(--accent)}
+#noPaths{position:absolute;top:49%;width:100%;text-align:center;font-size:13px;color:var(--dim);pointer-events:none}
+#timeModeOpen{gap:4px;color:#095dad}
+#timeModeOpen svg{width:13px;fill:currentColor}
+.timeView :is(#fuControls,#pulseStrip,#sensors>.line,#summary,#fuFaceKey,#tiles){display:none!important}
+.timeView #timeDeck,.timeView #timePanel,.timeView #shotStamp{display:block!important}
+.timeView #fuLegend{gap:12px}
+.timeView #fuLegend b{margin-left:1px}
+.timeView #shotStamp{position:absolute;top:82px;left:var(--pad);font-size:12px;color:#48647e;line-height:1.7;pointer-events:none;background:#f7fbffca}
+#shotStamp strong{display:block;color:#153456;font-size:15px}
+#shotStamp small{display:block;font-size:11.5px}
+#timeDeck,#timePanel{font-size:12px;container-type:inline-size}
+#shotActions,.timeField,.timeHeader{display:flex;align-items:center;gap:9px}
+#shotActions{line-height:1.2}
+#shotActions button,#shotActions select,.timeField{height:29px;font-size:12px;padding:0 8px}
+#shotActions select,.timeField,#shotActions .bare{border:1px solid var(--edge);border-radius:4px;background:white}
+#shotActions .bare:hover{background:var(--hover)}
+#shotActions #timePlay{min-width:71px}
+#shotActions #shotAbout{width:29px;min-width:29px;padding:0;color:#39628a}
+#shotAbout:is(:hover,[aria-expanded=true]){background:#eaf3fe;color:var(--accent)}
+#shotActions #shotAbout svg{width:17px;height:17px}
+#shotInfo{position:fixed;inset:auto;margin:0;z-index:60;width:min(352px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;border-radius:7px;border:1px solid var(--edge);box-shadow:0 5px 20px #18385922;background:var(--paper);color:var(--body);font-size:13px;line-height:1.65;padding:10px 14px}
+#shotInfo::backdrop{background:transparent}
+#shotInfo :is(.shotHead,.shotFoot){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#shotInfo button{padding:0;height:27px;font-size:12px}
+#shotInfo #shotDismiss{width:27px;color:var(--dim);margin-right:-5px}
+#shotInfo #shotDismiss svg{width:16px}
+#shotInfo .shotHead{color:var(--ink);margin-bottom:6px}
+#shotInfo .shotFoot{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+#shotInfo .guideText{display:block;min-height:0;height:auto}
+#shotInfo #partName{display:block;margin:0 0 3px}
+#shotInfo #shotBasics{margin:0}
+#shotInfo #citation{margin-top:4px}
+.timeField{font-family:Arial,sans-serif;gap:3px}
+.timeField input{width:68px;text-align:right;appearance:textfield;color:var(--ink);padding:0 2px}
+.timeField input::-webkit-inner-spin-button{display:none}
+#shotSetup{margin-left:auto}
+.timeTrack{height:24px;position:relative;margin:0}
+#timeBars{height:4px;display:flex;overflow:hidden;border-radius:3px;gap:0;position:absolute;inset:10px 7px 0}
+#timeBars i{box-shadow:inset 1px 0 #fff}
+#timeBars:after{content:'';position:absolute;inset:0 0 0 var(--progress);background:#f8fcff70}
+#timeRail{position:absolute;inset:0;width:100%;height:24px;margin:0;cursor:ew-resize;appearance:none;background:none;touch-action:none}
+#timeRail::-webkit-slider-thumb{appearance:none;border-radius:50%;width:15px;height:15px;border:2px solid #fff;background:#075fb8;box-shadow:0 0 0 1px #075fb8}
+#timeRail::-moz-range-thumb{background:var(--accent);border:2px solid white}
+#timeTicks{display:flex;align-items:center;justify-content:space-between;gap:2px}
+#timeTicks button{gap:6px;height:25px;padding:0 6px;font-size:11.5px;color:var(--dim)}
+#timeTicks b{color:var(--col)}
+#timeTicks button[aria-pressed=true]{background:#ecf4fd;color:#143f6f}
+#timeTicks button:before{content:'';background:var(--col);width:5px;height:5px;border-radius:50%}
+#timePanel{color:var(--body)}
+.timeHeader{gap:13px;min-height:24px}
+.timeHeader b{font-size:13px;color:var(--ink)}
+#gateInfo{color:var(--dim)}
+.timeHeader label{margin-left:auto}
+#timeLarge{font-size:12px;padding:0;height:24px}
+#timeLarge svg{width:14px}
+#timeImages,#timeEnlarged{display:grid;grid-template-columns:1fr 1fr minmax(142px,17%);gap:16px;align-items:center;margin-top:8px}
+.gate{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(130px,.86fr);align-items:center}
+.gate canvas{display:block;width:100%;max-height:clamp(110px,15vh,166px);object-fit:contain;background:#eaf1f7}
+.tRead{display:grid;row-gap:4px;line-height:1.4;font-size:12px}
+.tRead>div{display:flex;justify-content:space-between;gap:3px;white-space:nowrap;color:#536980}
+.tRead b{color:#203850;font-weight:550}
+.tRead strong{color:var(--ink);font-size:12.5px;margin-bottom:2px}
+.tModel{border-left:1px solid var(--line);padding-left:14px}
+#timeEnlarged{grid-template-columns:1fr 1fr}
+#timeEnlarged .gate{grid-template-columns:1fr}
+#timeEnlarged canvas{max-height:none}
+#timeEnlarged .tModel{display:none}
+#timeEnlarged .tRead{font-size:14px}
+.timeView:has(.scene.big) #guide{position:fixed;inset:auto 0 0;z-index:6;background:white}
+.timeView .scene.big{bottom:110px;height:auto}
+@container (max-width:855px){
+ #timeTicks button{padding:0 3px;font-size:11px;gap:4px}
+ #timeTicks button:before{display:none}
+ #timeImages{gap:12px;grid-template-columns:1fr 1fr 126px}
+ #timeImages .gate{gap:7px;grid-template-columns:minmax(0,1fr) 113px}
+ .tRead,.tRead strong{font-size:11px}
+ .tModel{padding-left:8px}
+ #shotActions{gap:5px}
+ #shotActions button,#shotActions select,.timeField{padding:0 4px;font-size:11.5px}
+}
+@container (max-width:700px){
+ #timeTicks button{flex-direction:column;gap:0;height:36px;line-height:1.5}
+ #timeImages{grid-template-columns:1fr 1fr;gap:6px 12px}
+ #timeImages .tModel{grid-column:1/-1;display:flex;gap:4px;justify-content:space-between;border:0;padding:0}
+ .tModel strong{display:none}
+ .timeHeader{gap:7px}
+ .timeHeader span{font-size:11px}
+ #shotActions{flex-wrap:wrap}
+ #timePlay{min-width:56px!important}
+ #shotSetup{padding:0}
+}
+@container (max-width:545px){
+ #timeImages .gate{grid-template-columns:1fr;gap:4px}
+ #timeImages .tModel{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;border-top:1px solid var(--line);padding-top:5px}
+ #gateInfo{order:3;width:100%}
+ .timeHeader{flex-wrap:wrap;gap:3px 10px}
+ #timeTicks button{padding:0;font-size:10.5px;height:23px}
+ #timeTicks span{display:none}
+ #shotActions{justify-content:space-between;gap:5px 3px}
+ #shotActions #timePlay{min-width:43px!important;gap:3px}
+ #timeImages .tRead{row-gap:2px}
+ #shotActions select,#shotActions button{font-size:11px}
+ #shotActions svg{width:12px}
+}
+@container fu (max-width:930px){
+ #fuCameraBar #fuViews button{padding-inline:7px;font-size:11px}
+ #fuCameraBar #fuTargetLock kbd{display:none}
+ #fuCameraBar #timeModeOpen svg{display:none}
+}
+@container fu (max-width:760px){
+ #fuCameraBar{top:54px}
+ .timeView #shotStamp{top:92px;font-size:11px}
+ #shotStamp strong{font-size:12px}
+ .timeView #fuLegend{gap:6px}
+ .timeView #fuLegend .shapeRead{display:none}
+}
+@container fu (max-width:395px){
+ #fuCameraBar #fuViews button{padding-inline:5px}
+ #fuCameraBar #fuTargetLock{padding-inline:5px}
+ #fuCameraBar #fuTargetLock svg{display:none}
+}
+@container fu (max-width:330px){
+ #fuCameraBar #fuViews button{padding-inline:4px;font-size:10.5px}
+ #fuCameraBar #fuTargetLock{font-size:10px;padding-inline:3px}
+}
+@media(min-width:1051px) and (max-width:1210px){
+ #switches{padding-inline:9px}
+ #sections{gap:3px}
+ #sections button,#modes button{padding:0 5px;font-size:11px}
+}
+@media(max-width:1050px){
+ .timeView:has(.scene.big) .scene.big{bottom:145px}
+}
+@media(min-width:821px) and (max-height:770px){
+ #timeImages .gate canvas{max-height:102px}
+ #timeImages .tRead{row-gap:2px}
+ #timeImages{margin-top:4px}
+ .timeView #shotStamp{top:64px}
+ #shotActions button,#shotActions select,.timeField{height:25px}
+ #timeTicks button{height:23px}
+ .timeTrack{margin-top:0}
+}
+@media(max-width:820px){
+ .timeView #sensors{display:block;padding:9px 12px}
+ .timeView #mobile{display:none}
+ .timeView main aside,main.timeView.diagnostics aside{display:block}
+ #modes button{padding-inline:5px!important}
+ #timeEnlarged{gap:8px}
+ #timeEnlarged .tRead{font-size:11px}
+}
+@media(max-width:390px){
+ #modes button{padding-inline:3px!important;font-size:10px!important}
+}
+#shotActions select{appearance:auto;width:auto;font-weight:400}
+.timeHeader label+label{margin-left:0}
+#timeModeOpen[aria-pressed=true]{font-weight:600}
+#timeDeck{padding-block:1px}
+#timeTicks button{border:1px solid transparent}
+#timeTicks button[aria-pressed=true]{border-color:#cbe1f5}
+@container (max-width:700px){
+ .timeHeader{flex-wrap:wrap;gap:3px 9px}
+ #gateInfo{order:3;width:100%}
+}
+@media(min-width:821px) and (max-width:1100px){
+ .timeView .scene:not(.big){min-height:310px}
+ main.timeView{min-height:820px}
+ .timeView #shotStamp{top:92px}
+}
+@media(min-width:821px) and (max-height:770px){
+ .timeView #timeImages .gate canvas{max-height:86px}
+ .timeView #timeImages .tRead{font-size:11px;line-height:1.25}
+ .timeView #timeTicks button{font-size:10.5px}
+}
+@media(max-width:380px){
+ #shotActions #timePlay svg{display:none}
+ #shotActions select{font-size:10.5px;padding-inline:2px}
+ .timeHeader label{font-size:10.5px;gap:2px}
+ .timeHeader #timeLarge svg{display:none}
+}
+
+/* The markers belong to the scale. The row below owns event selection. */
+#eventPins{position:absolute;inset:0 7px;pointer-events:none}
+#eventPins i{position:absolute;top:7px;width:2px;height:10px;transform:translateX(-1px);background:var(--col);box-shadow:0 0 0 1px white;border-radius:1px}
+.timeView .scene.big{bottom:130px}
+@media(max-width:820px){
+ .timeView .scene.big{bottom:160px}
+}
+@media(max-width:390px){
+}
+@media(min-width:821px) and (max-height:770px){
+ .timeView .scene #fuLabels{display:none}
+}
+.sharedShot #timeDeck{display:block!important}
+.sharedShot #pulseStrip{display:none!important}
+
+.sharedShot .legend{font-variant-numeric:tabular-nums}
+.awaitMP{height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:var(--dim)}
+#dropLayers{margin:6px 0;border-block:1px solid var(--line);padding:6px 0}
+#dropLayers label{display:flex;align-items:center;gap:4px;cursor:pointer}
+@container(max-width:925px){
+ #shotActions{gap:4px}
+ #shotActions :is(button,select,.timeField){padding-inline:5px}
+ #timeTicks button{padding-inline:3px;gap:4px}
+}
+#lifeMarks{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+#lifeMarks{z-index:2}
+#lifeMarks>div{position:absolute;top:15px;left:32%;transform:translateX(-50%);display:flex;align-items:center;pointer-events:auto;color:var(--dim);font-size:12px;gap:2px;white-space:nowrap}
+#lifeMarks>div>span{margin-right:6px}
+#lifeMarks button,#zoomChamber{height:28px;font-size:12px;border:1px solid transparent;gap:6px;padding:0 7px;font-variant-numeric:tabular-nums}
+#lifeMarks button b{font:600 12px Arial}
+#lifeMarks button span{color:var(--body);font-size:11.5px;min-width:46px;text-align:right}
+#lifeMarks button[aria-pressed=true],#lifeMarks button:hover{border-color:currentColor;background:white}
+.sceneTop .tools #zoomChamber{width:86px;color:var(--accent);white-space:nowrap;border-right:1px solid var(--line);border-radius:0}
+#zoomChamber:is(:hover,[aria-pressed=true]){background:#eaf3ff;border-color:#a4c5e7}
+#zoomChamber svg{width:15px}
+.scene[data-view="9"] #livePorts .probeLine:not(.selected){opacity:.30}
+@media(max-width:1350px){
+ #lifeMarks>div{top:12px;left:32%}
+ #lifeMarks>div>span{display:none}
+ #lifeMarks button{padding:0 5px}
+}
+@media(max-width:1200px){#lifeMarks>div{left:32%}#lifeMarks button span{display:none}}
+.scene[data-view="9"] #ruler{right:24px;bottom:59px}
+.scene[data-view="9"] #livePorts .probeLine:not(.selected){opacity:.33}
+@media(max-width:1100px){.sceneTop .tools #zoomChamber{width:36px}.sceneTop #zoomChamber span{display:none}}
+
+body:has(#rayEUV:not(:checked)) .legend .euvKey{display:none}
+
+.sharedShot .legend{white-space:nowrap}
+#shotActions #shotLoop{flex:none}
+.scene[data-view="9"] #leaders path{opacity:.43}
+.scene[data-view="9"] .key:not([aria-pressed=true]){background:#ffffffc9}
+.scene[data-view="9"] .key{width:112px;min-width:0}
+@media(max-height:780px){.scene[data-view="9"] .key{height:36px;font-size:11px;line-height:1.18;padding:2px}}
+
+
+@media(min-width:821px){
+ .timeView .scene:not(.big) #shotStamp{display:none!important}
+ .timeView #view{font-size:15px;gap:6px;max-width:190px;white-space:nowrap}
+ .timeView .sceneTop .hint{font:12px/1.5 var(--font-num);margin:1px 0 0 24px;color:#435f7b}
+ .timeView .sceneTop>div:first-child{font-variant-numeric:tabular-nums}
+ .timeView #guide,.sharedShot #guide{padding-block:5px 6px}
+ #timeDeck{font-variant-numeric:tabular-nums;padding:0}
+ #shotActions{gap:6px}
+ #shotActions #timePlay{min-width:66px;color:#0758a5;background:var(--active);border:1px solid #c7dff6}
+ #shotActions #timePlay:hover,#shotActions #timePlay[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}
+ #shotActions #timeBack{border-radius:4px 0 0 4px}
+ #shotActions #timeNext{margin-left:-7px;border-radius:0 4px 4px 0}
+ #shotActions :focus-visible{position:relative;z-index:1;outline:2px solid var(--focus);outline-offset:1px}
+ #shotActions .timeField{padding-inline:7px;gap:4px;cursor:text}
+ #shotActions .timeField:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #075fb815}
+ #shotActions .timeField input{font-weight:600;font-size:13px;width:66px}
+ #shotActions #shotLoop{border:1px solid var(--edge);gap:5px}
+ #timeTicks button{border-radius:4px;font-variant-numeric:tabular-nums}
+ #timeTicks button:before{display:none}
+ #timeTicks button b{font-size:12px}
+ #timeTicks button:hover{background:var(--hover)}
+ #timeTicks button[aria-pressed=true]{background:var(--active);border-color:#c3daf1}
+ #timeTicks span{color:#49617b;font-size:11.5px}
+ #timeRail:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+}
+@container(max-width:825px){
+ #shotActions{gap:4px}
+ #shotActions #timeNext{margin-left:-5px}
+ #timeTicks button b,#timeTicks span{font-size:11px}
+}

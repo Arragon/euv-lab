@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUV Lab · 前端开发模板</title>
+<style id="tokens">/*TOKENS*/</style>
+<style>
+body{margin:0;background:#f5f8fb}h1,h2,p{margin:0}h1{font-size:22px;color:var(--ink);letter-spacing:-.4px}h2{font-size:15px;color:var(--ink)}
+body>header{position:sticky;top:0;display:flex;align-items:center;gap:16px;background:white;z-index:10;height:60px;border-bottom:1px solid var(--line);padding:0 28px}
+header strong{font-size:18px;letter-spacing:-.5px}header strong span{color:var(--accent)}header .version{border-left:1px solid var(--line);padding-left:14px;color:var(--dim)}
+header button:first-of-type{margin-left:auto}
+main{display:grid;grid-template-columns:195px 1fr;max-width:1440px;margin:0 auto;padding:25px;gap:24px}
+nav{align-self:start;position:sticky;top:85px;max-height:calc(100vh - 96px);overflow:auto}
+nav a{display:block;color:var(--body);font-size:13px;text-decoration:none;padding:7px 10px;border-radius:4px}
+nav a:hover,nav [aria-current=true]{background:var(--active);color:var(--accent);font-weight:600}
+nav b{display:block;padding:14px 10px 6px;color:var(--dim);font-size:12px;font-weight:500}
+#samples{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;min-width:0}
+#samples>div:first-child,.wide{grid-column:1/-1}#samples>div:first-child p{margin-top:6px;color:var(--dim)}
+section{scroll-margin-top:78px;position:relative}section:has(.uiMenu:not([hidden])){z-index:2}
+.kHead,.actions{display:flex;align-items:center;gap:8px}section .kHead{border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:15px}
+.ui .kHead button{font-size:12px;height:26px;padding:0 6px}section>.kHead button:first-of-type{margin-left:auto}
+.name{font:11px ui-monospace,monospace;color:var(--dim)}
+.preview{min-height:95px}.preview>div+div{margin-top:10px}.preview .row{flex-wrap:wrap}
+.notes{font-size:12px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line);padding-top:11px;margin-top:14px}
+pre{padding:13px 15px;overflow:auto;max-height:400px;line-height:1.7;font-size:12px;background:#f0f4f8;color:#204363;white-space:pre-wrap;overflow-wrap:anywhere}
+#notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);color:white;border-radius:5px;background:#1b3756;padding:8px 18px;z-index:11}
+#notice:empty{display:none}
+#swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+#swatches>div{display:grid;gap:4px;font:12px/1.4 ui-monospace,monospace;color:var(--dim)}
+#swatches i{height:34px;border:1px solid #152e4512;border-radius:4px}#swatches b{color:var(--ink);font-weight:500}
+@media(max-width:1170px){#samples{grid-template-columns:1fr}#swatches{grid-template-columns:repeat(5,1fr)}}
+</style></head>
+<body class="ui">
+<header><strong><span>EUV</span> Lab</strong><span class="version">前端开发模板　/　8.4</span><span class="hintText">离线组件库 · 示例数据</span>
+<button class="sub" id="css">下载样式</button><button class="sub" id="js">下载组件 JS</button><button class="primary" id="start">下载起始页</button></header>
+<main><nav aria-label="组件目录"><b>基础规范</b><a href="#theme">色彩与排版</a><b>可复用组件</b></nav>
+<div id="samples"><div><h1>工作台组件与交互示例</h1><p>选取示例，点「独立 HTML」即可获得含样式和逻辑的单文件。主项目接入请复用现有控制器和数据层。</p></div>
+<section class="uiPanel wide" id="theme"><div class="kHead"><h2>设计变量</h2><span class="name">study/ui-kit.css</span></div>
+<div id="swatches"></div><div class="notes">正文 13–14 px　/　区块标题 14–16 px　/　辅助标注 12 px　/　等宽数字 14–15 px　/　间距以 4 px 为基准　/　标准控件 32 px，紧凑 28 px</div></section>
+</div></main>
+<div id="notice" role="status"></div>
+<script type="text/plain" id="primitives">/*LIBRARY*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

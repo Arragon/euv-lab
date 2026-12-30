@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<title>EUV Lab · 极紫外光刻系统</title><link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+<body>
+<header>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#145dab" stroke-width="2.7"><path d="M3 7h8l10 18h8M3 16h26M3 25h8L21 7h8"/></svg>EUV Lab</div>
+ <nav><button id="home" class="active">系统仿真</button><button id="report">关键输出</button><button id="compareChain">全链对照</button><button id="metrology">腔内量测</button><button id="diagnose">传感器</button><button id="audit">物理校验</button><button id="docs">模型与资料</button></nav>
+ <div class="actions"><button id="scenarios" class="sub"><span id="scenario">基准工况</span><i data-i="down"></i></button><button id="reset" class="bare" title="恢复基准" aria-label="恢复基准"><i data-i="reset"></i><span>重置</span></button><button id="export" class="primary"><i data-i="download"></i>导出</button></div>
+</header>
+<main>
+ <article>
+  <div id="topLayers"><div id="switches"><div id="sections" aria-label="结构视图"></div>
+   <div id="modes" role="group" aria-label="部件显示"><button data-mode="solid" aria-pressed="true">结构</button><button data-mode="ghost" aria-pressed="false">半透明</button><button data-mode="minimal" aria-pressed="false">极简</button><button data-mode="pure" aria-pressed="false" title="隐藏硬件，保留锡靶、等离子体和观测辅助">纯净</button></div></div>
+
+  </div>
+  <div class="scene">
+   <canvas id="space" aria-label="EUV 光刻系统三维视图。拖动旋转，滚轮缩放。方向键旋转，X、Y、Z 回正，重复按键看反面，加减键缩放，Home 复位。" tabindex="0"></canvas>
+   <span id="noPaths" hidden>当前视野没有已选光路</span>
+   <div id="load" role="status">正在构建三维光路…</div>
+   <div id="tags"></div><div id="direction" hidden><button>斜视</button><button>正视</button><button>侧视</button><button title="自动居中当前时刻的锡靶并放大">跟靶</button></div><div id="ruler" hidden>100 µm</div><div id="leaders" hidden><svg></svg><div id="keys"></div></div>
+   <div class="sceneTop"><div><button id="view" class="bare" title="视图定位" aria-haspopup="dialog"><i data-i="cube"></i><span>全系统视图</span><i data-i="down"></i></button><div class="hint">LPP　/　13.5 nm　/　0.33 NA</div></div>
+    <div class="tools"><button id="label" aria-pressed="true" title="部件标注" aria-label="部件标注"><i data-i="tag"></i></button><button id="light" aria-pressed="true" title="光路" aria-label="光路"><i data-i="ray"></i></button><button id="rayMenu" aria-label="分段筛选光路与观测辅助" title="光路与观测辅助" aria-controls="rayPicker" aria-expanded="false"><i data-i="layers"></i><span>图层</span></button><button id="cutaway" aria-pressed="true" title="腔体剖视" aria-label="腔体剖视"><i data-i="cut"></i></button><button id="expand" title="展开视图" aria-label="展开视图"><i data-i="expand"></i></button></div>
+   </div>
+   <button id="zoomChamber" aria-pressed="false" title="打开独立打靶区窗口" hidden><i data-i="focus"></i><span>打靶区</span></button>
+   <div id="fuScene" hidden>
+    <div id="fuPulsePick" role="group" aria-label="全屏切换中靶时刻">
+     <button data-fu-pulse="pp" aria-keyshortcuts="1" title="预脉冲 · 1">PP</button>
+     <button data-fu-pulse="rp" aria-keyshortcuts="2" title="稀化脉冲 · 2">RP</button>
+     <button data-fu-pulse="mp" aria-keyshortcuts="3" title="主脉冲 · 3">MP</button>
+    </div>
+    <div id="fuCameraBar">
+     <div id="fuViews" aria-label="束腰相机"><button>束腰全景</button><button>锡靶微距</button><button>靶面正视</button><button id="timeModeOpen" title="PP 前至等离子体膨胀"><i data-i="play"></i>时间轴</button></div>
+     <button id="leavePlane" hidden title="返回进入相机视角前的镜头和缩放"><i data-i="reset"></i>返回原视角 <kbd>Esc</kbd></button>
+     <button id="fuTargetLock" aria-pressed="false" aria-label="锁定并跟踪锡靶中心" aria-keyshortcuts="T"><i data-i="target"></i><span>锁定靶心</span><kbd>T</kbd></button>
+    </div>
+    <div id="observer" hidden>
+     <svg id="sightPlane" aria-hidden="true">
+      <path id="planeShade" fill-rule="evenodd"/>
+      <path id="planeGrid"/><path id="planeRim"/>
+      <path id="planeAxis"/><text id="uArrow">+u</text><text id="vArrow">+v</text>
+     </svg>
+     <canvas id="planePicture" hidden></canvas>
+     <div id="planeInfo">
+      <b id="planeTitle"></b><span id="planeSize"></span>
+      <span id="planeLens"></span><span id="planeBasis"></span>
+      <div><label><input type="checkbox" id="blendPlane">叠加量测图</label><button id="alignPlane">对正</button></div>
+     </div>
+     <div id="planeRack" aria-hidden="true"><b>SCAM</b><b>PCAM</b><b>EPD</b></div>
+     <div id="planeProbe" hidden></div>
+    </div>
+    <div id="shotStamp"><strong></strong><span></span><small></small></div>
+    <div id="fuPivot" hidden aria-hidden="true"></div>
+    <div id="fuLabels"></div>
+    <div id="fuLegend"></div>
+    <div id="fuFaceKey" hidden></div>
+   </div>
+   <div id="age" hidden><span>运行时长</span><input id="ageRange" type="range" min="0" max="120" step="1" aria-label="累计运行时间，小时"><strong id="ageText"></strong><button id="aged" class="link accent">48 h</button></div>
+   <div class="sceneBottom"><button id="play" title="播放或暂停示意动画"><i data-i="play"></i>光路演示</button>
+   <div class="legend"><span>主光</span><span class="ppKey">预光</span><span class="euvKey">EUV 光路</span></div>
+   <div id="viewTools">
+    <div id="axisDock" aria-label="三维视角" role="group">
+     <svg id="axisGlyph" viewBox="0 0 36 32" aria-hidden="true"></svg>
+     <button data-align-axis="x">X</button><button data-align-axis="y">Y</button><button data-align-axis="z">Z</button>
+     <button id="axisMenu" aria-expanded="false" aria-controls="axisPanel" title="选择旋转轴和旋转角度"><span>绕轴</span><i data-i="down"></i></button>
+     <div id="axisPanel" hidden role="group" aria-label="旋转方式">
+      <div class="axisHead">旋转轴 <button id="unlockAxis" title="恢复自由旋转">解除锁定</button></div>
+      <div class="axisChoices"><button data-lock-axis="free">自由</button><button data-lock-axis="x">绕 X</button><button data-lock-axis="y">绕 Y</button><button data-lock-axis="z">绕 Z</button></div>
+      <p id="axisTip"></p>
+      <div class="axisTurns"><button data-turn="-15"><i data-i="reset"></i>−15°</button><button data-turn="15">+15°<i data-i="reset"></i></button></div>
+      <div class="axisNumber"><label for="axisAngle">指定角度</label><span><input type="number" aria-label="旋转角度，单位度" id="axisAngle" value="90" min="-360" max="360" step="any">°</span><button id="applyAngle">旋转</button></div>
+      <div class="axisHint">点 X / Y / Z 回正，再点看反面。<br>相机移动不改变激光指向。</div>
+     </div>
+    </div>
+    <div class="tools"><button id="minus" aria-label="缩小" title="缩小"><i data-i="minus"></i></button><button id="plus" aria-label="放大" title="放大"><i data-i="plus"></i></button><span id="fit"><button id="cameraReset" aria-label="视角复位" title="当前视角复位 · Home"><i data-i="fit"></i></button></span></div>
+   </div>
+  </div>
+  </div>
+  <div id="guide" hidden>
+   <div id="timeDeck">
+    <div id="shotActions">
+     <button id="timePlay" class="primary" title="播放或暂停，空格键"><i data-i="play"></i>播放</button>
+     <button id="timeBack" class="bare" aria-label="后退 1 纳秒" title="后退 1 ns">−1 ns</button>
+     <button id="timeNext" class="bare" aria-label="前进 1 纳秒" title="前进 1 ns">+1 ns</button>
+     <select id="timeSpeed" aria-label="回放速度"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+     <select id="timeBasis" aria-label="时间轴刻度"><option value="parts">分段慢放</option><option value="linear">等时慢放</option></select>
+     <label class="timeField" title="相对 PP 的时间"><span>Δt</span> <input id="timeNumber" type="number" step="any" aria-label="相对 PP 时间，纳秒"> ns</label>
+     <span id="shotID"></span><button id="shotLoop" aria-pressed="false" title="重复当前发次的模型过程">循环</button>
+     <button id="shotSetup" class="link accent">调节间隔</button><button id="shotAbout" aria-label="查看打靶说明" title="查看打靶说明与依据" aria-controls="shotInfo" aria-expanded="false"><i data-i="info"></i></button>
+    </div>
+    <div class="timeTrack"><div id="timeBars"></div><div id="eventPins" aria-hidden="true"></div><input type="range" id="timeRail" min="0" max="100000" step="1" aria-label="单发时间轴，PP 为零时刻"></div>
+    <div id="timeTicks" aria-label="跳到事件"></div>
+   </div>
+   <div id="pulseStrip" hidden>
+     <div class="ppClock"><label for="shotTime">PP → MP</label><input type="range" min="0" max="3" step=".01" id="shotTime" aria-label="预光到主光间隔，微秒"><label class="shotField"><input id="shotNumber" type="number" min="0" max="3" step=".01" aria-label="输入预光到主光的微秒数"> µs</label></div>
+     <button id="flightRead" class="link" title="查看时序、两束光间距与锡靶运动"></button>
+     <button id="scamOpen" class="link accent" title="查看 MP 到达时的尺寸、倾角和双路阴影图"></button>
+    </div>
+   <div id="fuControls" hidden>
+    <div class="fuRibbon"><div class="fuSign" id="fuState"></div><div id="fuSteps"><button data-stepz="-1">腰前 −zᵣ</button><button data-stepz="0">束腰 0</button><button data-stepz="1">腰后 +zᵣ</button></div><label class="fuInput">s <input id="fuZ" type="number" aria-label="靶面相对束腰的位置，毫米" step="any"> mm</label></div>
+    <input type="range" id="fuRail" min="-2" max="2" step=".001" aria-label="靶面相对束腰的距离，以瑞利长度为单位">
+    <div class="fuRibbon"><span id="fuExplain"></span><button id="fuCite" class="link accent">原理与依据</button></div>
+   </div>
+   <div class="guideText"><div><strong id="partName"></strong><span id="explain"></span></div><button class="link accent" id="citation">查看依据</button></div>
+  </div>
+  <div id="mobile"><button class="active" data-tab="0">激光指向与参数</button><button data-tab="1">图像与输出</button></div>
+  <section id="sensors">
+    <div id="timePanel"><div class="timeHeader">
+     <b>双 SCAM</b><span id="gateInfo"></span>
+     <label><input type="checkbox" id="timeROI">跟靶取景</label><label><input type="checkbox" id="timeWide">宽视场</label>
+     <button id="timeLarge" class="link accent">放大 <i data-i="enlarge"></i></button>
+    </div><div id="timeImages"></div></div>
+    <div class="line"><div id="panelNav" aria-label="结果显示"></div><div id="nsPanels" hidden aria-label="分时诊断"></div><div id="fuPanelNav" hidden><button>腰前后对照</button><button>光锡链路</button><button>轴向扫描</button><button>MP 双 SCAM</button></div><button class="link accent" id="liveEntry" title="按当前工况进入双 SCAM、双 PCAM 与 EPD 时间轴">腔内量测</button><button id="openAll" class="link">放大查看 <i data-i="enlarge"></i></button></div>
+    <div id="tiles"></div><div id="summary" hidden></div>
+  </section>
+ </article>
+ <aside>
+  <section id="point">
+   <div class="line"><h2><i data-i="target"></i>主光指向</h2><button id="near" class="link accent">靶面近景</button><button id="zero" class="link"><i data-i="reset"></i>指向归零</button></div>
+   <div id="pulseBar" hidden>
+    <div role="group" aria-label="选取瞄准光束"><button data-beam="pp">预光 PP</button><button data-beam="rp">稀化 RP</button><button data-beam="mp">主光 MP</button></div>
+    <label><input type="checkbox" id="rpToggle">稀化脉冲</label>
+   </div>
+   <div id="linkRow" hidden><select id="linkMode" aria-label="RP 和 MP 光路关系"><option value="2">RP / MP 同束双峰</option><option value="1">双色共指向</option><option value="0">独立支路</option></select><select id="flightMode" aria-label="预光与主光间距控制"><option value="1">按滴速联动</option><option value="0">固定焦点</option></select><button class="link" id="linkHelp" title="联动与能源分配说明">原理</button></div>
+   <div class="pointGrid">
+    <canvas id="pad" tabindex="0" role="group" aria-label="主光指向调节" title="点击或拖动调整主激光角度，横纵范围均为 ±500 µrad"></canvas>
+    <div id="axes"></div>
+   </div>
+   <div class="line aimHelp"><span>拖动<span class="orange">橙点</span>瞄准<span class="blue">蓝色锡靶</span></span><button id="align" class="link accent">对准靶心<i data-i="target"></i></button></div>
+   <div id="axisError" class="error" role="alert"></div>
+  </section>
+  <section id="metrics">
+   <div class="line"><h2>指向影响</h2><div id="quickPair"><button id="quickA" aria-pressed="false" title="保存当前仿真参数，所有指标改与 A 比较"><i data-i="pin"></i><span>固定 A</span></button><button id="returnA" disabled hidden>恢复 A</button></div><button id="details" class="link">全部指标<i data-i="right"></i></button></div>
+   <div id="sampleResults" hidden>
+    <div class="line"><h2>整发对照</h2><span id="sampleMode"></span><button class="link accent" id="sampleDetail">偏差明细 <i data-i="right"></i></button></div>
+    <table aria-label="源端与参考整发结果，偏差为源端减参考"><thead><tr><th>指标</th><th>源端</th><th>参考</th><th>源端 − 参考</th></tr></thead><tbody></tbody></table>
+    <div id="sampleQuality"></div>
+    <button class="link accent" id="returnGate" hidden>回到采样时刻</button>
+   </div>
+   <div id="results" aria-live="polite"></div><div class="line readLine"><div id="readout"></div><button id="pointDetails" class="link accent">指向链路<i data-i="right"></i></button></div>
+  </section>
+  <section id="settings">
+   <div class="line"><h2><i data-i="sliders"></i>模块参数</h2><label id="sourceSwitch" hidden><input type="checkbox" id="resolvedToggle">分时模型</label><div id="fuQuick" hidden><span>入瞳平移</span><button id="pupilTest" class="link accent">Y 设为 +1 mm</button><button class="link" id="pupilZero">入瞳归零</button></div><button class="link" id="localReset" title="本组参数复位"><i data-i="reset"></i>参数复位</button></div>
+   <div class="select"><span class="num" id="gid"></span><select id="group" aria-label="选择功能模块"></select><i data-i="down"></i></div>
+   <div id="scrollFields"><div id="controls"></div>
+   <div class="error" id="error" role="alert"></div>
+   <div class="line"><button id="info" class="link"><i data-i="info"></i>模块说明</button><button id="flow" class="accent link">模块影响<i data-i="arrow"></i></button></div></div>
+  </section>
+ </aside>
+</main>
+<section id="shotInfo" role="region" aria-labelledby="shotTitle" popover="manual" hidden>
+ <div class="shotHead"><strong id="shotTitle">打靶说明</strong><button id="shotDismiss" aria-label="关闭打靶说明"><i data-i="close"></i></button></div>
+ <div id="shotContext" hidden></div>
+ <p id="shotBasics">以 PP 到达为 0 ns。点击节点定位，拖动游标查看锡靶和量测变化。分段慢放会延长 RP 和 MP 附近的观看时间。</p>
+ <div class="shotFoot"><span>◆ 源端节点　其余为模型估计</span><button id="timeHelp" class="link accent">时间轴依据</button></div>
+</section>
+<div id="rayPicker" hidden popover="manual" role="region" aria-label="图层设置">
+ <div class="layerTitle"><b>光路</b><span id="rayCount"></span>
+  <button id="rayInsideOnly">仅腔内</button><button id="rayAll" aria-label="切换全部光路">全关</button>
+  <button id="closeLayers" aria-label="关闭图层"><i data-i="close"></i></button>
+ </div>
+ <div id="rayRows" role="group" aria-label="光路分段">
+  <label><input type="checkbox" id="rayBefore" checked><i></i>入腔前<small></small></label>
+  <label><input type="checkbox" id="rayInside" checked><i></i>腔体内<small></small></label>
+  <label><input type="checkbox" id="rayEUV"><i></i>EUV 光<small></small></label>
+ </div>
+ <div id="dropLayers" class="layerTitle"><b>腔体</b>
+  <label><input id="showCurtains" type="checkbox" checked>检测光幕</label>
+  <label title="勾选按滴速与频率计算真实间距，取消仅压缩邻滴间距。直径始终与靶同尺度。"><input id="physicalDrops" type="checkbox" checked>等比滴距</label>
+ </div>
+ <div id="shotLayers" class="layerTitle" hidden><b>打靶对照</b>
+  <label><input type="checkbox" id="shotTrail" checked>轨迹</label>
+  <label><input type="checkbox" id="shotGhosts" checked>残影</label>
+ </div>
+ <div id="probeControls">
+  <div class="layerTitle"><b>观测辅助</b>
+   <label><input id="portLines" type="checkbox" checked>视线</label>
+   <label><input id="portNames" type="checkbox" checked>编号</label>
+   <button id="portAll" aria-label="切换全部观测通道">全关</button>
+  </div>
+  <div id="probeChoices"></div>
+ </div>
+ <div class="layerFoot"><span id="rayFooter"></span><button id="raySystem">全系统查看 <i data-i="right"></i></button></div>
+</div>
+<dialog aria-labelledby="dialogTitle"><div class="dhead"><h2 id="dialogTitle"></h2><button class="bare" id="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>/*SCRIPT*/</script></body></html>

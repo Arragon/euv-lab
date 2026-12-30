@@ -1,0 +1,68 @@
+/* Local layer selector. No row is inserted into the scene's layout. */
+.sceneTop .tools #rayMenu{width:68px;gap:4px;font-size:12px;padding-inline:5px}
+#rayMenu[aria-expanded=true],#rayMenu.filtered{background:#eaf3ff;color:#064e9d}
+#rayPicker{position:fixed;inset:auto;margin:0;z-index:20;box-sizing:border-box;width:min(302px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--edge);border-radius:8px;box-shadow:0 5px 20px #18385922;padding:9px 12px 10px;color:var(--body);font-size:13px}
+#rayPicker::backdrop{background:transparent}
+#rayPicker button{font-size:12px;font-weight:500;color:var(--accent);height:30px;padding:0 6px;gap:2px}
+#rayPicker button:focus-visible,#rayMenu:focus-visible,#livePorts button:focus-visible,#rayPicker label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+#rayPicker input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex:none}
+#rayPicker label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.layerTitle,.layerFoot{display:flex;align-items:center;gap:5px}
+.layerTitle b{color:var(--ink);font-size:14px}
+#rayCount{margin-right:auto;font:12px Arial,sans-serif;color:var(--dim)}
+#rayCount.paused{font-size:11px;color:#934007}
+#rayPicker #closeLayers{color:#405974;width:27px;padding:0}
+#rayRows{display:grid;gap:3px;margin-top:6px}
+#rayRows label{padding:0 10px;height:34px;gap:10px;border-radius:4px;background:#f6f8fb}
+#rayRows label:has(:checked){background:#edf5ff;color:#104c87;font-weight:500}
+#rayRows label:hover{background:#e4eefb}
+#rayRows i{width:21px;height:2px;background:#c24b15}
+#rayRows label:nth-child(2) i{background:linear-gradient(90deg,#007a75 32%,#784fa5 32%,#784fa5 66%,#d05319 66%)}
+#rayRows label:nth-child(3) i{background:#196bdb}
+#rayRows small{margin-left:auto;color:#52667d;font-size:11px;font-weight:400}
+#probeControls{margin-top:11px;border-top:1px solid var(--line);padding-top:6px}
+#probeControls .layerTitle{gap:12px}
+#probeControls .layerTitle b{margin-right:auto}
+#probeControls .layerTitle label{font-size:12px;gap:4px;min-height:30px}
+#probeChoices{display:grid;gap:5px;margin-top:6px}
+#probeChoices>div{display:grid;grid-template-columns:47px repeat(6,minmax(0,1fr));gap:4px;align-items:center}
+#probeChoices b{font:600 12px Arial,sans-serif;color:var(--channel)}
+#probeChoices>div:nth-child(1){--channel:#007568}
+#probeChoices>div:nth-child(2){--channel:#165fa9}
+#probeChoices>div:nth-child(3){--channel:#935419}
+#probeChoices button{height:28px;padding:0;border:1px solid var(--edge);color:#5b6b7e;font:600 12px Arial,sans-serif;background:white}
+#probeChoices button[aria-pressed=true]{color:var(--channel);border-color:color-mix(in srgb,var(--channel) 43%,white);background:color-mix(in srgb,var(--channel) 7%,white)}
+#probeChoices button[aria-pressed=false]{text-decoration:line-through}
+#probeChoices button:hover{border-color:var(--channel)}
+.layerFoot{margin-top:9px;border-top:1px solid var(--line);padding-top:5px;font-size:11.5px;color:#52667d;justify-content:space-between}
+.layerFoot:has(#raySystem[hidden]){display:none}
+#rayPicker #raySystem{padding-right:0}
+#showProbe[aria-pressed=false]{text-decoration:none;background:#eef2f6}
+#livePorts .probeLine{height:0;opacity:.58;border-top:1.3px dashed currentColor}
+#livePorts .probeLine:after{position:absolute;content:"";right:-2px;top:-3px;background:currentColor;width:5px;height:5px;border-radius:50%}
+#livePorts .probeLine.pole{height:10px;border:1px solid currentColor;border-radius:50%;background:#ffffff66}
+#livePorts .probeLine.pole:after{display:none}
+#livePorts .probeLine.selected{opacity:1;border-top:2px solid currentColor}
+#livePorts .probeLead{background:currentColor;opacity:.7}
+#livePorts .probeLabel{z-index:1;font-size:11px;height:22px;min-width:28px;border-radius:4px}
+#livePorts .probeLabel[aria-pressed=true]{border-color:currentColor;outline:1px solid currentColor}
+#noPaths{top:auto;bottom:5px;left:50%;transform:translateX(-50%);width:max-content;max-width:65%;font-size:11px;background:var(--paper);padding:2px 6px;border-radius:3px}
+@media(max-width:460px){
+ .sceneTop .tools #rayMenu{width:52px;font-size:11px}
+ #rayMenu svg{width:14px}
+ #rayPicker{padding:8px 10px}
+ #probeControls .layerTitle{gap:7px}
+ #probeChoices>div{grid-template-columns:42px repeat(6,minmax(0,1fr));gap:3px}
+ #noPaths{bottom:67px;max-width:50%;font-size:10px}
+}
+@media(max-width:372px){
+ .sceneTop .tools #rayMenu{width:38px}
+ #rayMenu svg{display:none}
+ #rayPicker .layerTitle{gap:3px}
+ #rayPicker button{padding-inline:4px}
+}
+@media(pointer:coarse){
+ #rayRows label{height:40px}
+ #rayPicker button,#probeControls label,#probeChoices button{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){#rayPicker button,#rayMenu,#livePorts button{transition:none}}
