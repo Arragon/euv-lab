@@ -1,3 +1,5 @@
+> 这里保留评审样稿。请从 [9.3 正式版下载页](../README.md) 获取含标签组的工作台。
+
 # EUV Lab　仿测回归工作区样稿
 
 [下载离线 HTML](https://github.com/Arragon/euv-lab/raw/refs/heads/downloads/regression-workspace/EUV-Lab-Regression-Preview.html) · [查看文件并手动下载](./EUV-Lab-Regression-Preview.html)
