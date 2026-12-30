@@ -1,3 +1,4 @@
+import {cal,gateRefs} from '../src/calibration.mjs'
 import {alignment} from '../connect/protocol.mjs'
 import {phaseGate,phaseTime} from '../connect/shot.mjs'
 const $=q=>document.querySelector(q)
@@ -9,6 +10,16 @@ const label=({ref,offset})=>nodes[ref]+(offset?' '+(offset<0?'−':'+')+Math.abs
 let source,clock,now,redraw,commit
 const settings={}
 export const gates={
+ syncConfiguration(){
+  let changed=false
+  for(const k of kinds){
+   const ref=gateRefs[cal['gate.'+k+'.ref']],offset=cal['gate.'+k+'.offset']
+   if(ref!==(settings[k]?.ref||'')||ref&&offset!==settings[k]?.offset){
+    settings[k]=ref?{ref,offset}:null;changed=true
+   }
+  }
+  if(changed)commit?.()
+ },
  source(run,f,bounds){source=f?{run,f,bounds}:null},
  get enabled(){return kinds.some(k=>settings[k])},
  get shot(){return source?.f.shot},
@@ -82,6 +93,8 @@ export function initGates(repaint){
   for(const k of kinds){
    const ref=$('#gateRef'+k),num=$('#gateNs'+k)
    ref.value=settings[k]?.ref||'';num.disabled=!ref.value;num.value=settings[k]?.offset??0
+   cal['gate.'+k+'.ref']=gateRefs.indexOf(ref.value)
+   if(ref.value)cal['gate.'+k+'.offset']=+num.value
   }
   repaint()
  }
@@ -89,7 +102,7 @@ export function initGates(repaint){
  for(const k of kinds){
   const ref=$('#gateRef'+k),num=$('#gateNs'+k)
   const change=()=>{
-   if(ref.value&&!Number.isFinite(num.valueAsNumber)){num.value=settings[k]?.offset??0;return}
+   if(ref.value&&(!Number.isFinite(num.valueAsNumber)||Math.abs(num.valueAsNumber)>1e6)){num.value=settings[k]?.offset??0;return}
    settings[k]=ref.value?{ref:ref.value,offset:num.valueAsNumber}:null
    apply()
   }

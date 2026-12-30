@@ -1,8 +1,18 @@
-# EUV Lab 9.3 · 仿测回归、三维仿真与时间回放
+# EUV Lab 9.4 · 控制后台、仿测回归与三维量测
 
-[下载完整源码包](https://github.com/Arragon/euv-lab/raw/refs/heads/downloads/EUV-Lab-9.3-Full.zip) · [下载回归工作台 HTML](https://github.com/Arragon/euv-lab/raw/refs/heads/downloads/EUV-Regression-9.3.html) · [标签组操作图解](docs/WORKSPACE.md)
+[下载完整源码包](https://github.com/Arragon/euv-lab/raw/refs/heads/downloads/EUV-Lab-9.4-Full.zip) · [下载回归工作台 HTML](https://github.com/Arragon/euv-lab/raw/refs/heads/downloads/EUV-Regression-9.4.html) · [标签组操作图解](docs/WORKSPACE.md)
 
 **[打开仿测回归工作台](preview/EUV-Lab-Regression.html)**。下载到本地用桌面浏览器打开，或者从已部署的工作台访问 `#regression`。本版沿用工况 5.2.0、原量测协议和本地模型，无需重建历史记录。
+
+## 9.4　控制后台
+
+[量测工作台 HTML](https://github.com/Arragon/euv-lab/raw/refs/heads/downloads/EUV-Lab-9.4.html) · [操作与 API](docs/CONFIG.md) · [参数目录](docs/config-fields.json) · [命令行客户端](examples/config-client.mjs) · [配置示例](examples/config-s1.json)
+
+点右上角齿轮，在左栏选择系统或部件，右栏搜索或改值。选好范围并命名后，点「预览差异 → 保存并刷新」。用「配置库」恢复历史或收藏，载入本地文件后也可只应用单项。「导出实时状态」取点击时快照，含当前工况、量测门和可用的原始帧。
+
+个人库保存在当前浏览器。使用 Node 24 网关并设置独立的 CONFIG_TOKEN 后，可从外部保存、发布或回退静态配置。网关配置接口与实时采集分开，配置不会改写原始帧或控制设备。离线 HTML 不连接配置服务。
+
+![控制后台](docs/figures/control-panel.png)
 
 ## 9.3　先确认基准，再打开视图
 
@@ -10,7 +20,7 @@
 
 - 在「对比视图」中选择「合并三路量测为标签组」，一次打开 SCAM、PCAM 和 EPD。点击卡片的「对比」可直接定位到对应标签。指标、区间、重建和对比 CSV 也在「对比视图」中。
 - 拖动一个窗口标题至另一窗口标题，出现合并提示后松开。拖标签可换序、拆出或移到其他组。拖左边的点阵移动整组，拖边缘调大小。停靠按钮提供不拖动的合并和拆分入口。关闭按钮只关当前标签。
-- 浮窗可覆盖控制栏。按住 Alt 拖动可略过吸附。控制栏标题可拖出或双击弹出，顶部最右按钮可收起和恢复。拖控制栏分隔线调宽，拖量测区上沿调高。收起底部量测时仍显示打靶时间轴。
+- 浮窗可覆盖控制栏。按住 Alt 拖动可略过吸附。控制栏标题可拖出或双击弹出，顶部控制栏图标可收起和恢复。拖控制栏分隔线调宽，拖量测区上沿调高。收起底部量测时仍显示打靶时间轴。
 - 在「工作区布局」内选择控制栏位置，或用「重置分区」恢复默认宽度和量测高度。可自动保存、命名保存及导入导出。旧版布局可读，含分组和控制栏位置的布局建议在 9.3 或更新版打开。浏览器禁用存储时请手动导出。
 
 [打开操作与验收说明](docs/ACCEPTANCE.md) · [本地 Agent 接管](docs/AGENT_HANDOFF.md) · [前端组件模板](preview/EUV-Frontend-Kit.html)
@@ -46,7 +56,7 @@
 - 在「历史回放」载入 [12 帧记录](fixtures/lab-run.json)。第 6 帧 P1 标记超时差，第 8 帧 E3 标记质量异常。点「以此仿真」可复制工况试调。
 - 在「仿真调参 → 模型与记录」启用调参记录或外部求解。需要网关时，从项目目录运行 npm run gateway，以 http://127.0.0.1:4317/ 打开。使用 Node 24，默认网关用带已知扰动的演示模型。真实设备、模型服务和时钟标定需要按指南另行接入。
 - 本地 Agent 请从 [指南版本索引](docs/GUIDE_STATUS.md) 和 [接管规则](docs/AGENT_HANDOFF.md) 开始，依任务阅读 [数据接入手册](docs/DATA_CONNECT.md)、[前端开发规范](docs/FRONTEND.md) 和 [可下载组件模板](preview/EUV-Frontend-Kit.html)。本版新增的用户操作图见设计书第 46–50 页。
-- 产品 9.3 沿用工况 5.2.0，可载入旧布局。含打靶区的布局需 8.8 或更新版读取。下方为历史版本说明，旧图中的主导航以本节为准。#live 仍指单发仿真入口，默认不连接网络或设备。
+- 产品 9.4 沿用工况 5.2.0，可载入旧布局。含打靶区的布局需 8.8 或更新版读取。下方为历史版本说明，旧图中的主导航以本节为准。#live 仍指单发仿真入口，默认不连接网络或设备。
 
 [历史功率差额校验](docs/EUV-Validation.pdf) · [系统设计书](docs/EUV-Lab-Design.pdf) · [计算说明](docs/PHYSICS.md) · [资料索引](docs/SOURCES.md) · [Agent 接手指南](docs/AGENT_HANDOFF.md) · [测试记录](docs/QA.md)
 

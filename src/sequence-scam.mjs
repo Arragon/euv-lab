@@ -1,14 +1,19 @@
+import {cal,bindCalibration} from './calibration.mjs'
 // A pair of synchronized probe gates. Same port axes as S46. A post-MP
 // electron-refraction estimate is deliberately NOT reported as a tin mask.
-import {setups,project,shadowMask,image,finish} from './metrology.mjs'
+import {setups,project,axisOrigin,shadowMask,image,finish} from './metrology.mjs'
 import {clock,coldState} from './timeline.mjs'
 import {measureShadow,intersectAxes} from './dual-scam.mjs'
 import {plumeField,plumeValue} from './plume.mjs'
 import {constants,criticalDensity} from './plasma.mjs'
 import {position} from './pulses.mjs'
 const ports=setups.schupp.filter(a=>a.kind==='SCAM')
-const nc=criticalDensity(.560),width=240,height=156
-export const shutter=6,acceptance=.0015
+const width=240,height=156
+let nc
+export let shutter,acceptance
+bindCalibration(c=>{
+ nc=criticalDensity(c['scam.wave']);shutter=c['scam.gate'];acceptance=c['scam.acceptance']
+})
 const frames=new WeakMap()
 // Keep one common fixed field while scrubbing: no autozoom at pulse boundaries.
 export function fieldOfView(p,r){
@@ -24,7 +29,7 @@ export function fieldOfView(p,r){
   const size=shape.radius+shape.rimDiameter/2+9
   half=Math.max(half,Math.abs(u)+size,(Math.abs(v)+size)*width/height)
  }
- const span=Math.ceil(half/10)*20
+ const span=cal['scam.span']||Math.ceil(half/10)*20
  const out={span,origin,tracked:Math.ceil((Math.max(...samples.map(s=>s.shape.radius+s.shape.rimDiameter/2))+12)*width/height/10)*20}
  frames.set(r,out)
  return out
@@ -54,7 +59,7 @@ function plasmaMoments(p,r,ns,origin){
    total+=m0
    const pos=point(cell.u,cell.v,0)
    for(const a of stats){
-     const [u,v]=project(a.port,[pos.x,pos.y,pos.z],centre)
+     const [u,v]=project(a.port,[pos.x,pos.y,pos.z],axisOrigin(a.port,centre))
      a.u+=u*m0+a.du*m1;a.v+=v*m0+a.dv*m1
      a.x2+=u*u*m0+2*u*a.du*m1+a.du*a.du*m2
      a.y2+=v*v*m0+2*v*a.dv*m1+a.dv*a.dv*m2
@@ -120,7 +125,7 @@ export function pairedGate(p,r,state,tracking=false,wide=false){
   }
  }
  const views=ports.map((port,i)=>{
-   const image=finish(ims[i],1.5)
+   const image=finish(ims[i],cal['scam.blur'])
    const measure=hot?{valid:false,reason:'受热阶段'}:measureShadow(image)
    return {port,image,measure}
  })

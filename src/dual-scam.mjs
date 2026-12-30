@@ -1,3 +1,4 @@
+import {cal,calibrationRevision} from './calibration.mjs'
 // Orthographic SCAM images in sensor u (+right), v (+up). Neither a
 // chamber-axis relabeling nor a change of the 3D viewpoint rotates a camera.
 import {setups,project,shadow,dot} from './metrology.mjs'
@@ -117,7 +118,7 @@ export function intersectAxes(views){
 function pairedSpan(p,r){
  // Same object scale and nominal reference as shadow(). The envelope also
  // fits an offset recoiling sheet and protects the tails of the PSF.
- const origin=[0,initialHeight(p)-70*p.delay,35*p.delay]
+ const origin=[0,initialHeight(p)-cal['drop.speed']*p.delay,cal['impact.push']*p.delay]
  const radius=r.radius+Math.max(r.rimDiameter,r.coreThickness*r.flat)/2+9
  let width=0
  for(const camera of cameras){
@@ -131,7 +132,7 @@ export function dualScam(p,r){
  if(cache.has(r))return cache.get(r)
  // Steering or defocusing the MP alone cannot alter the preceding 6 ns
  // exposure. Avoid two supersampled camera integrations on every MP drag.
- const signature=[p.delay,initialHeight(p),p.err,p.trigger,p.tin,r.ux,r.uy,r.uz,r.expansion,r.azimuth,
+ const signature=[calibrationRevision,p.delay,initialHeight(p),p.err,p.trigger,p.tin,r.ux,r.uy,r.uz,r.expansion,r.azimuth,
    r.tiltDeg,r.rpDrive,r.rpTime,r.radius,r.rimDiameter,r.coreThickness,r.flat].join('/')
  if(recent?.signature===signature){
    cache.set(r,recent.result)

@@ -1,8 +1,9 @@
+import {schema} from './src/config.mjs'
 import {gzipSync} from 'node:zlib'
 import {build} from 'esbuild'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 const read=p=>readFile(p,'utf8')
-const css=(await Promise.all(["style","target-lock","metrology","dual-scam","link","timeline","dock","layers","observation","epd","chain","inspector","windows","viewport","ui-kit","console","data-link","regression","editor-dock"].map(name=>read("study/"+name+".css")))).join("\n")
+const css=(await Promise.all(["style","target-lock","metrology","dual-scam","link","timeline","dock","layers","observation","epd","chain","inspector","windows","viewport","ui-kit","console","data-link","regression","editor-dock","control-center"].map(name=>read("study/"+name+".css")))).join("\n")
 const licenses=await read("THIRD-PARTY.txt")
 const template=(await read('study/workbench.html')).replace('/*STYLE*/',()=>css)+'\n<!--'+licenses+'-->'
 const standalone=template.replace('<body>', '<body data-open-focus>')
@@ -31,3 +32,5 @@ await writeFile('preview/EUV-Lab-Target.html',vessel.replace('data-open-vessel>'
 await writeFile('preview/EUV-Lab-Regression.html',head.replace('data-open-focus>','data-open-focus data-timeline data-live data-regression>').replace('FocusUp 微观对焦','仿测回归')+code+tail)
 import {buildKit} from './kit/build.mjs'
 await buildKit()
+
+await writeFile('docs/config-fields.json',JSON.stringify(schema(),null,2)+'\n')

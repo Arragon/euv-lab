@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {initialHeight,effectiveRP} from '../src/controls.mjs'
 import {peakPoint} from './emission.mjs'
 import {phaseTime,cloudAt} from '../src/pulses.mjs'
@@ -30,8 +31,8 @@ export function nodes(view,p,r,phase){
    item('双焦斑',[7,0,-.88],n(r.delta)+' µm','ppX','预光瞄准先到达的锡滴，主光瞄准延时后的靶片。标注为主光与靶心的距离。',[1,6])]
  if(view===9)return [
    item('椭球集光镜',[-.55,.85,1.27],n(r.collect)+' W','rc','驱动光穿过中心孔，带内光由第一焦点发出，经反射会聚到 IF。标注为集光镜后功率。',[4]),
-   item('锡滴发生器',[.64,2.42,0],n(r.pitch/1000,2)+' mm','tin','按 70 m/s 下落，滴距等于速度除以触发频率。平移误差与预光跟踪误差可分别设置。',[1,18]),
-   item('检测光幕',[.64,1.1,1.05],n(p.trigger,0)+' ns','trigger','光幕提供到达时间参考。正值表示各束光一起晚到，锡滴在预光到达前额外下落 '+n(.07*p.trigger)+' µm。',[18]),
+   item('锡滴发生器',[.64,2.42,0],n(r.pitch/1000,2)+' mm','tin','按 '+cal['drop.speed']+' m/s 下落，滴距等于速度除以触发频率。平移误差与预光跟踪误差可分别设置。',[1,18]),
+   item('检测光幕',[.64,1.1,1.05],n(p.trigger,0)+' ns','trigger','光幕提供到达时间参考。正值表示各束光一起晚到，锡滴在预光到达前额外下落 '+n(cal['drop.speed']/1000*p.trigger)+' µm。',[18]),
    item('氢气入口',[-.72,-.32,.19],n(Math.exp(-p.gas)*100,2)+' %','gas','环形供气与抽气口示意缓冲气路。这里只算带内透过，不从光学厚度推算离子能量或镜面寿命。',[20,22]),
    item('锡滴捕集器',[.64,-1.49,.1],'回收余滴','err','未命中的锡滴沿来流方向进入捕集器，斜置挡片用于抑制回溅。未计算碎屑轨迹或回收率。',[19]),
    item('等离子体',[.64,0,0],n(r.plasma)+' W','delay','预光展开锡滴，主光驱动等离子体。标注为 13.5 nm、2% 带宽、集光侧半球的估计功率。',[5,6,21])]
@@ -41,8 +42,8 @@ export function nodes(view,p,r,phase){
    item('平均锡膜',[-.56,-.67,1.12],n(r.filmNm,2)+' nm','film','当前分区膜厚 '+n(r.minNm,2)+' – '+n(r.maxNm,2)+' nm。改变方位不均匀度可比较同等沉积量的不同分布。',[28,32]),
    item('有效反射率',[-.56,-.67,-1.12],n(r.rcEffective*100,2)+'%','rc','按纯锡 13.5 nm 双程吸收估算。洁净镜对照只移除锡膜，保留当前光路、气路和源功率。',[28,32])]
  const i=Math.floor(phase),t=phaseTime(p,phase),K=.0125
- const at=[(-70+r.uz*t)*K,(initialHeight(p)-.07*p.trigger+(r.uy-70)*t+Math.max(0,1-phase)*14)*K,-(p.err+r.ux*t)*K]
- const start=[-70*K,(initialHeight(p)-.07*p.trigger)*K,-p.err*K]
+ const at=[(-70+r.uz*t)*K,(initialHeight(p)-cal['drop.speed']/1000*p.trigger+(r.uy-cal['drop.speed'])*t+Math.max(0,1-phase)*14)*K,-(p.err+r.ux*t)*K]
+ const start=[-70*K,(initialHeight(p)-cal['drop.speed']/1000*p.trigger)*K,-p.err*K]
  const spot=[at[0],r.by*K,-r.bx*K]
  const shape=morphology(p.tin,r.expansion,t),R=shape.radius
  const coord=(x,y)=>'('+n(-y,2)+', '+n(x,2)+') µm'
@@ -56,8 +57,8 @@ export function nodes(view,p,r,phase){
     '从主体转入云的质量占全滴比例。沿时间条向右拖动，观察稀化云扩展。云横向 σ '+n(a.cloudSigma)+' µm，轴向 σ '+n(a.cloudDepth)+' µm。',[31,33,38])]
  }
  return [
-  [item('液态锡滴',at,n(p.tin)+' µm','tin','下落速度假设为 70 m/s。竖线是未受激时的飞行方向。',[1]),item('触发残差',start,n(p.trigger,0)+' ns','trigger','晚触发 100 ns 会让锡滴额外下落 7 µm，同时改变预光和主光的相对位置。',[18])],
-  [item('预脉冲',[-3.6,(initialHeight(p)-.07*p.trigger+r.ppDy)*K,-(p.err+r.ppDx)*K],n(r.ppMJ,2)+' mJ','ppSeed',!r.ppMJ?'预光已关闭。':(r.ppInside?'光轴落在滴内。':'光轴落在滴外，束翼仍可照到锡。')+'青绿点为光轴，黑点为滴面受光质心 '+coord(r.ppCx,r.ppCy)+'。',[6,17]),item('预光偏心',at,n(r.ppDelta)+' µm','ppX','相对滴心 '+coord(r.ppDx,r.ppDy)+'。反冲速度 X '+n(r.ux,2)+'、Y '+n(r.uy,2)+' m/s，箭头指向反冲方向。',[6,21])],
+  [item('液态锡滴',at,n(p.tin)+' µm','tin','下落速度假设为 '+cal['drop.speed']+' m/s。竖线是未受激时的飞行方向。',[1]),item('触发残差',start,n(p.trigger,0)+' ns','trigger','晚触发 100 ns 会让锡滴额外下落 7 µm，同时改变预光和主光的相对位置。',[18])],
+  [item('预脉冲',[-3.6,(initialHeight(p)-cal['drop.speed']/1000*p.trigger+r.ppDy)*K,-(p.err+r.ppDx)*K],n(r.ppMJ,2)+' mJ','ppSeed',!r.ppMJ?'预光已关闭。':(r.ppInside?'光轴落在滴内。':'光轴落在滴外，束翼仍可照到锡。')+'青绿点为光轴，黑点为滴面受光质心 '+coord(r.ppCx,r.ppCy)+'。',[6,17]),item('预光偏心',at,n(r.ppDelta)+' µm','ppX','相对滴心 '+coord(r.ppDx,r.ppDy)+'。反冲速度 X '+n(r.ux,2)+'、Y '+n(r.uy,2)+' m/s，箭头指向反冲方向。',[6,21])],
   [item('轴向推进',start,n(r.uz*t)+' µm','delay','虚点为飞行轨迹，蓝箭头为法向。反冲推移 '+coord(t*r.ux,t*r.uy)+'，另下落 '+n(70*t)+' µm。',[6,21]),item('锡靶直径',at,n(2*R)+' µm','ppX','表面张力使液膜减速并回缩。靶倾角 '+n(t?r.tiltDeg:0,2)+'°，当前等效厚度 '+n(shape.thickness,3)+' µm。',[24,25])],
   [item('主光面内偏心',[at[0]+r.mpDepth*K,spot[1],spot[2]],n(r.mpDistance,2)+' µm','x',!r.drive?'主光关闭，仅显示几何落点。':!r.flat?'锡滴尚未成片，面内距离仅作参考。':(r.mpInside?'轴在片内。':'轴在片外，束翼仍可能中靶。')+'橙点相对靶心 '+coord(r.mpDx,r.mpDy)+'，交点深度 '+n(r.mpDepth,2)+' µm。黑点为发光质心。',[6,7]),p.rp?item('有效耦合',at,n(100*r.coupling,2)+' %','rpLead','稀化云占全滴质量 '+n(100*r.cloudMass)+'%，云耦合 '+n(100*r.cloudCoupling)+'%，残片耦合 '+n(100*r.coldCoupling)+'%。仅计未被云耦合的剩余光。',[31,33,38]):item('光靶重叠',at,n(100*r.overlap,2)+' %','delay','对倾斜靶片的椭圆投影积分，几何截获 '+n(r.captured*1000)+' mJ，漏过 '+n(r.missed*1000)+' mJ。截获量不等于吸收量。',[6,7])],
   [item('带内发射',i===4?peakPoint(p,r,true):at,n(100*r.ce,2)+' %','width','蓝线表示朝集光镜半球发射的方向。转换效率的分母仅含到靶主脉冲能量。',[5,7]),item('等效源像',i===4?peakPoint(p,r):at,n(r.plasma)+' W','rc',r.plasma?'虚线为原靶轮廓，暖色为带内发射峰时刻的空间分布。功率为脉冲列平均值。分层模型未求解辐射流体动力学。':'当前无带内辐射。检查主光能量与光靶重叠。',[42,43,58])]

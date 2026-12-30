@@ -146,6 +146,8 @@ export function dock({seek,onLayout,onPick,beforeLayout,onCamera,open,show,save}
    buttons.innerHTML='<i></i>'+v.q.epd.map(({id},i)=>'<button data-epd="'+id+'" aria-pressed="'+(selected===id)+'" style="color:'+colors[i]+'" aria-label="查看 EPD '+id+' 的接收范围与信号贡献">'+id+'</button>').join('')
   }
   document.querySelectorAll('#pcams canvas').forEach((el,i)=>{
+    const title=cameras[i].id+'　'+cameras[i].theta+'°'
+    if(el.nextElementSibling.textContent!==title)el.nextElementSibling.textContent=title
     const msg=state.dt<0?'MP 前':state.dt===0?'MP 到达':'无发光'
     paint(el,pc.images[i],pc.scale,msg);el.dataset.time=pc.ns
     el.setAttribute('aria-label',cameras[i].id+'，'+pc.ns.toFixed(2)+' ns，'+(pc.images[i]?.total?'自发光投影':msg))

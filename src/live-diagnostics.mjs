@@ -1,9 +1,12 @@
+import {bindCalibration} from './calibration.mjs'
+import {cal} from './calibration.mjs'
 // The trace, SCAM pair and volume use shotAt's same source clock. Flight,
 // detector response and electrical delay are not included in that clock.
 import {clock} from './timeline.mjs'
 import {directions,emissionImage,setups,sourceCurve,finish,image} from './metrology.mjs'
 export const cameras=setups.cymer.filter(v=>v.kind==='PCAM')
-export const span=600
+export let span
+bindCalibration(c=>span=c['pcam.span'])
 const profiles=new WeakMap()
 export function profile(p,r,layout='cymer'){
  if(!profiles.has(r))profiles.set(r,{})
@@ -21,8 +24,8 @@ export function profile(p,r,layout='cymer'){
  return store[layout]=out
 }
 export function timedImage(p,r,s,port,band,width=span){
- if(s.dt<=0)return {...finish(image(400,260,width),4),origin:[0,0,70],times:[]}
- const us=s.dt*.001,shift=[r.ux*us,(r.uy-70)*us,r.uz*us]
+ if(s.dt<=0)return {...finish(image(400,260,width),cal['pcam.blur']),origin:[0,0,70],times:[]}
+ const us=s.dt*.001,shift=[r.ux*us,(r.uy-cal['drop.speed'])*us,r.uz*us]
  return emissionImage(p,r,port,band,s.frame.t,width,shift)
 }
 const imageCache=new WeakMap()

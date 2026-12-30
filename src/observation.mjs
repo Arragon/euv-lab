@@ -1,6 +1,6 @@
 // Virtual, upright object-space images. The detector is at +n looking down
 // -n. These are not physical chip positions or a calibrated relay model.
-import {setups,focalPoint} from './metrology.mjs'
+import {setups,focalPoint,axisOrigin} from './metrology.mjs'
 import {span as pcamWidth} from './live-diagnostics.mjs'
 import {shutter} from './sequence-scam.mjs'
 
@@ -13,7 +13,7 @@ export function observation(id,pair){
  const shadow=port.kind==='SCAM'
  // Use the very same gate origin and span as the paired shadow images,
  // including the moving crop and the optional wide field.
- const origin=shadow?pair.origin:focalPoint
+ const origin=axisOrigin(port,shadow?pair.origin:focalPoint)
  const width=shadow?pair.span:pcamWidth
  const cols=shadow?240:400,rows=shadow?156:260
  const height=width*rows/cols

@@ -1,13 +1,21 @@
+import {bindCalibration} from './calibration.mjs'
 // Axial z is positive along propagation. Beam and target centres are
 // compared on the transverse plane through the target centre, not at IF.
 // S6, S33, S49 and S51–S56. This is an equivalent final optic, not a
 // prescription for the proprietary beam transport or its actuators.
 import {opticalId,effectiveRP} from './controls.mjs'
-export const FOCAL_MM=500
-export const wave={pp:1.064,rp:1.064,mp:10.6}
+export let FOCAL_MM
+export const wave={}
 export const keyZ={pp:'ppZ',rp:'rpZ',mp:'z'}
 export const opticsKeys=['ppZ','rpZ','ppM2','rpM2','ppHX','ppHY','rpHX','rpHY','mpHX','mpHY']
-export const defaultTarget={pp:0,rp:.0644,mp:.070} // mm, from the PP impact
+export const defaultTarget={}
+bindCalibration(c=>{
+ FOCAL_MM=c['ffa.focal']
+ for(const k of ['pp','rp','mp']){
+  wave[k]=c['ffa.'+k+'Wave']
+  defaultTarget[k]=c['ffa.'+k+'Focus']
+ }
+})
 export const rayleigh=(waist,m2,lambda)=>Math.PI*waist*waist/(m2*lambda)*.001
 export const widthAt=(w0,zr,s)=>w0*Math.hypot(1,s/zr)
 export function propagate(p,name,targetZ,w0){

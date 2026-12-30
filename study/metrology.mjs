@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {shotAt} from '../src/timeline.mjs'
 import {timedImage,span as frameSpan} from '../src/live-diagnostics.mjs'
 import {dualHTML,renderDual} from './dual-scam.mjs'
@@ -130,8 +131,8 @@ export function instruments({show,save,read,edit,beam,initial}){
     const t=phase==='pp'?0:phase==='rp'?r.rpTime:p.delay
     im=shadow(p,r,port,t,span[kind])
     $('Time').textContent='t = '+num(t,3)+' µs'
-    note='560 nm 背光，曝光窗口为所选时刻前 6 ns。十字为靶影质心，虚线为标称轨迹中心。宽度按遮光量的 4σ 计算。'
-    details='以 PP 为零时刻，曝光前 6 ns 内取三个时间点。球滴过渡到倾斜薄片及环状边缘，取冷锡不透明投影。RP 改变残片的平均厚度，忽略云的可见光消光和离散碎滴。物方点扩散 σ = 1.5 µm 为假设。标称中心按 (70t − '+num(initialHeight(p))+', 0, 35t − 70) µm 移动。'
+    note=Math.round(cal['scam.wave']*1000)+' nm 背光，曝光窗口为所选时刻前 '+cal['scam.gate']+' ns。十字为靶影质心，虚线为标称轨迹中心。宽度按遮光量的 4σ 计算。'
+    details='以 PP 为零时刻，曝光前 '+cal['scam.gate']+' ns 内取三个时间点。球滴过渡到倾斜薄片及环状边缘，取冷锡不透明投影。RP 改变残片的平均厚度，忽略云的可见光消光和离散碎滴。物方点扩散 σ = 1.5 µm 为假设。标称中心按 (70t − '+num(initialHeight(p))+', 0, 35t − 70) µm 移动。'
     refs=[46,42,24,25]
    }else{
     im=gate==='cursor'?timedImage(p,r,gateShot,port,mode,span[kind]):emissionImage(p,r,port,mode,gate,span[kind])

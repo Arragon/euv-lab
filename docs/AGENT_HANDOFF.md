@@ -1,6 +1,12 @@
 # 本地 Agent 接管协议
 
-## 9.3　当前接管入口
+## 9.4　当前接管入口
+
+先查 [指南状态](GUIDE_STATUS.md)、[后台及接口](CONFIG.md)、[字段目录](config-fields.json) 和 [前端模板](../preview/EUV-Frontend-Kit.html#config)。从量测工作台右上角齿轮载入 examples/config-s1.json，取消选中两个偏移，只应用极角，验证 S1 与其余通道的差异。再按接口手册在隔离库中预览、导入、发布和恢复版本 0。
+
+字段来源为 src/calibration.mjs 与 src/config.mjs，浏览器入口在 study/control-center.mjs，服务在 connect/config-service.mjs。旧的 5.2.0 记录、工作区和布局继续使用，配置另存。不要写入采集帧、覆盖 A，或提交本地数据库、令牌和实测导出。修改时同步 CONFIG.md、FRONTEND.md、DATA_CONNECT.md、PHYSICS.md、DESIGN.md 与相应模板。运行 npm run guides:sync、npm run build、npm test、qa/config.py、qa/config-views.py 及涉及的工作台回归脚本。核对构建生成的字段目录和实际 API 一致。
+
+## 9.3　回归与工作区
 
 先打开 `preview/EUV-Lab-Regression.html`，点「对比视图 → 合并三路量测为标签组」。在主峰门比较 PCAM，再到 MP 门检查 SCAM。右侧修改一个指向参数，确认 A 保持不变、B 重算，回到顶部「仿测回归」撤销覆盖。不要将虚拟流当成机台数据。旧的窗口入口和导出命令移到了「对比视图」，原「量测布局」现为「工作区布局」。
 

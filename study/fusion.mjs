@@ -31,6 +31,15 @@ function pairFor(kind){
  return data
 }
 export const fusion={
+ recalibrate(){
+  byExposure.clear()
+  if(!pair)return
+  const {run,f,reference}=pair,p=readInputs(f.inputs)
+  const layout=f.measurements?.find(m=>m.layout)?.layout||$('#liveLayout').value
+  const useLocal=local===reference
+  local=grid(p,simulate(p),f.ppNs,layout)
+  if(useLocal){pair=compare(run,f,local);update()}
+ },
  get data(){return pair},get weight(){return weight},
  get mode(){return pair?mode:'local'},
  get waveOn(){return !!pair&&mode!=='local'&&!!(gates.E||pair.f.measurements?.some(m=>m.channel.startsWith('E')))},

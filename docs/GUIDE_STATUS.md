@@ -1,20 +1,21 @@
-# 本地 Agent 指南索引 · 9.3.0
+# 本地 Agent 指南索引 · 9.4.0
 
-本页由 tools/guides.mjs 生成。项目有 131 个纳入跟踪的实现文件。每次变更先读目标指南，更新后运行同步和检查。指纹只判断对应文件是否有变更，内容是否正确仍需对照界面和协议验收。
+本页由 tools/guides.mjs 生成。项目有 136 个纳入跟踪的实现文件。每次变更先读目标指南，更新后运行同步和检查。指纹只判断对应文件是否有变更，内容是否正确仍需对照界面和协议验收。
 
 | 影响范围 | 对应文档 | 文档指纹前 12 位 |
 | --- | --- | --- |
-| 前端部件、导航与交互 | [docs/FRONTEND.md](FRONTEND.md) | a7dc311bdb32 |
-| 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | 5df9b8500ffa |
-| 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | 0f8a3cef5cce |
-| 物理计算与坐标 | [docs/PHYSICS.md](PHYSICS.md) | c8158bc68149 |
-| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | 1bfd4d7bf1a7 |
+| 前端部件、导航与交互 | [docs/FRONTEND.md](FRONTEND.md) | 6082b0eb1a97 |
+| 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | 161f44bbeaee |
+| 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | e0526fc44d4f |
+| 物理计算与坐标 | [docs/PHYSICS.md](PHYSICS.md) | a828c308d18a |
+| 配置、参数目录和远程发布 | [docs/CONFIG.md](CONFIG.md) | 9fb47ca69647 |
+| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | 86b5f839859e |
 
 ## 当前契约
 
 - 工况 5.2.0 包含 61 个模型参数，另有 link 和 sync 两个控制字段。
 - 历史记录使用 euv-run/1。外部求解使用 euv-model/1。传输示例见 [lab-run.json](../fixtures/lab-run.json)，跨日对照用 [midnight.json](../fixtures/midnight.json)，同发多帧用 [shots.json](../fixtures/shots.json)。
-- [前端模板](../preview/EUV-Frontend-Kit.html) 共 16 组，入口与下载都可离线使用。
+- [前端模板](../preview/EUV-Frontend-Kit.html) 共 17 组，入口与下载都可离线使用。
 
 | 模板 ID | 示例 |
 | --- | --- |
@@ -32,5 +33,6 @@
 | window | [窗口与标签组](../preview/EUV-Frontend-Kit.html#window) |
 | transport | [左上角时间控制与浮窗](../preview/EUV-Frontend-Kit.html#transport) |
 | shot | [主时间与打靶循环](../preview/EUV-Frontend-Kit.html#shot) |
+| config | [配置选择与差异预览](../preview/EUV-Frontend-Kit.html#config) |
 | regression | [仿测回归与共同视场](../preview/EUV-Frontend-Kit.html#regression) |
 | residual | [量测叠加与偏差](../preview/EUV-Frontend-Kit.html#residual) |

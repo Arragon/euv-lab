@@ -1,3 +1,4 @@
+import {configService,localSolve} from './config-service.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
@@ -19,7 +20,9 @@ async function body(req){
  for await(const c of req){bytes+=c.length;requireThat(bytes<=maxBatch,'请求过大');parts.push(c)}
  return JSON.parse(Buffer.concat(parts).toString())
 }
-export function gateway({journal=new Journal(),model=solve,token='',liveRun='',demoMs=500}={}){
+export function gateway({journal=new Journal(),model=solve,token='',configToken='',liveRun='',demoMs=500}={}){
+ if(configToken&&configToken===token)throw Error('CONFIG_TOKEN 与 INGEST_TOKEN 必须不同')
+ const config=configService(journal.db,configToken)
  let demo=null,seq=0,timer
  const tick=()=>{
   if(!demo||seq===600){
@@ -40,7 +43,11 @@ export function gateway({journal=new Journal(),model=solve,token='',liveRun='',d
    if(method==='GET'&&['/','/index.html','/EUV-Lab-Metrology.html'].includes(pathname)){
     const html=await readFile(new URL('../preview/EUV-Lab-Metrology.html',import.meta.url))
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'})
-    return res.end(html)
+    return res.end(config?html.toString().replace('<body ','<body data-config-gateway '):html)
+   }
+   if(pathname==='/v1/config'||pathname.startsWith('/v1/config/')){
+    if(!config)return send(403,{error:'未启用配置服务'})
+    return await config.handle(req,pathname.slice('/v1/config'.length),params,body,send)
    }
    if(method==='GET'&&pathname==='/v1/history'){
     const id=params.get('id')
@@ -61,7 +68,9 @@ export function gateway({journal=new Journal(),model=solve,token='',liveRun='',d
    }
    if(method==='POST'&&pathname==='/v1/model'){
     const q=await body(req),p=request(q)
-    const answer=await model(q,p,{signal:AbortSignal.timeout(8000)})
+    const profile=config?.active()
+    const answer=profile&&model===solve?await localSolve(solve,q,p,profile.values):
+     await model(q,p,{signal:AbortSignal.timeout(8000),configuration:profile})
     return send(200,response(answer,q))
    }
    if(method==='POST'&&pathname==='/v1/actuators/preview')return send(200,previewActuator(await body(req)))
@@ -80,5 +89,5 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  requireThat(typeof model==='function','模型模块必须导出 solve')
  const journal=new Journal(env.LAB_DB||'euv-lab.sqlite')
  const port=Number(env.PORT||4317)
- gateway({journal,model,liveRun:env.LIVE_RUN||'',token:env.INGEST_TOKEN||''}).listen(port,'127.0.0.1',()=>console.log('EUV Lab http://127.0.0.1:'+port+' · '+(env.LIVE_RUN?'接收指定记录':'虚拟流')+' · 执行器仅预演'))
+ gateway({journal,model,configToken:env.CONFIG_TOKEN||'',liveRun:env.LIVE_RUN||'',token:env.INGEST_TOKEN||''}).listen(port,'127.0.0.1',()=>console.log('EUV Lab http://127.0.0.1:'+port+' · '+(env.LIVE_RUN?'接收指定记录':'虚拟流')+' · 执行器仅预演'))
 }

@@ -1,3 +1,4 @@
+import {cal} from './calibration.mjs'
 import {VERSION,plasmaKeys, defaults,validate,simulate,specs} from './model.mjs'
 import {opticsKeys,focusUnits} from './focus.mjs'
 export const units={
@@ -34,7 +35,7 @@ export function snapshot(p){
     delete outputUnits.pupilX
     return {version:VERSION,model:'EUV Lab / LPP 0.33 / uncalibrated',
       axes:'X fall, Y transverse right, Z PF to IF. Absolute positions relative to PF, advances from PP. Azimuth from +X toward +Y.',
-      controls:'link 0 independent, 1 two-colour common steering, 2 CO2 double peak. sync 0 fixed, 1 70 m/s feed-forward',
+      controls:'link 0 independent, 1 two-colour common steering, 2 CO2 double peak. sync 0 fixed, 1 '+cal['drop.speed']+' m/s feed-forward',
       inputs:exportInputs(p),inputUnits:{...Object.fromEntries(Object.entries(specs).map(([k,v])=>[k,v[1]||'1'])),link:'1',sync:'1'},
       output,outputUnits}
   }

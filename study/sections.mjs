@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {initialHeight,effectiveRP} from '../src/controls.mjs'
 import {plasmaScene} from './emission.mjs'
 import {phaseTime,cloudAt} from '../src/pulses.mjs'
@@ -189,7 +190,7 @@ export function sections(scene){
    aperture.scale.set(p.aperture/32,1,p.aperture/32)
    expanded.forEach((b,j)=>{b.t.scale.x=b.t.scale.z=p.expand/2.5})
    const mpos=V(7,r.by*.0025,-.88-r.bx*.0025)
-   const ppos=V(7,.35+(r.ppDy-.07*p.trigger)*.0025,-.88-(p.err+r.ppDx)*.0025)
+   const ppos=V(7,.35+(r.ppDy-cal['drop.speed']/1000*p.trigger)*.0025,-.88-(p.err+r.ppDx)*.0025)
    final.place(path[11],mpos);pre.place(path[11],ppos)
    final.t.scale.x=final.t.scale.z=p.expand/2.5
    dot.position.set(7,r.ty*.0025,-.88-r.tx*.0025)
@@ -197,8 +198,8 @@ export function sections(scene){
    const t=phaseTime(p,phase),f=p.delay?t/p.delay:0
    const shape=morphology(p.tin,r.expansion,t),R=shape.radius,s=shape.thickness
    const state=cloudAt(p,r,t,shape)
-   const start=V(-70*K,(initialHeight(p)-.07*p.trigger)*K,-p.err*K)
-   const center=start.clone().add(V(r.uz*t*K,((r.uy-70)*t+Math.max(0,1-phase)*14)*K,-r.ux*t*K))
+   const start=V(-70*K,(initialHeight(p)-cal['drop.speed']/1000*p.trigger)*K,-p.err*K)
+   const center=start.clone().add(V(r.uz*t*K,((r.uy-cal['drop.speed'])*t+Math.max(0,1-phase)*14)*K,-r.ux*t*K))
    const norm=V(r.uz,r.uy,-r.ux)
    if(norm.lengthSq()<1e-8)norm.copy(X)
    bead.quaternion.setFromUnitVectors(X,norm.normalize())
@@ -240,7 +241,7 @@ export function sections(scene){
     drop.scale.setScalar(K*w*(1.45+2.2*Math.sqrt(shape.fragments)))
    })
    guide.position.x=start.x;guide.position.z=start.z
-   trails.forEach((o,i)=>{o.visible=phase<5&&f>0&&i/15<f;o.position.copy(start).addScaledVector(V(r.uz,r.uy-70,-r.ux),K*p.delay*i/15)})
+   trails.forEach((o,i)=>{o.visible=phase<5&&f>0&&i/15<f;o.position.copy(start).addScaledVector(V(r.uz,r.uy-cal['drop.speed'],-r.ux),K*p.delay*i/15)})
    const preStage=phase<2,rare=p.rp&&phase>=2.5&&phase<3
    const spotPoint=(z,x,y,q)=>V(z*K,(y+r[q+'SlopeY']*.001*r[q+'Depth'])*K,-(x+r[q+'SlopeX']*.001*r[q+'Depth'])*K)
    const mpPoint=spotPoint(r.advance-70+r.mpDepth,r.bx,r.by,'mp')

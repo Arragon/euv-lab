@@ -15,6 +15,7 @@ const rules=[
  ['DESIGN.md','色彩、样式和模板',/^(study\/.+\.css$|study\/(components|console|time-console|gates|fusion)\.mjs|kit\/)/],
  ['docs/DATA_CONNECT.md','实时、记录、回放和接入',/^(connect\/|study\/(data-link|archive|receiver|time-console|gates|fusion|observed)\.|src\/(controls|records|model)\.mjs)/],
  ['docs/PHYSICS.md','物理计算与坐标',/^(src\/|study\/(timeline|gates|chamber-life|emission|time-scene)\.mjs|connect\/shot\.mjs)/],
+ ['docs/CONFIG.md','配置、参数目录和远程发布',/^(src\/(config|calibration)\.|study\/control-center\.|connect\/(config-service|gateway)\.)/],
  ['docs/AGENT_HANDOFF.md','开发工作流和版本',/^(AGENTS\.md|build\.mjs|package\.json|serve\.mjs|tools\/guides\.mjs)$/]
 ]
 export function snapshot(){

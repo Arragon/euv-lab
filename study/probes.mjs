@@ -1,3 +1,4 @@
+import {calibrationRevision} from '../src/calibration.mjs'
 import * as T from 'three'
 import {setups} from '../src/metrology.mjs'
 const V=(x,y,z)=>new T.Vector3(x,y,z)
@@ -9,7 +10,7 @@ export function sensorRig(scene,canvas){
  scene.add(root)
  const tags=document.createElement('div')
  tags.id='livePorts';canvas.after(tags)
- let layout,items=[],active='',micro=false
+ let revision,layout,items=[],active='',micro=false
  let options={lines:true,labels:true,hidden:new Set()}
  function emit(id){canvas.dispatchEvent(new CustomEvent('pickprobe',{detail:id}))}
  function select(id){
@@ -22,7 +23,8 @@ export function sensorRig(scene,canvas){
    }
  }
  function setup(id){
-  if(layout===id)return
+  if(layout===id&&revision===calibrationRevision)return
+  revision=calibrationRevision
   layout=id;root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
   root.clear();tags.replaceChildren()
   items=portsFor(id).map(p=>{
@@ -51,6 +53,7 @@ export function sensorRig(scene,canvas){
  setup('cymer')
  let centre,observing=false,chamber=false
  function update(view,mode,beam,focus,project,pose,tin,looking){
+   if(revision!==calibrationRevision)setup(layout)
    observing=looking;chamber=view===9
    micro=[6,10,12].includes(view)
    const bare=mode==='minimal'||mode==='pure'
@@ -81,7 +84,7 @@ export function sensorRig(scene,canvas){
      const dx=x-cx,dy=y-cy,L=Math.hypot(dx,dy)
      // A sightline parallel to the camera projects to a point, never a made-up ray.
      const pole=L<.5
-     const R=pole?0:micro||bare?1/Math.hypot(dx/(w*(chamber?.245:.337)),dy/(h*.306)):1
+     const R=pole?0:micro||bare?1/Math.hypot(dx/(w*(chamber?.245:.337)),dy/(h*.306)):p.distance/400
      const scale=micro?Math.min(1.2,Math.max(.014,Math.min(w,h)/Math.max(1,L)*.35)):1
      shell.visible=enabled&&!pole
      shell.scale.setScalar(scale)

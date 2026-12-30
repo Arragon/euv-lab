@@ -1,3 +1,4 @@
+import {cal} from './calibration.mjs'
 // One time base in nanoseconds. PP is the impulse origin. The precomputed
 // MP target is the initial condition of the finite main-pulse integration.
 // Its first boundary, NOT the peak, is aligned to the MP arrival marker.
@@ -35,7 +36,7 @@ export function clock(p,r){
 export function coldState(p,r,ns){
  const t=Math.max(0,ns)*.001
  const point=position(p,r,t)
- if(ns<0)point.y-=.07*ns
+ if(ns<0)point.y-=cal['drop.speed']/1000*ns
  const shape=morphology(p.tin,r.expansion,t),gas=cloudAt(p,r,t,shape)
  // A convex rounded disk (oblate spheroid + normal segment). The axial
  // thickness profile integrates exactly to the surviving core volume.

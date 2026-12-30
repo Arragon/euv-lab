@@ -1,3 +1,4 @@
+import {cal} from './calibration.mjs'
 // Spatial reconstruction of a single time bin from plasma.mjs. This module
 // redistributes that bin's light. It does not calculate another CE or add
 // emission to the energy budget. Distances are in µm in the chamber frame.
@@ -80,7 +81,7 @@ export function plumeField(p,r,tNS=r.timePeak){
    // Only columns with a dense reservoir can reach the CO₂ cutoff.
    const capacity=M*w,ratio=Math.min(1,capacity),cut=capacity>=1
    const mix=cloud*r.cloudDepth/f.length
-   const height=cut?(.55+.22*mix)*Math.sqrt(w)*(1-1/capacity):0
+   const height=cut?(cal['plume.front']+cal['plume.mix']*mix)*Math.sqrt(w)*(1-1/capacity):0
    const Te=f.Te*flux**.2
    return {u,v,w,ratio,cut,height,Te,mix,tau:f.tau*ratio/f.ratio}
  })
@@ -94,14 +95,14 @@ export function plumeField(p,r,tNS=r.timePeak){
 // redistributed heat and 13.5 nm emission extend into the denser side.
 export function plumeValue(c,h){
  const d=h-c.height,out=Math.max(0,d),back=Math.max(0,-d)/(1+c.mix)
- const ne=c.ratio*Math.exp(-out)*(c.cut?1+1.15*(-Math.expm1(-back/.12)):1)
- const T=c.Te*Math.exp(-.42*out-2.1*sq(back))
- const excitation=Math.min(1,T/25)
- const density=ne*Math.sqrt(c.w)*Math.exp(-3.8*sq(back))
+ const ne=c.ratio*Math.exp(-out)*(c.cut?1+cal['plume.compression']*(-Math.expm1(-back/cal['plume.scale'])):1)
+ const T=c.Te*Math.exp(-cal['plume.corona']*out-cal['plume.back']*sq(back))
+ const excitation=Math.min(1,T/cal['thermal.excitation'])
+ const density=ne*Math.sqrt(c.w)*Math.exp(-cal['plume.density']*sq(back))
  const broad=sq(density)*Math.sqrt(T)
  const band=Math.exp(-.5*sq((T-constants.tempPeak)/constants.tempWidth))*excitation
  const euv=broad*band*escape(c.tau*Math.exp(-out)*(1+back))
- const absorb=c.cut&&d<0?0:c.w*sq(ne)*Math.exp(-out/.14-8*sq(back))
+ const absorb=c.cut&&d<0?0:c.w*sq(ne)*Math.exp(-out/cal['plume.frontAbs']-cal['plume.backAbs']*sq(back))
  return {broad,euv,density,absorb}
 }
 

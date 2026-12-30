@@ -1,8 +1,10 @@
+import {installCalibration} from '../src/calibration.mjs'
 // Bundle into the local HTML. Keep the exact spatial quadrature off the UI thread.
 import {simulate} from '../src/model.mjs'
 import {profile} from '../src/live-diagnostics.mjs'
 import {detector,receiver,receive} from '../src/epd.mjs'
-onmessage=({data:{p,layout,id,opt}})=>{
+onmessage=({data:{p,layout,id,opt,calibration}})=>{
+ installCalibration(calibration)
  const r=simulate(p),q=profile(p,r,layout),g=receiver(detector(layout,id),opt)
  // Interleave for early coverage. Only evaluated points may appear on the plot.
  for(let step=16;step>=1;step/=2){

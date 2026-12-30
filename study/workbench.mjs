@@ -1,3 +1,5 @@
+import {controlCenter} from './control-center.mjs'
+import {cal} from '../src/calibration.mjs'
 import {chamberScale} from './chamber-life.mjs'
 import {nudgeNumber} from './components.mjs'
 import {shotInfo} from './shot-info.mjs'
@@ -30,7 +32,7 @@ import {readings,panels,summary} from './readings.mjs'
 import {names,pages,steps,nodes} from './guide.mjs'
 import {aimPad} from './aim.mjs'
 import {beams,aimKeys,centerBeam,comparePointing} from '../src/pointing.mjs'
-import {Pin,LayoutDashboard,PanelLeft,PanelRight,PanelBottom,Columns2,Columns3,GripVertical,AppWindow,createElement,Box,Crosshair,Activity,BookOpen,Layers,ChevronDown,ChevronRight,RotateCcw,Download,Tag,ScanLine,Slice,Maximize,Minimize,Play,Pause,Plus,Minus,Scan,SlidersHorizontal,Info,ArrowRight,ChartNoAxesColumn,X,Expand,FileJson,FileSpreadsheet,Upload,Camera,Focus,CircleDot,Waypoints} from 'lucide'
+import {Settings,Star,Search,Check,Pin,LayoutDashboard,PanelLeft,PanelRight,PanelBottom,Columns2,Columns3,GripVertical,AppWindow,createElement,Box,Crosshair,Activity,BookOpen,Layers,ChevronDown,ChevronRight,RotateCcw,Download,Tag,ScanLine,Slice,Maximize,Minimize,Play,Pause,Plus,Minus,Scan,SlidersHorizontal,Info,ArrowRight,ChartNoAxesColumn,X,Expand,FileJson,FileSpreadsheet,Upload,Camera,Focus,CircleDot,Waypoints} from 'lucide'
 import {VERSION,specs,stages,workbenchDefaults as defaults,reference,validate,simulate} from '../src/model.mjs'
 import {sources} from '../src/sources.mjs'
 import {snapshot,csv,parseFile} from '../src/records.mjs'
@@ -39,7 +41,7 @@ import {laboratory} from './lab.mjs'
 import {gradient,paint} from './plots.mjs'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const embeddedCode=document.currentScript.textContent
-const icons={pin:Pin,workspace:LayoutDashboard,columns:Columns3,pair:Columns2,dockLeft:PanelLeft,dockRight:PanelRight,dockBottom:PanelBottom,grip:GripVertical,popup:AppWindow,target:Crosshair,activity:Activity,book:BookOpen,layers:Layers,down:ChevronDown,right:ChevronRight,reset:RotateCcw,download:Download,cube:Box,tag:Tag,ray:Waypoints,cut:Slice,expand:Maximize,shrink:Minimize,play:Play,pause:Pause,plus:Plus,minus:Minus,fit:Scan,sliders:SlidersHorizontal,info:Info,arrow:ArrowRight,chart:ChartNoAxesColumn,close:X,enlarge:Expand,json:FileJson,csv:FileSpreadsheet,up:Upload,png:Camera,focus:Focus,dot:CircleDot,scan:ScanLine}
+const icons={settings:Settings,star:Star,search:Search,check:Check,pin:Pin,workspace:LayoutDashboard,columns:Columns3,pair:Columns2,dockLeft:PanelLeft,dockRight:PanelRight,dockBottom:PanelBottom,grip:GripVertical,popup:AppWindow,target:Crosshair,activity:Activity,book:BookOpen,layers:Layers,down:ChevronDown,right:ChevronRight,reset:RotateCcw,download:Download,cube:Box,tag:Tag,ray:Waypoints,cut:Slice,expand:Maximize,shrink:Minimize,play:Play,pause:Pause,plus:Plus,minus:Minus,fit:Scan,sliders:SlidersHorizontal,info:Info,arrow:ArrowRight,chart:ChartNoAxesColumn,close:X,enlarge:Expand,json:FileJson,csv:FileSpreadsheet,up:Upload,png:Camera,focus:Focus,dot:CircleDot,scan:ScanLine}
 const icon=(key,size=17)=>createElement(icons[key],{width:size,height:size,'stroke-width':1.75,'aria-hidden':'true'}).outerHTML
 all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,['down','right','arrow'].includes(i.dataset.i)?14:18))
 const id=i=>'0'+(i+1), label=i=>stages[i][0]
@@ -52,9 +54,9 @@ function notify(s){
 const hints=[
  ['两路种子经整形、保护和预放大进入共路放大链。时间和波长分工取自公开实施例。','主光种子功率 = 单发能量 × 频率。预光种子也按增益和透过率传播，参考工况 2 µJ 对应约 2 mJ 到靶。','S1、S2、S13–S15'],
  ['四级 CO₂ 功放由射频激励。可单独调节各级增益修正，并查看每级主光平均功率。','小信号总增益均分成四级后逐级乘修正量。前三级线性，整体软饱和集中在末级，主光能量上限 0.85 J，预光 6 mJ。','S2、S13、S14'],
- ['共路折转、扩束和净孔影响两束光。预光直通，主光经独立分支整形和转向后再合束。','共路折镜转角乘 2 后除以扩束倍率，再叠加主光指令。等效焦距 500 mm。净孔位于扩束前，仅计能量截断。','S2、S4、S16、S17'],
+ ['共路折转、扩束和净孔影响两束光。预光直通，主光经独立分支整形和转向后再合束。','共路折镜转角乘 2 后除以扩束倍率，再叠加主光指令。默认等效焦距 500 mm。净孔位于扩束前，仅计能量截断。','S2、S4、S16、S17'],
  ['光幕给出触发参考，预光在锡滴表面产生反冲并使靶片展开。稀化脉冲使部分主体变为稀化云，主光驱动带内发射。余滴由带挡片的捕集器接收。','按半球压力积分估计偏转，按毛细时间模拟展开与回缩，按倾斜投影计算光靶重叠。快速模型用 4.5% 系数乘耦合和强度响应，分时模型积分带内能量。两者均未标定。S6 为 1 µm 实验，压力指数 0.6 作为示例，35 与 50 m/s 的速度和有效半径均未标定。','S1、S5–S7、S18–S27、S31、S33、S38、S39'],
- ['带孔椭球镜将带内光收集至中间焦点。气体衰减、碎屑引起的反射损耗、光谱纯化和光阑截断决定送入扫描机的功率。','按 36 区估算锡膜双程吸收，去锡率独立输入。采用 4.2 sr、均匀半球、倒像倍率 12、附加 RMS 模糊 0.48 mm 估算。IF 光阑对偏离标称轴的光斑截断更明显。','S4、S8、S11、S28–S32'],
+ ['带孔椭球镜将带内光收集至中间焦点。气体衰减、碎屑引起的反射损耗、光谱纯化和光阑截断决定送入扫描机的功率。','按 36 区估算锡膜双程吸收，去锡率独立输入。默认采用 4.2 sr、均匀半球、倒像倍率 12、附加 RMS 模糊 0.48 mm 估算。IF 光阑对偏离标称轴的光斑截断更明显。','S4、S8、S11、S28–S32'],
  ['照明镜组将光送至反射掩模。光双程通过保护膜，经投影镜组四倍缩小至晶圆。掩模台、晶圆台同步扫描。','示例使用四次照明和六次投影反射。亮区剂量 = 10⁵ × 晶圆功率 / (26 × 扫描速度)。工艺因子 k₁ 取 0.32。','S9–S12']
 ]
 const added=[
@@ -238,7 +240,7 @@ function timing(){
   $('#timeMode output').textContent=p.delay.toFixed(3)+' µs'
   const row=(name,t,h,v,z)=>'<tr><td>'+name+'</td><td>'+t+'</td><td>'+signed(-v,2)+'</td><td>'+signed(h,2)+'</td><td>'+signed(z,2)+'</td></tr>'
   $('#timeData').innerHTML='<table><tr><th>光轴和靶心</th><th>t / µs</th><th>X / µm</th><th>Y / µm</th><th>Z / µm</th></tr>'+
-   row('PP 光轴',0,p.err+r.ppDx,pos-.07*p.trigger+r.ppDy,-70)+
+   row('PP 光轴',0,p.err+r.ppDx,pos-cal['drop.speed']/1000*p.trigger+r.ppDy,-70)+
    (r.rpValid?row('RP 光轴',val(r.rpTime,3),r.rpBx,r.rpBy,r.rpTime*r.uz-70):'')+
    row('MP 光轴',val(p.delay,3),r.bx,r.by,r.advance-70)+row('MP 靶心',val(p.delay,3),r.tx,r.ty,r.advance-70)+'</table>'+
    '<p class="guide">光轴横向间距 <b>'+val(f.transverse)+' µm</b>　 三维间距 <b>'+val(f.distance)+' µm</b>　 靶心沿 X 移动 '+val(f.flightX)+' µm　 MP 脱靶量 '+val(r.delta)+' µm　 IF '+val(r.ifW)+' W</p>'
@@ -880,7 +882,7 @@ function renderGuide(fresh=false){
  if(view===10){
   const shape=morphology(p.tin,r.expansion,phaseTime(p,phase)),R=shape.radius
   const readings=[
-    '下落 70 m/s　·　滴距 '+val(r.pitch/1000,2)+' mm',
+    '下落 '+cal['drop.speed']+' m/s　·　滴距 '+val(r.pitch/1000,2)+' mm',
     '预光偏心 '+val(r.ppDelta,1)+' µm　·　到靶 '+val(r.ppMJ,2)+' mJ',
     '靶径 '+val(2*R,1)+' µm　·　倾角 '+val(p.delay?r.tiltDeg:0,1)+'°　·　厚度 '+val(shape.thickness,2)+' µm',
     '靶径 '+val(2*r.radius,1)+' µm　·　截获 '+val(r.captured*1000,1)+' mJ',
@@ -1158,7 +1160,7 @@ $('#pointDetails').onclick=()=>{
  if(lab?.view===10)return compare()
  const {zero,difference}=comparePointing(p,r)
  const chain=['axis','ppDelta','bx','by','delta','overlap','coupling','ce','plasma','sx','sy','ix','iy','through','ifW','mj','dose']
- const state='主光指令 X '+(-p.y)+' µrad、Y '+p.x+' µrad，共路另加水平 '+val(r.axis)+' µrad。按 500 mm 焦距，靶面坐标为 ('+val(-r.by)+', '+val(r.bx)+') µm。锡靶中心为 ('+val(-r.ty)+', '+val(r.tx)+') µm。'
+ const state='主光指令 X '+(-p.y)+' µrad、Y '+p.x+' µrad，共路另加水平 '+val(r.axis)+' µrad。按 ' +cal['ffa.focal']+' mm 焦距，靶面坐标为 ('+val(-r.by)+', '+val(r.bx)+') µm。锡靶中心为 ('+val(-r.ty)+', '+val(r.tx)+') µm。'
  const transfer=r.drive?'焦斑与锡靶的重叠影响带内发光。发光质心经集光镜倒像，偏离光阑中心会改变孔径透过率。':'主激光已关闭。此时只显示几何瞄准关系，光学输出为零。'
  const sum='相对零指向，IF 功率变化 '+signed(difference.ifW)+' W，晶圆剂量变化 '+signed(difference.dose)+' mJ/cm²。'
  show('激光指向与下游影响','<p class="guide">'+state+'</p><p>'+transfer+sum+'</p><p>对照组仅将 X、Y 角度设为零，共指向时同时移动 RP 与 MP。靶心移动时，指向归零和对准靶心会得到不同结果。</p>'+table(chain.map(byKey),zero,'零指向')+'<p class="foot">主光角度在末级聚焦组件处定义，预光偏心由跟踪残差、共路折镜和触发偏差共同决定。角度为光束偏角。无光时不显示对应质心，孔径透过率仅为几何估算。</p>')
@@ -1321,5 +1323,17 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{
     movie.go(ns)
    }
   })
+  controlCenter({icon,notify,save,source:dataDesk.currentSource,
+   read:()=>({p,r,ns:movie.state?.ns??p.delay*1000}),
+   fork:()=>dataDesk.change('sim',true),
+   refresh:(next,calibrated)=>{
+    if(calibrated)observer?.epd.recalibrate()
+    apply(next)
+    if(calibrated){
+     if(observer?.id)observer.reset()
+     dataDesk.recalibrate()
+    }
+    lab?.render()
+   }})
  }
 }))

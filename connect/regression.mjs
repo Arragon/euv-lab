@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {emission} from '../src/emission.mjs'
 import {segment,stereo,carve,calibrated} from '../src/recognition.mjs'
 import {simulate} from '../src/model.mjs'
@@ -24,7 +25,7 @@ function sample(g,m,ref){
  const shift=[o[1]-ref[1],ref[0]-o[0],o[2]-ref[2]]
  const offset=u=>u.reduce((v,x,j)=>v+x*shift[j],0)
  const x=offset(port.u),y=offset(port.v)
- const width=sc?g.pair.span:600
+ const width=sc?g.pair.span:cal['pcam.span']
  if(Math.abs(x)+span/2>width/2+1e-5||Math.abs(y)+span*h/w/2>width*.325+1e-5)return null
  if(o.every((v,i)=>Math.abs(v-ref[i])<1e-6)&&span===width&&w*13===h*20)return {...channelData(g,m.channel,w,h,m.registration),originUm:o}
  const data=new Uint8Array(w*h)

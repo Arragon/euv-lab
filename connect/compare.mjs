@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 // Shared comparison grid. Public axes are X down, Y right and Z towards IF.
 import {shotAt} from '../src/timeline.mjs'
 import {pairedGate} from '../src/sequence-scam.mjs'
@@ -36,7 +37,7 @@ export function channelData(g,id,w=40,h=26,registration=''){
  if(w*13!==h*20)return null
  const quarter=!sc&&registration==='fixed-broad-quarter-v1'
  const image=sc?g.pair.views[i].image:g.v.images[i]
- return {channel:id,width:w,height:h,spanUm:sc?g.pair.span:600,registration:sc?'fixed-shadow-v1':quarter?registration:'fixed-broad-v1',
+ return {channel:id,width:w,height:h,spanUm:sc?g.pair.span:cal['pcam.span'],registration:sc?'fixed-shadow-v1':quarter?registration:'fixed-broad-v1',
   data:imageDN(image,sc,g.v.scale*(quarter?.25:1),w,h)}
 }
 export function residual(a,b){

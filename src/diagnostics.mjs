@@ -1,3 +1,4 @@
+import {bindCalibration} from './calibration.mjs'
 // All four cameras use a fixed object-space field. No automatic per-frame
 // rescaling: a dark signal must remain dark. y increases upwards.
 import {reference} from './model.mjs'
@@ -7,6 +8,7 @@ export const cameras=[
   ['EUV 源像','Plasma',720,'µm','带内发光分布的高斯矩近似。失靶时发光变弱，发光质心向受照一侧移动。'],
   ['IF 近场','IF',8,'mm','倒像与孔径截断后的等效辐照度。虚线为有效孔径，标称轴以外的光较易被截断。']
 ]
+bindCalibration(c=>['laser','shadow','source','focus'].forEach((key,i)=>cameras[i][2]=c['camera.'+key]))
 export function detector(i,p,r){
   const [, ,span,unit]=cameras[i]
   const [cx,cy,s,total]=[

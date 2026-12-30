@@ -1,6 +1,15 @@
-# EUV Lab 9.3　前端开发与部件设计规范
+# EUV Lab 9.4　前端开发与部件设计规范
 
-适用对象为接手桌面工作台的本地 Agent、界面与仿真工程师。目录相对解压后的工程根目录。交互入口为 preview/EUV-Lab-Metrology.html。打开 preview/EUV-Frontend-Kit.html 可在无网络环境查看 16 组可运行示例、复制片段、下载独立 HTML 和起始页。与本文配套的业务协议在 docs/DATA_CONNECT.md，项目设计取舍在 DESIGN.md。
+适用对象为接手桌面工作台的本地 Agent、界面与仿真工程师。目录相对解压后的工程根目录。交互入口为 preview/EUV-Lab-Metrology.html。打开 preview/EUV-Frontend-Kit.html 可在无网络环境查看 17 组可运行示例、复制片段、下载独立 HTML 和起始页。与本文配套的业务协议在 docs/DATA_CONNECT.md，项目设计取舍在 DESIGN.md。
+
+## 9.4　配置编辑与复核
+
+[离线模板第 17 组](../preview/EUV-Frontend-Kit.html#config) 演示选择、改值和复核，使用内存状态。接入产品时由 study/workbench.mjs 组装 study/control-center.mjs，样式限定在 study/control-center.css。复用原生 dialog、现有图标和工作台下载方法。新控件从 src/config.mjs 的 fields 生成，不复制单位、上下限或翻译表。对照 [实际界面、API 和操作步骤](CONFIG.md)。
+
+- 用稳定字段 ID 存选择集合。左侧点名称只切换右侧内容，复选框按来源可用范围批选。搜索仅过滤显示。「本页恢复默认」只影响当前列表中可编辑项。空值和非法数值不能转成零。
+- 打开时由 read 和 source 捕获对照值。预览只读草稿，明确「仅存档」。返回编辑恢复原搜索，关闭回到入口。只读行要分开标注「源端 · 只读」和「计算值 · 只读」。快照导出重新读取采样门。外部发布在对话框打开时延后，多页写入冲突要保留草稿。
+- 输入修改只经主工作台应用。src/calibration.mjs 发布静态参数后重建依赖数据和观察投影，Worker 使用同一份标定。勿直接改 DOM 数值、原始帧或布局。新子系统应补全字段注册、视图消费者、文件往返和配置冲突测试。
+- 检查 qa/config.py、qa/config-views.py 和 qa/kit.py。桌面宽 1152 至 1920 px，表格滚动时核对顶栏、底栏和关键按钮位置。实测锁定、回归 B、部分载入、错误恢复都需要测试。
 
 ## 9.3　回归界面与窗口开发
 

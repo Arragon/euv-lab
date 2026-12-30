@@ -1,6 +1,7 @@
+import {cal,bindCalibration} from './calibration.mjs'
 // Two different capillary-time conventions: Liu 2020 (R0) and Liu 2022/23
 // (D0 with a factor 6). Do not substitute one for the other.
-export const rho=7000, surface=.54
+export let rho,surface
 export function morphology(diameter,v,t) {
   const d=diameter*1e-6, R0=diameter/2
   const capTime=1e6*Math.sqrt(rho*(d/2)**3/surface)
@@ -13,7 +14,7 @@ export function morphology(diameter,v,t) {
   const flat=Math.min(1,Math.max(0,(radius/R0-1)/1.5))
   const sheet=1-flat*(1-(1-z)**2)
   // S25 onset fit. Partition outside its study range is illustrative.
-  const onset=weber>0?263*breakupTime/weber:0
+  const onset=weber>0?cal['impact.fragment']*breakupTime/weber:0
   const shed=weber>0?Math.max(0,1-onset/Math.max(1e-12,t)):0
   // S25 eq (7) is limited to t/tau_c <= 0.5. Freeze its coefficient
   // beyond the fitted domain, then bound the rim by remaining mass.
@@ -33,9 +34,15 @@ export function morphology(diameter,v,t) {
 // 13.5 nm. f2 -> linear intensity attenuation coefficient 2 re lambda n f2.
 const photonEV=1239.841984/13.5
 const f2=24.0449+(photonEV-91.5395)/(93.0201-91.5395)*(23.6857-24.0449)
-const solid=7310, atoms=solid/.11871*6.02214076e23
-export const attenuationNm=1e9/(2*2.8179403262e-15*13.5e-9*atoms*f2)
-export const zones=36, area=.5
+let solid
+export let attenuationNm,area
+export const zones=36
+bindCalibration(c=>{
+ solid=c['collector.density'];area=c['collector.area']
+ rho=c['drop.density'];surface=c['drop.tension']
+ const atoms=solid/.11871*6.02214076e23
+ attenuationNm=1e9/(2*2.8179403262e-15*13.5e-9*atoms*f2*c['collector.absorption'])
+})
 
 export function sector(p,rate,hour,i){
  const az=(i+.5)*2*Math.PI/zones
@@ -55,7 +62,7 @@ export function contamination(p,state,captured,hz){
  // Bookkeeping proxy, not an ablation calculation. An intact missed drop
  // goes to the catcher. Dispersed material never gets counted twice.
  const free=state.fragments+(state.cloudMass||0)
- const mobilized=free+(1-free)*(-Math.expm1(-captured/.25))
+ const mobilized=free+(1-free)*(-Math.expm1(-captured/cal['collector.mobilize']))
  const tinFeed=state.dropNg*hz*3.6e-6 // ng x Hz -> g/h
  const toMirror=tinFeed*mobilized*p.capture*.001 // mg/h
  const deposition=toMirror*1e3/(area*solid) // nm/h

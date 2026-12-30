@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {dualScam} from '../src/dual-scam.mjs'
 
 const camera=(id,name,interactive)=>`<div class="ds-camera" data-ds-camera="${id}">
@@ -100,7 +101,7 @@ export function renderDual(root,p,r){
  const data=dualScam(p,r)
  if(last.get(panel)===data)return data
  const {span,views,model,pair}=data
- label(panel,'field','曝光 6 ns　·　水平视场 '+span+' µm　·　尺寸单位 µm')
+ label(panel,'field','曝光 '+cal['scam.gate']+' ns　·　水平视场 '+span+' µm　·　尺寸单位 µm')
  for(const view of views){
    const {port,measure:m}=view
    const el=panel.querySelector('[data-ds-camera="'+port.id+'"]')

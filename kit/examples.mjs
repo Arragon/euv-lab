@@ -381,6 +381,48 @@ export const examples=[
   draw(+rail.value)
   return ()=>controller.abort()
  }],
+ ['config','配置选择与差异预览','此示例使用内存数据。真实工作台复用 src/config.mjs 注册表，只有保存时提交所选且可写的项。源端数据只读。',`
+ <div class="row"><label>名称 <input data-name value="检测臂标定"></label>
+ <button class="sub" data-all>选择全部</button><button class="sub" data-clear>清空</button></div>
+ <div data-editor></div><div class="row">
+ <button class="primary" data-review>预览差异</button>
+ <button data-back hidden>返回编辑</button><button class="primary" data-save hidden>保存并刷新</button></div>
+ <output role="status"></output>`,function init(root){
+  const get=s=>root.querySelector(s),editor=get('[data-editor]'),out=get('output')
+  const fields=[['schupp.S1.theta','S1 极角','°',90,0,180],['inputs.seed','MP 种子能量','µJ',80,0,160]]
+  const items=fields.map(([id,label,unit,value,min,max])=>{
+   const row=document.createElement('div')
+   row.className='row'
+   row.innerHTML='<input type="checkbox"><b></b><span></span><input type="number" step="any" required><small></small>'
+   const [box,title,old,input,range]=row.children
+   title.textContent=label;old.textContent=value+' '+unit;range.textContent=min+' – '+max+' '+unit
+   box.setAttribute('aria-label','选择 '+id)
+   input.setAttribute('aria-label',label);input.min=min;input.max=max;input.value=value
+   input.oninput=()=>{box.checked=true}
+   editor.append(row)
+   return {box,old,input,unit,id}
+  })
+  const view=review=>{
+   for(const {box,input} of items)box.disabled=input.disabled=review
+   get('[data-all]').disabled=get('[data-clear]').disabled=get('[data-review]').hidden=review
+   get('[data-back]').hidden=get('[data-save]').hidden=!review
+  }
+  const chosen=()=>items.filter(i=>i.box.checked)
+  get('[data-all]').onclick=()=>items.forEach(i=>i.box.checked=true)
+  get('[data-clear]').onclick=()=>items.forEach(i=>i.box.checked=false)
+  get('[data-review]').onclick=()=>{
+   if(!chosen().length||chosen().some(i=>!i.input.validity.valid)){out.textContent='请选择参数并检查范围';return}
+   out.textContent=chosen().map(i=>i.id+'　'+i.old.textContent+' → '+i.input.value+' '+i.unit).join('　')
+   view(true);get('[data-back]').focus()
+  }
+  get('[data-back]').onclick=()=>{view(false);out.textContent='已保留草稿'}
+  get('[data-save]').onclick=()=>{
+   const name=get('[data-name]').value.trim()
+   if(!name){out.textContent='请填写配置名称';return}
+   for(const i of chosen())i.old.textContent=i.input.value+' '+i.unit
+   out.textContent=name+' · 已更新 '+chosen().length+' 项';view(false)
+  }
+ }],
  ['regression','仿测回归与共同视场','A 是只读的虚拟记录，B 为本地示例模型。切换采样门可查看 A、B 和 A − B。本例仅演示二维掩膜。工作台中通过「对比视图」打开同一时刻的独立窗口。',`
  <div class="row kitPair"><b>仿测回归</b><span style="color:#99450a">A 基准 · 虚拟样例</span><span style="color:#075fb8">B 本地模型</span><span data-policy></span></div>
  <div class="row"><div class="seg" role="group" aria-label="模型输入">

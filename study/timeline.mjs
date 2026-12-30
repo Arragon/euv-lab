@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {gates} from './gates.mjs'
 import {marksFor} from '../connect/shot.mjs'
 import {fusion} from './fusion.mjs'
@@ -40,7 +41,7 @@ function readGate(root,pair,s){
    const card=root.querySelector('[data-port='+port.id+']'),canvas=card.querySelector('canvas')
    paint(canvas,v,hot)
    const title=port.id+(port.id==='S1'?'　侧视':'　前视')+' · '+port.theta+'°'
-   const axes=hot?[['峰值损失',num(100*im.peak)+'%'],['成像',pair.after<6?'混合门':'偏折估计'],['视场',im.clipped?'边界截断':'完整']]:
+   const axes=hot?[['峰值损失',num(100*im.peak)+'%'],['成像',pair.after<cal['scam.gate']?'混合门':'偏折估计'],['视场',im.clipped?'边界截断':'完整']]:
     [['宽 × 高',m.valid?num(m.width)+' × '+num(m.height):m.reason],['长 × 短',m.valid?num(m.major)+' × '+num(m.minor):'—'],['长轴 α',deg(m.angle)],['视线 β',s.shape.flat>=.99&&m.angle!=null?'≈ '+deg(m.obliquity):'未定']]
    card.querySelector('.tRead').innerHTML='<strong>'+title+'</strong>'+rows(axes)
    canvas.setAttribute('aria-label',title+'，'+ns(s.ns)+'，'+axes[0].join(' '))
@@ -102,7 +103,7 @@ export function timeline({icon,show,sample,visible,followMP,selectGate}){
    stamp.querySelector('small').textContent=hot?'MP +'+ns(s.dt):s.ns<0?'PP 前 '+ns(-s.ns):'距 MP '+ns(-s.dt)
    if(!home)$('#fuLegend').innerHTML='<span>'+(hot?'惯性参考':'靶心')+' · µm</span>'+s.xyz.map((q,i)=>'<span>'+'XYZ'[i]+' <b>'+num(q)+'</b></span>').join('')+
      '<span class="shapeRead">'+(hot?'L '+num(s.frame.length)+' µm':'Ø '+num(s.diameter)+' µm　'+(s.angle==null?'近球形':deg(s.angle)))+'</span>'
-   $('#gateInfo').textContent=(hot?(pair.after<6?'跨 MP 曝光':'偏折估计')+' · 残锡未知':'背光阴影 · 尺寸 µm')+'　/　6 ns · 视场 '+pair.span+' µm'
+   $('#gateInfo').textContent=(hot?(pair.after<cal['scam.gate']?'跨 MP 曝光':'偏折估计')+' · 残锡未知':'背光阴影 · 尺寸 µm')+'　/　'+cal['scam.gate']+' ns · 视场 '+pair.span+' µm'
    gates.update(c,s)
    const gate=gates.S
    const state=gate&&!gate.localError&&gate.t!==s.ns?shotAt(p,r,gate.t):s

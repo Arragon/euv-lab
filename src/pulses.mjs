@@ -1,3 +1,4 @@
+import {cal,bindCalibration} from './calibration.mjs'
 // S6: direction of the impulse. S33 p31: PP → RP → MP ordering.
 // RP is an independent incident pulse at the target. Its spatial / temporal
 // constitutive laws below are illustrative. No vendor calibration is implied.
@@ -5,12 +6,9 @@ import {initialHeight,sameBeam} from './controls.mjs'
 import {ellipse} from './interaction.mjs'
 import {morphology,rho} from './evolution.mjs'
 const pi=Math.PI, sq=x=>x*x, clamp=x=>Math.max(0,Math.min(1,x))
-export const rarefaction=Object.freeze({
-  fluence:8e7,    // J/kg incident fluence per column mass at 1/e depletion
-  formation:45,   // ns
-  lateral:185,    // m/s at saturated drive
-  axial:390       // m/s, symmetric expansion about the sheet
-})
+export let rarefaction
+bindCalibration(c=>rarefaction=Object.freeze({fluence:c['rp.fluence'],formation:c['rp.formation'],
+ lateral:c['rp.lateral'],axial:c['rp.axial']}))
 export function validRP(p){return p.rp===1&&p.rpLead>0&&p.rpLead<p.delay*1000}
 export function phaseTime(p,phase){
   if(!validRP(p))return p.delay*clamp((phase-1)/2)
@@ -18,7 +16,7 @@ export function phaseTime(p,phase){
   return (p.delay-lead)*clamp((phase-1)/1.5)+lead*clamp((phase-2.5)*2)
 }
 export function position(p,r,t){
-  return {x:p.err+r.ux*t,y:initialHeight(p)-.07*p.trigger+(r.uy-70)*t,z:r.uz*t}
+  return {x:p.err+r.ux*t,y:initialHeight(p)-cal['drop.speed']/1000*p.trigger+(r.uy-cal['drop.speed'])*t,z:r.uz*t}
 }
 function minorAt(p,r,R){
   const t=r.tiltDeg*pi/180
@@ -52,7 +50,7 @@ export function prepare(p,r,ppMJ,bx,by,disk,erf,fields){
   // Linked commands include the common mirror walk. One beam has one
   // chief ray at both times. Two-colour tracking retains its lead offset.
   const rpBx=(p.link?bx-fields.mp.walkX:p.rpX)+fields.rp.walkX
-  const rpBy=(sameBeam(p)?0:.07*p.rpLead)+(p.link?by-fields.mp.walkY:p.rpY)+fields.rp.walkY
+  const rpBy=(sameBeam(p)?0:cal['drop.speed']/1000*p.rpLead)+(p.link?by-fields.mp.walkY:p.rpY)+fields.rp.walkY
   const rpDx=rpBx-a.x,rpDy=rpBy-a.y,rpPlane=plane(r,rpDx,rpDy,rpRadius,fields.rp)
   const sig=fields.rp.spot/2
   const hit=ellipse(rpMinor,rpRadius,r.azimuth,sig,rpDx,rpDy,erf)

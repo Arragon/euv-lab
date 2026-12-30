@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import * as T from 'three'
 import {clock,coldState} from '../src/timeline.mjs'
 import {describe} from '../src/focus.mjs'
@@ -132,7 +133,7 @@ export function chamberLife(scene,canvas,drops,localScale=0){
   if(localScale)return observed.a
   const pitch=paths.physical?r.pitch*k:Math.min(r.pitch*k,.27*50/p.freq)
   const diameter=p.tin*k
-  const y0=(events[0].target.y-q.ns*.07)*k
+  const y0=(events[0].target.y-q.ns*cal['drop.speed']/1000)*k
   drops.forEach((o,i)=>{
     const y=y0+(i+1)*pitch
     o.position.set(frame.position.x,y,-p.err*k)

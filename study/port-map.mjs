@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {dot} from '../src/metrology.mjs'
 const mul=(a,b)=>a.map(x=>x*b)
 const place=(a,b,s=1)=>a.map((x,i)=>x+s*b[i])
@@ -45,7 +46,7 @@ export function instrumentMap(canvas,select){
   ctx.setLineDash([])
   if(ports[0].kind==='PCAM'){
    // 4.2 sr acceptance boundary. EPD is outside this cone.
-   const m=1-4.2/(2*pi),ring=circle(mul(z,-m*.81),x,y,.81*Math.sqrt(1-m*m))
+   const m=1-cal['collector.omega']/(2*pi),ring=circle(mul(z,-m*.81),x,y,.81*Math.sqrt(1-m*m))
    path(ring,'#abc4dc',1,'#e1edf873')
    for(let j=0;j<48;j+=6)path([zero,ring[j]],'#c2d5e7',.8)
   }

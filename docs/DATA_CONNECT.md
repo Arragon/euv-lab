@@ -1,6 +1,12 @@
-# EUV Lab 9.3　数据、量测、物理模型和执行器接入手册
+# EUV Lab 9.4　数据、量测、物理模型和执行器接入手册
 
 供接手源码包的本地 Agent 和仪器工程师使用。以下路径都相对解压后的项目根目录。本文是 9.1 的接入契约，覆盖本地虚拟源、真实数据适配、历史回放和外部模型。首次接入先运行虚拟链路，用一段已脱敏、已核对时间基准的记录完成复核，再考虑连接受控设备。
+
+## 9.4　配置与运行帧分流
+
+[配置 API](CONFIG.md) 管理静态量。外部调用方用独立 CONFIG_TOKEN 访问 /v1/config，服务端按 baseVersion 保存，再按 version 发布，或在同一事务中指定 refresh=true。网关页面轮询 /v1/config/active，发布后更新本地计算和量测视图。离线文件通过 JSON 转移个人配置。配置库、活动配置、历史帧和工作区布局各自保存。
+
+/v1/frames 保留 INGEST_TOKEN 和原帧格式。配置发布不能改变运行输入、时间戳、量测或回读。回归只改 B。外部 MODEL_MODULE 导出的 solve(q,p,{signal,configuration}) 按请求读取 configuration?.values 和 version，未启用时使用自身默认标定。记录实际使用的版本，避免跨异步任务串用。内置求解器按本次请求临时应用活动配置。点击「导出实时状态」取得 euv-lab/state@1，检查 frame 与 samples 的时间信息。它不是帧批次或配置，不能提交到这两个写入口。示例见 [客户端](../examples/config-client.mjs)。
 
 ## 1　选择路径
 

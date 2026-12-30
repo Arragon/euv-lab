@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {trace,spectrum,angular,effectiveTemperature} from '../src/plasma.mjs'
 import {instant,windowNS} from './emission.mjs'
 import {simulate} from '../src/model.mjs'
@@ -37,8 +38,9 @@ export function readingsNS(p,r,phase,i){
    graph='<div class="nsKey">13.5 nm ± 1%　·　S42 谱形'+(inRange(r)?'插值':'端点')+'　·　单发归一</div>'+plot(12.9,15.725,[[spectrum(r).points,2]],[[12.9,'12.9'],[13.5,'13.5'],[14,'14'],[14.5,'14.5'],[15,'15'],[15.725,'15.73 nm']],null,true)
    values=[['能量密度',num(r.fluence,0)+' J/cm²'],['加权 Tₑ',num(r.meanTe,1)+' eV'],['带内占比',pct(r.bandShare)],['带内 2π',mj(r.band2J)]]
  }else{
-   const A=angular(r.tiltDeg,r.azimuth,p.contrast/100,4.2)
-   graph=key('虚拟采样 90°','210°','330°')+plot(0,180,[0,1,2].map(j=>[Array.from({length:91},(_,k)=>[k*2,A.relative(Math.cos(k*Math.PI/90),2*Math.PI*j/3)]),j]),[0,55,90,135,180].map(v=>[v,v+'°']),55)
+   const A=angular(r.tiltDeg,r.azimuth,p.contrast/100,cal['collector.omega'])
+   const phis=[1,2,3].map(i=>cal['angular.phi'+i])
+   graph=key(...phis.map((n,i)=>(i?'':'虚拟采样 ')+n+'°'))+plot(0,180,[0,1,2].map(j=>[Array.from({length:91},(_,k)=>[k*2,A.relative(Math.cos(k*Math.PI/90),(phis[j]-90)*Math.PI/180)]),j]),[0,55,90,135,180].map(v=>[v,v+'°']),cal['angular.theta'])
    values=[...[1,2,3].map(j=>['虚拟点 '+j,num(r['port'+j],3)+' mJ/sr']),['锥内 / 2π',pct(r.angularAcceptance)]]
  }
  return '<div class="nsChart"><div class="nsGraph">'+graph+'</div>'+rows(values)+'</div>'
@@ -61,9 +63,9 @@ export function reportNS(p,r,phase,i){
    [['有效面能量密度',num(r.fluence,1)+' J/cm²'],['温度标度',inRange(r)?'图内插值区间':'超出图示范围，外推'],['S42 标度 T₀',num(effectiveTemperature(r.fluence),1)+' eV'],['发射峰时 Tₑ',num(r.peakTe,1)+' eV'],['峰时 Z̄ 代理',num(r.meanCharge,1)],['峰时带内厚度',num(r.peakTau)],['IF 单发',num(r.mj)+' mJ'],['S42 报告的 IF 单发','2.5–2.8 mJ']],
    'S42 约 500 mJ 主光、约 300 µm 锡片、固定时间波形、改变焦斑。此处取等效面积再作偏心修正，条件与实验不同。图 3 两条谱形按 300–780 J/cm² 插值，区间外固定端点。谱形仅作展示，绝对能量来自预算。Torretti 等，CC BY 3.0，已数字化并缩放。',[42,45,47]],
   ['靶片倾斜如何改变集光',
-   '横轴为相对入射光反方向的极角，虚线为三个虚拟采样点的 55° 位置。三条曲线按共同峰值归一。预光偏心改变靶面法向，发射轴随之转动。将方向性调至零，可核对各向同性极限。',
+   '横轴为相对入射光反方向的极角，虚线为三个虚拟采样点的 '+cal['angular.theta']+'° 位置。三条曲线按共同峰值归一。预光偏心改变靶面法向，发射轴随之转动。将方向性调至零，可核对各向同性极限。',
    [['靶片倾角',num(r.tiltDeg)+'°'],['方向性',p.contrast+'%'],['迎光半球 / 4π',pct(r.backFraction)],['接收锥 / 2π',pct(r.angularAcceptance)],['源端 2π',num(r.plasma)+' W'],['集光镜入射',num(r.incident)+' W'],['镜后',num(r.collect)+' W'],['IF',num(r.ifW)+' W']],
-   '沿用 S46 的函数形式并固定指数 4。其 2 µm 实验没有给出本机的 CO₂ 拟合系数。4.2 sr 用同轴圆锥近似。S48 提供多方向测量构型。此处仅用三个虚拟角度采样，探测器布置见顶部「腔内量测」。',[46,48,49,50]]
+   '沿用 S46 的函数形式并固定指数 4。其 2 µm 实验没有给出本机的 CO₂ 拟合系数。'+cal['collector.omega']+' sr 用同轴圆锥近似。S48 提供多方向测量构型。此处仅用三个虚拟角度采样，探测器布置见顶部「腔内量测」。',[46,48,49,50]]
  ]
  const [name,body,items,note,ids]=panels[i]
  return header+'<h3>'+name+'</h3><div class="nsLarge">'+readingsNS(p,r,phase,i)+'</div><p>'+body+'</p><div class="nsTable">'+rows(items)+'</div><p>'+note+'</p><div class="nsFooter">'+references(ids)+'<button class="sub" id="saveTrace">导出分时 CSV</button></div>'

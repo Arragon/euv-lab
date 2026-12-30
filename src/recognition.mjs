@@ -81,12 +81,18 @@ export function stereo(images){
  const [a,b]=images
  if(!a?.valid||!b?.valid)return empty(a?.reason||b?.reason||'缺少同步双视图')
  if(a.id[1]!=='1'||b.id!==a.id[0]+'2')return empty('相机配对错误')
+ // The fixed-v1 calibration only supports coplanar, upright images.
+ if(images.some(m=>Math.abs(cameras[m.id].v[1]-1)>1e-8))return empty('视轴已变更，需重新标定双视图')
  const A=cameras[a.id],B=cameras[b.id],d=A.u[0]*B.u[2]-A.u[2]*B.u[0]
  if(Math.abs(d)<.2)return empty('视线夹角过小')
  const refs=images.map(v=>v.origin)
  if(!refs.every(o=>o?.length===3&&o.every(Number.isFinite)))return empty('缺少物方原点')
- const [u,v]=images.map((m,i)=>m.cu+refs[i][1]*cameras[m.id].u[0]+refs[i][2]*cameras[m.id].u[2])
- const X=images.map((m,i)=>refs[i][0]-m.cv)
+ images=images.map((m,i)=>{
+  const p=cameras[m.id],o=refs[i]
+  return {...m,origin:[o[0]-p.offsetV,o[1]+p.u[0]*p.offsetU,o[2]+p.u[2]*p.offsetU]}
+ })
+ const [u,v]=images.map((m,i)=>m.cu+m.origin[1]*cameras[m.id].u[0]+m.origin[2]*cameras[m.id].u[2])
+ const X=images.map((m,i)=>m.origin[0]-m.cv)
  const gap=Math.abs(X[0]-X[1]),pitch=Math.max(a.pitch,b.pitch)
  const spans=images.map(m=>m.pitch*(m.box[3]-m.box[2]+1))
  if(gap>Math.max(2*pitch,.18*Math.min(...spans)))return empty('双视图垂向不一致')

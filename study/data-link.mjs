@@ -582,5 +582,17 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
   }})
  initGates(()=>{repaint();reg?.retime()})
  if(location.hash==='#regression'||(!location.hash&&document.body.hasAttribute('data-regression')))reg.toggle(true)
- return {change,model,onClock,inlineResults:reg.inlineResults,sampleGate,receiving:()=>mode!=='sim',blocked:()=>mode!=='sim'&&!reg?.editable&&!mutating,lock}
+ function currentSource(){
+  const f=mode==='sim'?fusion.data?.f:selected
+  return {mode,regression:!!reg?.active,editable:mode==='sim'||!!reg?.editable,
+   ...(f?{source:mode==='sim'?'model':run.source,run:mode==='sim'?null:run.id,
+    utcNs:mode==='sim'?f.timeNs:String(timeOf(run,f)),frame:f}:{})}
+ }
+ function recalibrate(){
+  gates.syncConfiguration()
+  if(reg?.active)reg.recalibrate()
+  else if(mode!=='sim')fusion.recalibrate()
+  else if(mode==='sim'&&remote)model(true)
+ }
+ return {currentSource,recalibrate,change,model,onClock,inlineResults:reg.inlineResults,sampleGate,receiving:()=>mode!=='sim',blocked:()=>mode!=='sim'&&!reg?.editable&&!mutating,lock}
 }

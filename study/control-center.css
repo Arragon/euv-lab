@@ -1,0 +1,77 @@
+.benchHeader .actions #configOpen{width:32px;flex:none;padding:0;order:10;color:var(--dim)}
+@media(max-width:1540px){
+ .benchHeader .actions #export svg{display:none}
+ .benchHeader:has(#configOpen) .actions{gap:4px}
+ header.benchHeader:has(#configOpen):has(#sourceMode){gap:8px;padding-inline:10px}
+}
+@media(max-width:1320px){
+ .benchHeader .actions #layoutToggle span,.benchHeader .actions #layoutToggle>svg:last-child{display:none}
+ .benchHeader .actions #layoutToggle>svg:first-child{display:block;flex:none}
+ .benchHeader .actions #layoutToggle{width:32px;height:32px;padding:0}
+}
+#configPanel{width:min(1140px,96vw);height:min(758px,94vh);max-height:96vh;overflow:hidden;box-shadow:var(--popup-shadow);background:var(--paper);padding:0}
+#configPanel[open]{display:grid;grid-template-rows:56px 56px minmax(0,1fr) 60px}
+#configPanel :is(.cfgTop,.cfgFoot,.cfgTools,.cfgBar,.cfgRecord,.cfgNav,h2,label){display:flex;align-items:center;gap:8px}
+.cfgTop,.cfgFoot,.cfgTools,.cfgBar,.cfgRecord{padding:0 18px;border-bottom:1px solid var(--line)}
+.cfgTop h2{font-size:17px;letter-spacing:0;margin:0 22px 0 0;color:var(--ink)}
+.cfgTop h2 svg{color:var(--accent)}
+.cfgSpace{flex:1}
+#configPanel :is(#cfgClose,#cfgStar,.cfgRecord button:first-child){width:32px;padding:0}
+#configPanel button[aria-pressed=true] svg{fill:currentColor}
+#configPanel .cfgTools label{width:36%;border:1px solid var(--edge);border-radius:4px;height:33px;padding:0 10px;gap:0}
+#configPanel .cfgTools label:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+#configPanel #cfgQuery{border:0;background:transparent;width:100%;outline:0;padding:0 8px}
+#cfgSelected{width:82px}
+#cfgCaption,#cfgCount,#cfgNote,#cfgMessage,#configPanel small{color:var(--dim);font-size:12px}
+.cfgBody{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:0}
+#cfgTree{border-right:1px solid var(--line);background:var(--panel);padding:10px 8px 12px;overflow:auto;scrollbar-width:thin}
+.cfgMini{display:block;padding:6px 10px 10px;color:var(--ink)}
+#configPanel .cfgNav{padding:1px 4px 1px 9px;gap:4px;border-radius:4px;margin-bottom:2px}
+#configPanel .cfgNav button{text-align:left;justify-content:flex-start;flex:1;padding:0 4px}
+#configPanel .cfgNav.branch{margin-left:18px}
+#configPanel .cfgNav.chosen{background:var(--active)}
+#configPanel input[type=checkbox]{width:15px;height:15px;margin:0;vertical-align:middle;cursor:pointer}
+.cfgRight{display:grid;grid-template-rows:48px minmax(0,1fr) 40px;min-height:0}
+#cfgPath{color:var(--ink);font-size:14px}
+#cfgNote{display:flex;align-items:center;border-top:1px solid var(--line);padding:0 16px}
+#cfgList{overflow:auto;scrollbar-gutter:stable}
+#cfgList table{width:100%;border-spacing:0;table-layout:fixed;border-collapse:separate;font-size:13px}
+#cfgList :is(td,th){text-align:left;vertical-align:middle;height:51px;padding:5px 8px;border:0;border-bottom:1px solid #e7edf3;line-height:1.4;overflow-wrap:anywhere}
+#cfgList th{position:sticky;top:0;z-index:1;background:var(--panel);color:var(--dim);height:33px;font-weight:500}
+#cfgList :is(td,th):nth-last-child(4),#cfgList :is(td,th):nth-last-child(3){width:18%;text-align:right}
+#cfgList :is(td,th):nth-last-child(2){width:10%}
+#cfgList :is(td,th):last-child{width:20%}
+#cfgList :is(td,th):nth-last-child(6){width:46px;text-align:center}
+#cfgList tr:hover td{background:#f8fbff}
+#cfgList .modified td{background:#f1f7ff}
+#cfgList .modified td:nth-last-child(3){color:var(--accent);font-weight:600}
+#cfgList .cfgNum{font:13px var(--font-num);font-variant-numeric:tabular-nums}
+#cfgList :is(input[type=number],select){width:100%;text-align:right;font-variant-numeric:tabular-nums;padding-inline:6px}
+#cfgList input[aria-invalid=true]{border-color:var(--danger);background:#fff5f3}
+#cfgList small{display:block;font-size:11px;margin-top:1px}
+#cfgList .cfgEmpty{padding:40px;text-align:center;color:var(--dim)}
+.cfgRecord{min-height:68px;padding-block:8px}
+.cfgRecord>div{flex:1;overflow-wrap:anywhere}
+.cfgFoot{border-top:1px solid var(--line);border-bottom:0}
+#cfgMessage{flex:1;overflow:auto;max-height:52px;overflow-wrap:anywhere}
+#cfgMessage.wrong{color:var(--danger)}
+#cfgName{width:208px}
+#configPanel:not([data-mode=edit]) :is(.cfgTools button,#cfgCaption,#cfgPreview,#cfgExport),
+#configPanel:not([data-mode=review]) :is(#cfgBack,#cfgApply),
+#configPanel[data-mode=library] :is(#cfgNameBox,#cfgStar,#cfgDiscard){display:none}
+#configPanel[data-mode=review] .cfgTools:after{content:"核对差异后，确认保存并刷新";color:var(--dim)}
+#configPanel[data-mode=review] .cfgNum{white-space:normal}
+@media(max-width:1110px){
+ .cfgBody{grid-template-columns:210px minmax(0,1fr)}
+ .cfgTop,.cfgFoot,.cfgTools,.cfgBar{padding:0 10px}
+ #cfgName{width:158px}
+}
+@media(min-width:821px) and (max-width:1100px){
+ .benchHeader:has(#configOpen) #topContext{min-width:max-content}
+ .benchHeader:has(#configOpen) #sourceMode button{width:56px;font-size:12px;padding-inline:1px}
+ body:not(.regression) .benchHeader:has(#configOpen) #regOpen{min-width:72px;padding-inline:6px;font-size:12px}
+ .benchHeader:has(#configOpen) #analysisToggle{font-size:12px;padding-inline:2px}
+ .benchHeader:has(#configOpen) nav{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:thin}
+ .benchHeader:has(#configOpen) nav>*{flex:none}
+ .benchHeader:has(#configOpen) nav #scenarios{width:103px}
+}

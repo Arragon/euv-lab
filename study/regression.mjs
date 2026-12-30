@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {bindPanels,panels,regLayer} from './reg-bridge.mjs'
 import {gates as locks} from './gates.mjs'
 import {matchedGate} from '../connect/shot.mjs'
@@ -112,7 +113,7 @@ function runner(){
    remove=()=>reject(Error('已切换任务'))
    worker.onmessage=e=>{remove=null;e.data.error?reject(Error(e.data.error)):resolve(e.data)}
    worker.onerror=e=>{e.preventDefault();blocked=true;worker.terminate();worker=null;remove=null;run(data).then(resolve,reject)}
-   worker.postMessage(data)
+   worker.postMessage({...data,calibration:cal})
   })
  }
  return {run,cancel}
@@ -759,7 +760,7 @@ export function regression(api){
   restore(initial)
   return {draw,view,restore,dispose(){signal.abort();board.append(el)}}
  }})
- return {update,retime(){if(opened){paint();schedule()}},toggle,tick,inlineResults,getInputs,get active(){return opened},get editable(){return opened&&!!active},
+ return {update,recalibrate(){if(opened){dirty();tick(api.time())}},retime(){if(opened){paint();schedule()}},toggle,tick,inlineResults,getInputs,get active(){return opened},get editable(){return opened&&!!active},
   edited(p){
    if(!opened||!active)return
    const base=readInputs(getInputs(active)),raw=readInputs(active.inputs)

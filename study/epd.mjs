@@ -1,3 +1,4 @@
+import {cal,installCalibration,portSpecs} from '../src/calibration.mjs'
 import {Vector3} from 'three'
 import {detector,limits,standardReceiver,receiver,receive,detectorCSV,coneFraction} from '../src/epd.mjs'
 const $=s=>document.querySelector(s)
@@ -77,7 +78,14 @@ export function epdView({lab,meter,read,show,save,reset,seek}){
  </aside>`)
  $('#sightPlane').insertAdjacentHTML('beforeend','<path id="epdInner"/><path id="epdRay"/><text id="epdTip"></text>')
  const panel=$('#epdInfo'),canvas=$('#epdHeat'),trace=$('#epdTrace'),csv=$('#epdSave')
- let opt={...standardReceiver},zone=0,active='',g,rows,count=0,worker,timer,cache,frame,stamp,job
+ // The legacy 'apply to all' uses the same per-port calibration as the editor.
+ function setAll(opt){
+  const next={...cal}
+  for(const [layout,kind,id] of portSpecs)if(kind==='EPD')
+   for(const k of Object.keys(limits))next[layout+'.'+id+'.'+k]=opt[k]
+  installCalibration(next)
+ }
+ let custom=false,opt={...standardReceiver},zone=0,active='',g,rows,count=0,worker,timer,cache,frame,stamp,job
  const port=id=>detector(meter.layout.value,id)
  function stop(){
   clearTimeout(timer)
@@ -88,7 +96,11 @@ export function epdView({lab,meter,read,show,save,reset,seek}){
   stop()
   active=port(id)?id:''
   panel.hidden=canvas.hidden=!active
-  if(active)g=receiver(port(active),opt)
+  if(active){
+   const p=port(active)
+   if(!custom)opt={diameter:p.diameter,distance:p.distance,field:p.field}
+   g=receiver(p,opt)
+  }
  }
  function plot(){
   if(!frame)return
@@ -142,7 +154,7 @@ export function epdView({lab,meter,read,show,save,reset,seek}){
     worker=new Worker(url)
     worker.onmessage=e=>accept(e.data)
     worker.onerror=e=>{e.preventDefault();fallback()}
-    worker.postMessage({p,layout:q.layout,id:active,opt})
+    worker.postMessage({p,layout:q.layout,id:active,opt,calibration:cal})
    }catch{fallback()}finally{URL.revokeObjectURL(url)}
   },190)
  }
@@ -221,7 +233,7 @@ export function epdView({lab,meter,read,show,save,reset,seek}){
   }
   $('#defaultPupil').onclick=()=>{for(const k in opt)form.elements[k].value=standardReceiver[k];form.oninput()}
   form.onsubmit=e=>{
-   e.preventDefault();opt=values();choose(active);$('dialog').close();lab().render()
+   e.preventDefault();custom=false;setAll(values());choose(active);$('dialog').close();lab().render()
   }
   form.oninput()
  }
@@ -230,9 +242,9 @@ export function epdView({lab,meter,read,show,save,reset,seek}){
   return {id:active,layout:frame.q.layout,dt:frame.ns-frame.q.c.mp,...opt}
  }
  function configure({diameter,distance,field}){
-  opt={diameter,distance,field};zone=0
+  custom=true;opt={diameter,distance,field};zone=0
   for(const b of $('#epdZones').children)b.setAttribute('aria-pressed',+b.dataset.zone===0)
   $('#epdPaint').checked=true
  }
- return {port,choose,draw,snapshot,configure,get geometry(){return g}}
+ return {port,choose,draw,snapshot,configure,recalibrate(){custom=false;choose(active)},get geometry(){return g}}
 }

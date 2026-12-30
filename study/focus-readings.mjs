@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import {opticalId} from '../src/controls.mjs'
 import {describe} from '../src/focus.mjs'
 import {series,scanFocus,paperTilt} from '../src/focus-scan.mjs'
@@ -57,7 +58,7 @@ export function focusReport(p,r,id,i){
  if(i===1)return nav+intro+comparison(p,r,id)+'<p>点击一行可载入该位置。同束双峰模式下 RP 和 MP 共用束腰。X 顺落滴向下，Y 水平向右。截获率为冷靶几何投影内的光能占比，稀化云另行参与主光耦合。无光时仍可查看几何关系。</p><p>在两侧一个瑞利长度处，靶面半径均为 √2 w₀，峰值能量密度各为腰处的一半。对称的靶面在镜像偏心下可能产生相同的 IF。若要看到差异，可给束腰增加小幅横移，再比较两侧。</p>'+scan
  if(i===2)return nav+intro+'<div id="scanExplore"></div><p>拖动曲线或滑杆，查看 81 个采样点的重算结果。横轴为 s / zᵣ，步长 0.05。两条曲线分别按各自最大值归一，虚线标记范围内的当前工况，实线标记预览位置。</p>'+scan
  const values=[
-  ['波长 / M²',b.lambda+' µm / '+n(b.m2)],['等效焦距','500 mm'],
+  ['波长 / M²',b.lambda+' µm / '+n(b.m2)],['等效焦距',cal['ffa.focal']+' mm'],
   ['束腰半径 w₀',n(b.w0,3)+' µm'],['瑞利长度 zᵣ',n(b.zr,4)+' mm'],
   ['靶心 Z',n(b.zT*1000-70,2)+' µm'],['束腰 Z',n(b.zF*1000-70,2)+' µm'],
   ['靶面半径 w',n(b.w,2)+' µm'],['靶面 FWHM 直径',n(b.w*Math.sqrt(2*Math.log(2)))+' µm'],

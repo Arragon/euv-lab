@@ -1,3 +1,4 @@
+import {cal} from '../src/calibration.mjs'
 import * as T from 'three'
 import {plumeField} from '../src/plume.mjs'
 import {makeVolume,volumeData} from './plume-volume.mjs'
@@ -114,7 +115,7 @@ export function plasmaScene(parent){
      line.material.opacity=Math.min(.64,.56*Math.sqrt(f.absMW/7))
    })
    previous=field
-   const A=angular(r.tiltDeg,r.azimuth,p.contrast/100,4.2)
+   const A=angular(r.tiltDeg,r.azimuth,p.contrast/100,cal['collector.omega'])
    const source=world(volumeData(field).emission)
    rays.forEach((m,j)=>{
      const {mu,phi,direction}=rayAt(j)

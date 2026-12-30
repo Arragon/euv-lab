@@ -1,8 +1,9 @@
+import {cal} from './calibration.mjs'
 // Integration frame (horizontal, up, propagation) -> chamber coordinates.
 // Right-handed X = fall, Y = transverse right, Z = PF to IF.
 export const benchDefaults={link:2,sync:1}
 export const architectures=['独立支路','双色共指向','CO₂ 同束双峰']
-export const initialHeight=p=>p.sync?70*p.delay:140
+export const initialHeight=p=>p.sync?cal['drop.speed']*p.delay:cal['drop.height']
 export const sameBeam=p=>p.link===2
 export const shared=(p,id)=>id==='rp'&&!!p.link
 export const opticalId=(p,id)=>id==='rp'&&sameBeam(p)?'mp':id
@@ -29,9 +30,9 @@ export function chamberOutput(r){
 }
 export function spacing(p,r){
  const h=initialHeight(p)
- const ppH=p.err+r.ppDx,ppV=h-.07*p.trigger+r.ppDy
+ const ppH=p.err+r.ppDx,ppV=h-cal['drop.speed']/1000*p.trigger+r.ppDy
  const deltaX=ppV-r.by,deltaY=r.bx-ppH,deltaZ=r.advance
  return {deltaX,deltaY,deltaZ,transverse:Math.hypot(deltaX,deltaY),
-  distance:Math.hypot(deltaX,deltaY,deltaZ),flightX:70*p.delay-r.pushY,
+  distance:Math.hypot(deltaX,deltaY,deltaZ),flightX:cal['drop.speed']*p.delay-r.pushY,
   flightY:r.pushX,flightZ:r.advance}
 }

@@ -1,20 +1,22 @@
+import {cal} from './calibration.mjs'
 // S46, S48, S57, S60. Equivalent entrance pupil and independent PF field stop.
 // Shared far-field angular law, no directional self-absorption reconstruction.
-import {focalPoint, dot, setups} from './metrology.mjs'
+import {axisOrigin, focalPoint, dot, setups} from './metrology.mjs'
 import {plumeSamples} from './plume.mjs'
 export const standardReceiver=Object.freeze({diameter:4,distance:400,field:360})
 export const limits={diameter:[.5,12],distance:[200,900],field:[60,900]}
 export const detector=(layout,id)=>setups[layout]?.find(a=>a.kind==='EPD'&&a.id===id)
-export function receiver(port,opt=standardReceiver){
+export function receiver(port,opt=port?.diameter?port:standardReceiver){
  if(port?.kind!=='EPD')throw new RangeError('Unknown EPD')
  for(const [k,[min,max]] of Object.entries(limits))
    if(!Number.isFinite(opt[k])||opt[k]<min||opt[k]>max)throw new RangeError(k)
  const {diameter,distance,field}=opt
  const alpha=Math.atan(diameter/(2*distance)),cos=Math.cos(alpha)
  const omega=2*Math.PI*Math.sin(alpha)**2/(1+cos)
+ const origin=axisOrigin(port,focalPoint)
  const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([u,v])=>
-  focalPoint.map((x,i)=>x+field/2*(port.u[i]*u+port.v[i]*v)))
- return {port,origin:focalPoint,width:field,height:field,corners,alpha,omega,cos,diameter,distance}
+  origin.map((x,i)=>x+field/2*(port.u[i]*u+port.v[i]*v)))
+ return {port,origin,width:field,height:field,corners,alpha,omega,cos,diameter,distance}
 }
 // Integral of the quadratic angular law over a circular cone, normalised
 // to the incident hemisphere as in angular(). No small-angle division by I(0).
@@ -34,7 +36,7 @@ export function integrate(samples,shift,g,fullW,keep=true){
  let fraction=0,inner=0,near=0
  if(fullW>0)for(const {x,y,z,w} of samples){
   const delta=[x+shift[0],y+shift[1],z+shift[2]-focalPoint[2]]
-  const u=dot(delta,port.u),v=dot(delta,port.v),rho2=u*u+v*v
+  const u=dot(delta,port.u)-(port.offsetU||0),v=dot(delta,port.v)-(port.offsetV||0),rho2=u*u+v*v
   if(rho2>R2)continue
   const depth=dot(delta,port.n),core=rho2<=R2/4
   fraction+=w
@@ -48,7 +50,7 @@ export function receive(p,r,q,i,g,keep=true){
  const us=(q.time[i]-q.c.mp)*.001
  const fullW=(q.sourceKW[i]||0)*1000*coneFraction(p,r,g)
  const samples=fullW>0?plumeSamples(p,r,q.c.data.frames[i].t,'euv'):[]
- return integrate(samples,[r.ux*us,(r.uy-70)*us,r.uz*us],g,fullW,keep)
+ return integrate(samples,[r.ux*us,(r.uy-cal['drop.speed'])*us,r.uz*us],g,fullW,keep)
 }
 export function detectorCSV(q,g,rows){
  const {port,diameter,distance,width,omega}=g

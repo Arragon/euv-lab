@@ -1,0 +1,9 @@
+{
+  "format": "euv-lab/config@1",
+  "name": "S1 极角与视场偏移试验",
+  "values": {
+    "schupp.S1.theta": 86,
+    "schupp.S1.offsetU": 12,
+    "schupp.S1.offsetV": -5
+  }
+}

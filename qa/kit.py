@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   return page
  p=fresh(Path('preview/EUV-Frontend-Kit.html').read_text())
  p.screenshot(path='scratch/kit.png')
- assert p.locator('[data-download]').count()==16
+ assert p.locator('[data-download]').count()==17
  for cmd,file in [('css','ui-kit.css'),('js','components.mjs')]:
   with p.expect_download() as d:p.click('#'+cmd)
   assert d.value.path().read_text()==Path('study/'+file).read_text()
@@ -29,6 +29,11 @@ with sync_playwright() as pw:
   with p.expect_download() as d:el.locator('[data-download]').click()
   one=fresh(d.value.path().read_text())
   assert one.locator('#demo').is_visible()
+  if key=='config':
+   one.fill('[aria-label="S1 极角"]','93');one.click('[data-review]')
+   assert '90 ° → 93 °' in one.inner_text('output')
+   one.click('[data-back]');assert one.input_value('[aria-label="S1 极角"]')=='93'
+   one.click('[data-review]');one.click('[data-save]');assert '已更新 1 项' in one.inner_text('output')
   if key=='regression':
    assert 'Δu 14 px' in one.inner_text('output')
    assert '逐帧跟随 A' in one.inner_text('[data-policy]')
@@ -121,4 +126,4 @@ with sync_playwright() as pw:
  host.evaluate("freeze()");assert host.is_disabled('#left button')
  host.evaluate('off.forEach(fn=>fn())');assert host.evaluate('count()')==0
  assert not errors,errors
- browser.close();print('PASS · shared CSS & JS + sixteen offline component downloads + keyboard + desktop widths')
+ browser.close();print('PASS · shared CSS & JS + seventeen offline component downloads + keyboard + desktop widths')

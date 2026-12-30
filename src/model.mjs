@@ -1,3 +1,4 @@
+import {cal,bindCalibration} from './calibration.mjs'
 // UI, CSV, JSON and the numerical model share these units. All distances on
 // the target plane are micrometres. Positive y points up, droplets fall down.
 import {prepare,couple} from './pulses.mjs'
@@ -11,7 +12,8 @@ import {sameBeam,benchDefaults} from './controls.mjs'
 export const VERSION = '5.2.0'
 export const plasmaKeys=['resolved','tail','gradient','opacity','relax','contrast']
 // F = 500 mm. One microradian produces F/1000 micrometres at the focal plane.
-export const UM_PER_URAD=FOCAL_MM/1000
+export let UM_PER_URAD
+bindCalibration(c=>UM_PER_URAD=c['ffa.focal']/1000)
 export const specs = {
   seed: ['主脉冲种子能量','µJ',0,160,1,80],
   ppSeed: ['预脉冲种子能量','µJ',0,6,0.05,2],
@@ -119,21 +121,23 @@ export function disk(R, s, x, y) {
 }
 // Illustrative constants, not measured efficiencies. CE in published papers
 // is defined per incident energy, so never multiply external CE by H again.
-export const proxy=Object.freeze({omega:4.2,ceScale:.045,thicknessUM:.14,intensity:2.7e11,logWidth:1.2})
+export let proxy
+bindCalibration(c=>proxy=Object.freeze({omega:c['collector.omega'],ceScale:c['ce.ceScale'],
+ thicknessUM:c['ce.thicknessUM'],intensity:c['ce.intensity'],logWidth:c['ce.logWidth']}))
 export function simulate(p=defaults) {
   validate(p)
   const hz=p.freq*1000, seedW=p.seed*1e-6*hz, preJ=p.seed*1e-6*p.pre
   // Three linear stages, with a lumped extraction ceiling at the 4th.
   const g=Math.pow(p.gain,.25), gainStage=i=>g*p['g'+i]/100
   const e1=preJ*gainStage(1),e2=e1*gainStage(2),e3=e2*gainStage(3)
-  const ampJ=-.85*Math.expm1(-e3*gainStage(4)/.85),ampW=ampJ*hz
+  const ampJ=-cal['amp.ceiling']*Math.expm1(-e3*gainStage(4)/cal['amp.ceiling']),ampW=ampJ*hz
   // The two pulses share the amplifier path, but have different effective
   // gains. Calibrate PP so 2 µJ -> 2 mJ on target at the example settings.
-  const factor=p.pre/25*(p.gain/720)*p.g1*p.g2*p.g3*p.g4/1e8
-  const ppAmp=-6*Math.expm1(Math.log1p(-2/(6*.88))*p.ppSeed/2*factor) // mJ
+  const factor=p.pre/cal['amp.preRef']*(p.gain/cal['amp.powerRef'])*p.g1*p.g2*p.g3*p.g4/1e8
+  const ppAmp=-cal['amp.ppCeiling']*Math.expm1(Math.log1p(-cal['amp.ppRef']/(cal['amp.ppCeiling']*cal['amp.efficiency']))*p.ppSeed/cal['amp.ppSeedRef']*factor) // mJ
   const axis=2*p.tip/p.expand,walk=axis*UM_PER_URAD
-  const pupilX=2*p.tip*10/1000 // 10 m effective free propagation, mm
-  const pupil=disk(p.aperture,5,pupilX,0).fraction
+  const pupilX=2*p.tip*cal['ffa.length']/1000 // 10 m effective free propagation, mm
+  const pupil=disk(p.aperture,cal['ffa.radius']/2,pupilX,0).fraction
   const transmission=pupil*p.transport/100,ppMJ=ppAmp*transmission
   // S63 double peak. Reserve a leading lobe from the common transmitted
   // pulse. Only the rest drives the main lobe. An invalid RP consumes zero.
@@ -143,7 +147,7 @@ export function simulate(p=defaults) {
   const pp=propagate(p,'pp',0,p.ppRadius)
   const state=target(p,ppMJ,walk,pp)
   const {tx,ty,radius,minor,thickness,azimuth,advance}=state
-  const beamRadius=10*p.expand,w0=p.m2*10.6*FOCAL_MM/(Math.PI*beamRadius)
+  const beamRadius=cal['ffa.radius']*p.expand,w0=p.m2*cal['ffa.mpWave']*FOCAL_MM/(Math.PI*beamRadius)
   const rpTime=validRP(p)?p.delay-.001*p.rpLead:0
   const rp=propagate(p,'rp',state.uz*rpTime*.001,sameBeam(p)?w0:p.rpWaist)
   const mp=propagate(p,'mp',advance*.001,w0)
@@ -162,20 +166,20 @@ export function simulate(p=defaults) {
   const ceQuick=proxy.ceScale*light.coupling*response
   const timed=solvePlasma(p,{...state,...prep,...light,waist,bx,by,joules},proxy.omega).summary
   const ce=p.resolved?timed.ceTime:ceQuick
-  const plasma=drive*ce,sourceSigma=p.resolved?timed.plasmaSigma:Math.hypot(light.emitSigma,15)
+  const plasma=drive*ce,sourceSigma=p.resolved?timed.plasmaSigma:Math.hypot(light.emitSigma,cal['ce.sigma'])
   const acceptance=p.resolved?timed.angularAcceptance:proxy.omega/(2*Math.PI)
   const dirt=contamination(p,{...state,cloudMass:prep.cloudMass},joules*light.intercept,hz)
   const incident=plasma*acceptance,collect=incident*dirt.rcEffective
   const beforeIF=collect*Math.exp(-p.gas)*p.spf/100
-  const ix=-.012*sx, iy=-.012*sy, sigma=Math.hypot(.012*sourceSigma,.48)
+  const mag=cal['intermediate.magnification']/1000,ix=-mag*sx, iy=-mag*sy, sigma=Math.hypot(mag*sourceSigma,cal['intermediate.sigma'])
   const through=disk(p.stop/2,sigma,ix,iy).fraction
   const ifW=beforeIF*through, mj=ifW/hz*1000, photons=ifW*13.5e-9/(6.62607015e-34*299792458)
-  const illum=ifW*(p.r/100)**4*.50, reflected=illum*(p.pel/100)**2*p.mask/100
-  const wafer=reflected*(p.r/100)**6*(p.na/.33)**2
-  const dose=1e5*wafer/(26*p.speed), cd=.32*13.5/p.na
+  const illum=ifW*(p.r/100)**cal['scanner.illum']*cal['scanner.efficiency'], reflected=illum*(p.pel/100)**2*p.mask/100
+  const wafer=reflected*(p.r/100)**cal['scanner.projection']*(p.na/cal['scanner.fullNA'])**2
+  const dose=1e5*wafer/(cal['scanner.field']*p.speed), cd=cal['scanner.k1']*13.5/p.na
   const cleanIF=incident*p.rc/100*Math.exp(-p.gas)*p.spf/100*through
-  const cleanDose=1e5*cleanIF*.50*(p.r/100)**10*(p.pel/100)**2*p.mask/100*(p.na/.33)**2/(26*p.speed)
-  const pitch=70000/p.freq
+  const cleanDose=1e5*cleanIF*cal['scanner.efficiency']*(p.r/100)**(cal['scanner.illum']+cal['scanner.projection'])*(p.pel/100)**2*p.mask/100*(p.na/cal['scanner.fullNA'])**2/(cal['scanner.field']*p.speed)
+  const pitch=cal['drop.speed']*1000/p.freq
   return {...state,...prep,...light,...timed,
           ...recordFocus('pp',pp,ppMJ*.001),...recordFocus('rp',rp,prep.rpValid*rpMJ*.001),...recordFocus('mp',mp,joules),
           ceQuick,acceptance,...dirt,incident,cleanIF,cleanDose,ifLost:Math.max(0,cleanIF-ifW),
