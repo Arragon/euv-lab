@@ -36,7 +36,7 @@ try:
   def menu():
    if not p.is_visible('#regMenu'):click('#regOpen')
   def cmd(k):
-   menu();click('#regMenu [data-reg='+k+']')
+   click('#regCompare');click('#regViews [data-reg='+k+']')
   def closing(k):click('[data-window='+k+'] [data-action=close]')
   def position(k,where):
    key='[data-window='+k+']'
@@ -145,7 +145,7 @@ try:
   assert p.is_visible('#regSetup') and text('#regProblem')
   p.fill('[data-field=seed]','70');click('#regApply')
   done();assert p.text_content('#regRows')!=first
-  menu()
+  click('#regCompare')
   with p.expect_download() as file:click('#regCSV')
   rows=list(csv.DictReader(file.value.path().read_text(encoding='utf-8-sig').splitlines()))
   values=[row for row in rows if row['measurement']=='IF 功率']

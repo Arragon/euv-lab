@@ -1,14 +1,14 @@
-# 本地 Agent 指南索引 · 9.2.0
+# 本地 Agent 指南索引 · 9.3.0
 
-本页由 tools/guides.mjs 生成。项目有 128 个纳入跟踪的实现文件。每次变更先读目标指南，更新后运行同步和检查。指纹只判断对应文件是否有变更，内容是否正确仍需对照界面和协议验收。
+本页由 tools/guides.mjs 生成。项目有 131 个纳入跟踪的实现文件。每次变更先读目标指南，更新后运行同步和检查。指纹只判断对应文件是否有变更，内容是否正确仍需对照界面和协议验收。
 
 | 影响范围 | 对应文档 | 文档指纹前 12 位 |
 | --- | --- | --- |
-| 前端部件、导航与交互 | [docs/FRONTEND.md](FRONTEND.md) | dc3e635ea9bc |
-| 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | 3767b1bf4318 |
-| 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | 289dec55e975 |
+| 前端部件、导航与交互 | [docs/FRONTEND.md](FRONTEND.md) | a7dc311bdb32 |
+| 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | 5df9b8500ffa |
+| 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | 0f8a3cef5cce |
 | 物理计算与坐标 | [docs/PHYSICS.md](PHYSICS.md) | c8158bc68149 |
-| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | d25f68ee627e |
+| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | 1bfd4d7bf1a7 |
 
 ## 当前契约
 
@@ -29,7 +29,7 @@
 | wave | [EPD 波形与时间轴](../preview/EUV-Frontend-Kit.html#wave) |
 | camera | [相机卡片与观察方向](../preview/EUV-Frontend-Kit.html#camera) |
 | module | [完整模块 · 参数、读数、复位与导出](../preview/EUV-Frontend-Kit.html#module) |
-| window | [独立窗口、缩放与停靠](../preview/EUV-Frontend-Kit.html#window) |
+| window | [窗口与标签组](../preview/EUV-Frontend-Kit.html#window) |
 | transport | [左上角时间控制与浮窗](../preview/EUV-Frontend-Kit.html#transport) |
 | shot | [主时间与打靶循环](../preview/EUV-Frontend-Kit.html#shot) |
 | regression | [仿测回归与共同视场](../preview/EUV-Frontend-Kit.html#regression) |

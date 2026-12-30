@@ -123,15 +123,12 @@
 .regDock .regButtons button{white-space:nowrap}
 #regMenu,#regSceneMenu{position:fixed;z-index:1100;width:365px;background:white;border:1px solid #c1d0e2;box-shadow:0 6px 20px #1b355723;border-radius:6px;padding:12px 14px;display:grid;gap:9px;max-height:calc(100vh - 16px);overflow:auto}
 #regMenu strong,#regSceneMenu b{font-size:14px}
-#regMenu .regLine:first-child{border-bottom:1px solid #dce6f0;padding-bottom:8px}
+#regMenu>.regLine:first-child{border-bottom:1px solid #dce6f0;padding-bottom:8px}
 #regMenu #regExit{color:#075fb8;padding-right:0}
 #regMenu #regPolicy,#regState{color:#516981}
 #regMenu #regAt{font:12px var(--font-num);justify-content:space-between;gap:4px}
 #regMenu #regGates button{padding:0 6px;min-width:29px;font-size:12px}
 #regMenu #regStamp{min-width:0}
-#regMenu .regShortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-block:1px solid #e1e9f3;padding:10px 0}
-#regMenu .regShortcuts button{border:1px solid #d7e2f0;background:#f7f9fc;color:#204c77;white-space:nowrap;padding:0 4px}
-#regMenu .regShortcuts button:hover{background:#e7f3ff}
 #regMenu #regOrigin{font-size:12px}
 #regSceneMenu{width:388px}
 #regSceneMenu #regMix{justify-content:space-between}
@@ -142,7 +139,6 @@
 .regression .tools #regScene,.regression .winBar .regLaunch{width:auto;padding:0 8px;font-size:12px}
 .regression .tools #regScene[aria-pressed=true],.regression .winBar .regLaunch[aria-pressed=true]{background:#eaf3ff;color:#075fb8}
 .regression #metrics .regLaunch{margin-left:auto}
-.regression #metrics>.line h2::before{content:'B · ';color:#075fb8}
 .regEditable #point h2::after{content:'模型 B';color:#075fb8}
 .regEditable :is(#controls,#axes) input{cursor:auto;color:#16324d}
 .regEditable :is(#controls,#axes) input[type=range]{cursor:pointer}
@@ -192,3 +188,92 @@
 #regOverrideRows button{height:25px}
 .benchHeader #regOpen{min-width:96px;font-variant-numeric:tabular-nums}
 #regSetup p{font-size:13px;line-height:1.75;margin:8px 0}
+
+/* Regression keeps one paired source selector and one view launcher in the existing toolbar. */
+.regression .benchHeader :is(#sourceMode,#sourceSetup),body:not(.regression) #regOpen :is(.regScope,svg){display:none}
+#regOpen strong{font-weight:500;font-size:inherit}
+.regression .benchHeader #regOpen{height:36px;background:var(--paper);color:var(--ink);border:1px solid #bccde1;display:flex;align-items:center;padding-inline:0 8px;gap:0;white-space:nowrap}
+.regression .benchHeader #regOpen strong{padding:0 12px;font-weight:600;color:#0757a6}
+.regression .benchHeader #regOpen:hover,.regression .benchHeader #regOpen[aria-expanded=true],.regression #regCompare[aria-expanded=true]{background:var(--hover);border-color:#82b1e1}
+.regression #regOpen .regScope{display:flex;align-items:center;gap:7px;padding:0 12px;border-left:1px solid var(--line);height:19px}
+:is(#regMenu,#regOpen) :is(.refMark,.modelMark){display:inline-grid;place-items:center;min-width:19px;height:19px;font:700 12px var(--font-num);border-radius:4px;background:#ffefdf;color:#9e4405}
+:is(#regMenu,#regOpen) .modelMark{background:#e5f1ff;color:#0759ab}
+#regSourceName{min-width:4em}
+#regPolicyName{color:#4d647d;font-size:12px;width:98px;text-align:left}
+.regression #regCompare{color:#21466c;background:white;border:1px solid #cad6e4;height:36px;margin-left:4px;padding:0 10px}
+.regression #regCompare:hover{background:var(--hover)}
+#regMenu,#regViews,#regSceneMenu{position:fixed;z-index:1100;max-height:calc(100vh - 74px);background:white;border:1px solid var(--edge);box-shadow:var(--popup-shadow);border-radius:7px;overflow:auto;overscroll-behavior:contain}
+#regMenu{width:424px;gap:0;padding:0;font-size:13px}
+#regMenu>.regLine:first-child{padding:10px 16px}
+#regMenu .regGroup{display:grid;gap:9px;padding:14px 16px}
+#regMenu .regGroup+.regGroup{border-top:1px solid var(--line)}
+#regMenu .regQuiet{font-size:12px;color:var(--dim);font-weight:400}
+#regMenu .regRecord{min-height:25px}
+#regMenu #regA{font-weight:500;white-space:nowrap}
+#regMenu #regOrigin{font:12px var(--font-num);min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1}
+#regMenu #regAt{gap:6px}
+#regMenu #regPolicy{font-size:12px;min-height:18px}
+#regMenu #regChoose{width:96px;cursor:pointer}
+#regMenu #regPlan button{padding-inline:11px}
+#regMenu #regOverrides{border-top:1px solid var(--line);padding-top:8px}
+#regMenu #regStatus{white-space:normal;padding:0 16px 12px;max-width:none}
+#regViews{width:325px;padding:5px 14px 8px;display:grid;gap:0}
+#regViews>.regLine{padding:8px 1px 12px;color:var(--dim)}
+#regViews strong{font-size:14px;color:var(--ink)}
+#regViews .regShortcuts{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;gap:5px;border-top:1px solid var(--line)}
+#regViews .regShortcuts button{height:56px;display:flex;flex-direction:column;justify-content:center;gap:4px;color:var(--body);font-size:12px;padding-inline:3px}
+#regViews .regShortcuts svg{color:var(--accent)}
+#regViews button:hover{color:var(--accent);background:var(--hover)}
+#regViews #regSignalTabs{border-top:1px solid var(--line)}
+#regViews :is(#regSignalTabs,#regCSV){border-radius:0;height:35px;justify-content:flex-start;padding-left:11px}
+.regression #metrics .metric{grid-template-columns:minmax(0,1.7fr) 1fr 1fr 1.05fr;gap:4px;white-space:nowrap;font-size:12.5px}
+.regression #metrics .metric span{font-variant-numeric:tabular-nums;min-width:0}
+.regression #metrics .metric>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.regression #metrics .metric small{font:11px var(--font-num);color:var(--dim)}
+.regression #metrics .metric :is(.value,.change,.refValue){font:13px var(--font-num)}
+.regression #metrics .metric .change{color:#213e5f}
+.regression #metrics .columnNames span{font:500 12px var(--font-ui)}
+.regression #metrics .metric .refValue{color:#9e4405}
+.regression #metrics .columnNames span:nth-child(3),.regression #metrics .metric .value{color:var(--accent)}
+.regression #metrics .metric[data-metric=ifW] span:not(:first-child){font-weight:600}
+.regression #regLocal{font-style:normal;display:inline-flex;align-items:center;font-weight:500;font-size:12px;white-space:nowrap}
+.regression #timePanel .regLaunch[data-reg]{color:#11578f;border:1px solid #cfdcee;border-radius:4px;background:white;padding:0 5px;height:23px;font-weight:500}
+.regression #timePanel .regLaunch[data-reg]:hover{background:var(--hover)}
+.regression #liveNote{display:none}
+@media(max-width:1350px){
+ .regression #regOpen .regScope{padding-inline:8px;gap:5px}
+ .regression .benchHeader #regOpen strong{padding-inline:9px}
+ .regression #metrics .metric{font-size:12px;gap:2px}
+ .regression #metrics .metric :is(.refValue,.value,.change){font-size:12px}
+ .regression #timePanel .regLaunch[data-reg]{padding:0 2px}
+}
+@media(max-width:1190px){
+ .regression #regCompare svg:first-child{display:none}
+ .regression .benchHeader #regCompare{padding-inline:5px;margin-left:0}
+ .regression #regOpen .regScope{padding-inline:6px}
+}
+.regression #regOpen .refRole:after{content:" ·";color:#8998a8}
+.regression #regOpen .overrideCount{color:#075ba9;font-weight:600}
+.regression #metrics .regLocalValues{display:grid;grid-template-columns:.85fr 1fr 1fr 1fr;gap:2px;align-items:center;text-align:right;border-top:1px solid var(--line);padding:6px 0 0;margin-top:3px;min-height:55px;font-size:12px;color:var(--dim);white-space:nowrap}
+.regLocalValues>span:first-child{text-align:left;font-weight:500;color:#364d67}
+.regLocalValues .value{display:block;font:13px/1.6 var(--font-num);color:var(--ink)}
+.regLocalValues .value small{color:var(--dim);font-size:11px}
+@media(max-height:790px){
+ .regression #metrics .regLocalValues{margin:0;padding-top:2px;min-height:44px}
+}
+@media(max-width:1260px){
+ .regression #regOpen .refRole{display:none}
+}
+@media(min-width:1101px){
+ .benchHeader #topContext{min-width:max-content}
+}
+.regression #regOpen .regScope:last-of-type{padding-right:5px;gap:5px}
+.regression #regOpen #regModelName:after{content:" ·";color:#8498ae}
+.regression #regOpen .refRole{color:#394a60}
+.regression #regCompare{font-weight:500}
+.regression #regMenu .regRecord{gap:10px}
+.regression #regSceneMenu{width:470px}
+.regression #regViews .regShortcuts button:focus-visible{background:var(--hover)}
+.regression #regOpen[aria-expanded=true] svg,.regression #regCompare[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.regression #regMenu #regOverrides .regLine:first-child{padding:0;border:0}
+.regression #regMenu #regOverrideRows button{width:52px}

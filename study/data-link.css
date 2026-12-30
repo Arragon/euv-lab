@@ -154,6 +154,9 @@
  .benchHeader .actions button,.benchHeader:has(#compareTools:not([hidden])) .actions button{padding-inline:7px}
  .benchHeader #mini.simClock{order:-1}
 }
+@media(min-width:1211px) and (max-width:1410px){
+ .benchHeader .actions #layoutToggle>svg:first-child{display:none}
+}
 @media(min-width:821px) and (max-width:1410px){
  #topContext{flex-basis:341px;gap:5px}
  #topContext #scenarios{width:131px}
@@ -161,7 +164,7 @@
  #topContext #mini #clockOpen{width:132px}
  #topContext #mini button:not(#clockOpen){width:31px}
  .benchHeader,.benchHeader:has(#compareTools:not([hidden])){gap:10px;padding-inline:11px}
- .benchHeader .actions #layoutToggle>svg:first-child,.benchHeader .actions #export svg{display:none}
+ .benchHeader .actions #export svg{display:none}
  .benchHeader #sourceMode button,.benchHeader:has(#compareTools:not([hidden])) #sourceMode button{width:68px}
  .benchHeader:has(#compareTools:not([hidden])) .actions button{padding-inline:4px}
  #compareTools button{padding-inline:6px}

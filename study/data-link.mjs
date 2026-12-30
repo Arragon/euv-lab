@@ -396,14 +396,14 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
    }
   },160)
  }
- function sourceSettings(){
-  const editing=mode==='sim',live=mode==='live'
+ function sourceSettings(requested=mode){
+  const editing=requested==='sim',live=requested==='live'
   show(editing?'模型与记录':live?'实时数据源':'历史记录来源',`<form id="connection" class="ui">
    ${editing||live?`<label>选择${editing?'求解器':'数据源'}<select id="adapter"><option value="local">${editing?'本地模型 · 5.2':'虚拟流 · 2 Hz'}</option><option value="model">时变模型 · 虚拟发次流</option><option value="gateway">${editing?'外部物理模型':'实时数据网关'}</option></select></label>`:''}
    <div id="server"><label>网关根地址<input id="gateway" autocomplete="off" spellcheck="false"></label>
    <p>使用同源网关或已授权的 HTTPS 服务。${editing?'应用后会发送完整工况和单发时刻。':'时间以源端声明的 UTC 校正量为准。'}</p></div>
    ${editing?`<label class="recordOption"><input type="checkbox" id="recordToggle">记录本次调参过程</label><p>在本机保存每次参数提交。外部模型只记录返回成功的计算结果。</p>`:live?`<p>接入时自动在本机记录。拖动回看不影响接收。新数据覆盖画面前，先校验工况和通道。</p>`:`<button type="button" id="serverList" class="sub">查询网关记录</button><select id="remoteList" aria-label="网关记录" hidden></select>`}
-   <p>源端几何和量测可在 FocusUp 与本地计算叠加。右栏保留本地估算，执行器仅回读。</p>
+   <p>${reg?.active?'切换基准后将清空逐帧覆盖，B 恢复为本地模型。':'源端几何和量测可在 FocusUp 与本地计算叠加。右栏保留本地估算，执行器仅回读。'}</p>
    <div class="connError" role="alert"></div>
    <div class="connActions"><button type="button" id="cancelSource">取消</button><button class="primary" id="useSource">${editing?'应用':live?'连接并记录':'载入选中记录'}</button></div>
    </form>`)
@@ -467,13 +467,14 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
      requireThat(v.id===id,'记录编号与请求不符')
      const r=await storage.merge(v)
      if(ac.signal.aborted)return
+     if(mode!=='replay')change('replay',false,true,true)
      base=next;++cycle;openRun(r)
     }
     dialog.close()
    }catch(e){err.textContent=info(e);apply.disabled=false;url.disabled=false;if($('#serverList'))$('#serverList').disabled=false}
   }
  }
- $('#sourceSetup').onclick=sourceSettings
+ $('#sourceSetup').onclick=()=>sourceSettings()
  $('#fork').onclick=()=>change('sim',true)
  $('#retryModel').onclick=()=>model(true)
  $('#finishRecord').onclick=()=>{recording=null;refresh();if(remote)model(true);else clock.open(false);notify('记录已结束，可在历史回放中查看')}
@@ -552,6 +553,26 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
   pause();frameAt(i);return true
  }
  reg=regression({icon,save,desk,repaint,focusGate,goto:t=>movie.go(t),time:()=>read().ns,apply:()=>{if(selected)frameAt(run.frames.indexOf(selected));else lock()},pause,openRun,simulation:()=>mode==='sim'?read().p:sim.p,
+  sourceSettings,history:()=>{
+   catalog()
+   show('本机历史记录',`<form id="connection" class="ui"><label>选择基准记录<select id="regHistory"></select></label>
+   <p>切换基准后将清空逐帧覆盖，B 恢复为本地模型。</p>
+   <div class="connError" role="alert"></div>
+   <div class="connActions"><button type="button" id="cancelSource">取消</button><button class="primary" id="useSource">载入记录</button></div></form>`)
+   const pick=$('#regHistory'),apply=$('#useSource')
+   pick.replaceChildren(...[...history.options].map(o=>o.cloneNode(true)))
+   if(history.disabled){pick.disabled=apply.disabled=true;$('.connError').textContent='暂无记录。可载入 JSON 或先接入实时数据。'}
+   $('#cancelSource').onclick=()=>dialog.close()
+   $('#connection').onsubmit=async e=>{
+    e.preventDefault();apply.disabled=true
+    try{
+     const r=await storage.read(pick.value)
+     if(!dialog.open||!pick.isConnected)return
+     if(mode!=='replay')change('replay',false,true,true)
+     ++cycle;openRun(r);dialog.close()
+    }catch(e){if(pick.isConnected){$('.connError').textContent=info(e);apply.disabled=false}}
+   }
+  },
   state:()=>({mode,run,f:selected}),address:()=>base,
   seek:i=>{pause();frameAt(i)},bounds:clock.bounds,hideClock:()=>clock.open(false),
   change:(k,empty=false)=>change(k,false,empty,empty),

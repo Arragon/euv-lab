@@ -1,6 +1,15 @@
 # 本地 Agent 接管协议
 
-## 9.2　当前接管入口
+## 9.3　当前接管入口
+
+先打开 `preview/EUV-Lab-Regression.html`，点「对比视图 → 合并三路量测为标签组」。在主峰门比较 PCAM，再到 MP 门检查 SCAM。右侧修改一个指向参数，确认 A 保持不变、B 重算，回到顶部「仿测回归」撤销覆盖。不要将虚拟流当成机台数据。旧的窗口入口和导出命令移到了「对比视图」，原「量测布局」现为「工作区布局」。
+
+1. 接入方按 DATA_CONNECT.md 第 12 节提供 run.source、记录编号、工况与同门观测。真实相机应带物方原点和像素配准。接入前先以临时网关验证取消、超时和跨日数据。控制栏没有新增硬件指令。
+2. 前端维护从 FRONTEND.md 第 9.3 节开始。窗口生命周期由 windows.mjs 管理。只有激活的标签参与停靠。单击关闭只销毁一个窗口，切换标签不销毁视图。控制栏作为整个面板移动。工作台顶部与发内时间轴保持独立。
+3. 版本 2 布局增加可选 editor、groups，保留原存储键。旧布局不需要重存。跨版本部署前导出常用布局，较旧客户端不会保留新增字段。正常退出回归会关闭回归专用窗，若要下次整组恢复请先命名保存。
+4. 在工程根目录完成安装、文档与模板更新后运行 `npm run guides:sync`、`npm test`、`npm run build`。设置 CHROMIUM 为本机 Chromium 可执行文件，运行 `python qa/workspace.py`、`python qa/regression.py`、`python qa/windows.py canvas2d`、`python qa/viewports.py canvas2d`、`python qa/kit.py`。首次测试使用隔离浏览器上下文和临时内存网关，禁止连接真实设备做界面回归。
+
+## 9.2　量测时刻
 
 打开 preview/EUV-Lab-Metrology.html，先用内置「实时接入」和「量测时刻 → 中靶与发光」观察跨发，再载入 fixtures/shots.json。第 810001 发选择 EUV 峰应提示未报节点。对照关掉锁定后，底部游标应再次同步控制全部仪表。设备流不能由前端补曝光。
 
@@ -30,7 +39,7 @@
 
 1. 首先确认 package.json 的版本，检查 npm run guides:check 与现有改动。已构建的 preview/EUV-Lab-Metrology.html 可离线使用，preview/EUV-Frontend-Kit.html 可以下载独立示例。运行时不需要安装第三方服务。构建环境使用 Node 24。
 2. 仿真工作流由 study/workbench.mjs 装配，study/console.mjs 收敛导航和参数分组。study/data-link.mjs 对接全局工况。只有仿真可调，实时和回放需先复制到仿真。不可将源端缺失项替换成本地估算。
-3. 入口变化如下。原「关键输出」在「结果分析 → 当前视图报告」，原「全链对照」「物理校验」「模型与资料」也在结果分析。仪器详情与传感器总览归入量测布局。激光指向始终在右上，FocusUp 只在中间切换「光学参数」「脉冲与时序」。调节间隔定位到延迟输入。联动说明仍可在时序组点「原理」。
+3. 入口变化如下。原「关键输出」在「结果分析 → 当前视图报告」，原「全链对照」「物理校验」「模型与资料」也在结果分析。仪器详情与传感器总览归入工作区布局。激光指向始终在右上，FocusUp 只在中间切换「光学参数」「脉冲与时序」。调节间隔定位到延迟输入。联动说明仍可在时序组点「原理」。
 4. 采集和历史见 connect/。外部求解器由 MODEL_MODULE 配置，执行器只允许回读和预演。fixtures/lab-run.json 提供可复核的示例。kit/new-module.mjs 展示订阅、权限和销毁，组件正文及下载构建分别位于 kit/examples.mjs 和 kit/build.mjs。
 5. 先执行有针对性的测试，再做发布回归。qa/connect.py 使用临时本机端口和内存数据库，qa/kit.py 逐个下载并验证独立示例。qa/viewports.py 与 qa/windows.py 检查机位、停靠和布局持久化。脚本的 Chromium 路径由 CHROMIUM 指定。
 

@@ -2,7 +2,7 @@ import {gzipSync} from 'node:zlib'
 import {build} from 'esbuild'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 const read=p=>readFile(p,'utf8')
-const css=(await Promise.all(["style","target-lock","metrology","dual-scam","link","timeline","dock","layers","observation","epd","chain","inspector","windows","viewport","ui-kit","console","data-link","regression"].map(name=>read("study/"+name+".css")))).join("\n")
+const css=(await Promise.all(["style","target-lock","metrology","dual-scam","link","timeline","dock","layers","observation","epd","chain","inspector","windows","viewport","ui-kit","console","data-link","regression","editor-dock"].map(name=>read("study/"+name+".css")))).join("\n")
 const licenses=await read("THIRD-PARTY.txt")
 const template=(await read('study/workbench.html')).replace('/*STYLE*/',()=>css)+'\n<!--'+licenses+'-->'
 const standalone=template.replace('<body>', '<body data-open-focus>')

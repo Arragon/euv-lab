@@ -31,6 +31,8 @@ with sync_playwright() as pw:
   assert one.locator('#demo').is_visible()
   if key=='regression':
    assert 'Δu 14 px' in one.inner_text('output')
+   assert '逐帧跟随 A' in one.inner_text('[data-policy]')
+   assert 'A − B 14 px' in one.inner_text('[data-values]')
    one.click('button:first-child');assert 'Δu 92 px' in one.inner_text('output')
    one.select_option('select',index=4);assert 'Dice' in one.inner_text('output')
    one.fill('[data-shift]','15');assert 'Δu 77 px' in one.inner_text('output')
@@ -53,6 +55,10 @@ with sync_playwright() as pw:
   if key=='window':
    one.click('[data-trail]');assert not one.is_visible('[data-path]') and one.is_visible('[data-outlines]')
    one.click('[data-ghosts]');assert not one.is_visible('[data-outlines]')
+   one.press('[role=tab][aria-selected=true]','ArrowRight')
+   one.select_option('[aria-label="EPD 通道"]','E3')
+   one.click('[data-view=target]');assert not one.is_checked('[data-trail]')
+   one.click('[data-view=epd]');assert one.input_value('[aria-label="EPD 通道"]')=='E3'
    one.click('[data-dock]');assert one.inner_text('[data-dock]')=='浮动'
    one.click('.icon');assert not one.is_visible('[data-window]');one.click('[data-open]');assert one.is_visible('[data-window]')
   if key=='segments':

@@ -14,12 +14,14 @@ export function layoutMenu({icon,snapshot,load,launch,save,notify,addView,triad,
  }catch{local=false}
  const toggle=document.createElement('button')
  toggle.id='layoutToggle';toggle.className='sub';toggle.setAttribute('aria-expanded','false')
- toggle.setAttribute('aria-controls','layoutMenu');toggle.setAttribute('aria-label','量测布局')
- toggle.innerHTML=icon('workspace',16)+'<span>量测布局</span>'+icon('down',13)
+ toggle.setAttribute('aria-controls','layoutMenu');toggle.setAttribute('aria-label','工作区布局')
+ toggle.innerHTML=icon('workspace',16)+'<span>工作区布局</span>'+icon('down',13)
  document.querySelector('.actions').prepend(toggle)
  const menu=document.createElement('div')
- menu.id='layoutMenu';menu.hidden=true;menu.setAttribute('role','region');menu.setAttribute('aria-label','管理量测布局')
- menu.innerHTML=`<div class="wmHead"><b>三维与量测窗口</b><button id="clearWindows">全部关闭</button></div>
+ menu.id='layoutMenu';menu.hidden=true;menu.setAttribute('role','region');menu.setAttribute('aria-label','管理工作区布局')
+ menu.innerHTML=`<div class="wmHead"><b>工作区布局</b><button id="clearWindows">关闭子窗</button></div>
+ <div class="wmEditor"><span>控制栏</span><div role="group" aria-label="控制栏位置">${[['left','左侧'],['right','右侧'],['float','浮动'],['hidden','收起']].map(([key,name])=>'<button type="button" data-editor-place="'+key+'">'+name+'</button>').join('')}</div></div>
+ <div class="wmEditor"><span>底部量测</span><div role="group" aria-label="底部量测显示"><button data-meter-place="normal">展开</button><button data-meter-place="compact">收起</button></div><button id="restorePanes">重置分区</button></div>
  <div class="wmTriad"><button id="triad" data-preset="triad">${icon('cube',17)}三视联看<span>自由 + S1 + S2</span></button></div>
  <div class="wmSection">添加独立三维视图 <span id="camCount"></span></div>
  <div class="wmOpen wmCameras">${[['free','自由视角'],['S1','SCAM S1'],['S2','SCAM S2']].map(([id,title])=>'<button data-add-view="'+id+'">'+icon('plus',13)+title+'</button>').join('')}</div>
@@ -115,7 +117,7 @@ export function layoutMenu({icon,snapshot,load,launch,save,notify,addView,triad,
    if(file.size>65536)throw Error()
    const layout=parseLayout(JSON.parse(await file.text()))
    load(layout);update();hint('已应用导入的布局。可输入名称保存。')
-  }catch{hint('无法读取此布局，请选择量测布局 JSON。原布局已保留。')}
+  }catch{hint('无法读取此布局，请选择工作区布局 JSON。原布局已保留。')}
  }
  $('winExport').onclick=()=>save(JSON.stringify(snapshot(),null,2),'EUV-Lab-layout.json','application/json')
  toggle.onclick=()=>show(menu.hidden)
@@ -127,7 +129,7 @@ export function layoutMenu({icon,snapshot,load,launch,save,notify,addView,triad,
   const preset=b.dataset.preset
   if(preset==='triad'){triad();show(false);return}
   if(!preset&&b.id!=='clearWindows')return
-  const state=emptyLayout()
+  const state={...emptyLayout(),editor:snapshot().editor}
   if(preset)state.windows=instruments.slice(0,preset==='pair'?2:3).map(k=>entry(k,k==='EPD'&&preset==='mix'?'right':'bottom'))
   load(state);show(false)
  }

@@ -1,3 +1,4 @@
+import {readGroups,groupOf} from './window-tabs.mjs'
 import {slots,isViewport,readCamera} from './viewport-state.mjs'
 // Workspace geometry is independent of the optical model. Use CSS pixels
 // for dock sizes, and retain the last floating rect when a panel is docked.
@@ -19,7 +20,7 @@ export function parseLayout(input){
   const viewer=input.version===2&&isViewport(kind)
   const target=input.version===2&&kind==='TARGET'
   const analysis=input.version===2&&analysisKinds.includes(kind)
-  if(!(viewer||target||analysis||instruments.includes(kind))||seen.has(kind)||!['left','right','bottom','float'].includes(place)&&!(viewer&&place==='stage'))fail()
+  if(!(viewer||target||analysis||instruments.includes(kind))||seen.has(kind)||!['left','right','bottom','float'].includes(place)&&!(input.version===2&&place==='stage'))fail()
   seen.add(kind)
   if(['left','right'].includes(place)){
    if(seen.has(place))fail()
@@ -57,6 +58,14 @@ export function parseLayout(input){
  const out={...emptyLayout(),windows,bottom:valid(input.bottom,0,20000)}
  if(input.version===2){
   out.split=valid(input.split,.1,.9);out.stack=valid(input.stack,.1,.9)
+  const groups=readGroups(input.groups===undefined?[]:input.groups,windows,fail)
+  if(input.groups!==undefined)out.groups=groups
+  if(input.editor!==undefined){
+   const {place,hidden,width,rect,meterHeight=0,compact=false}=input.editor||{}
+   if(!['left','right','float'].includes(place)||typeof hidden!=='boolean'||typeof compact!=='boolean')fail()
+   out.editor={place,hidden,width:valid(width,0,20000),meterHeight:valid(meterHeight,0,20000),compact,rect:null}
+   if(rect)out.editor.rect={x:valid(rect.x,0,50000),y:valid(rect.y,0,50000),w:valid(rect.w,100,20000),h:valid(rect.h,100,20000)}
+  }
   if(input.sceneComparison!==undefined){
    if(!['native','off','overlay','a','b','diff','joint'].includes(input.sceneComparison))fail()
    out.sceneComparison=input.sceneComparison
@@ -85,8 +94,7 @@ export function floatBox(rect,bounds){
  const h=clamp(Math.round(rect.h),Math.min(254,bounds.h),bounds.h)
  return {x:clamp(Math.round(rect.x),0,bounds.w-w),y:clamp(Math.round(rect.y),0,bounds.h-h),w,h}
 }
-// Dock within the article, never in front of the time controls or the
-// parameter editor. Narrow views temporarily move side panels to the tray.
+// Docks stay in the article. Floating windows use the full workspace. Narrow views temporarily move side panels to the tray.
 export function arrange(state,{width,height,top,base}){
  const positions={},tray=[],stage=[],gap=6
  let left=0,right=0
@@ -107,11 +115,12 @@ export function arrange(state,{width,height,top,base}){
  for(const b of Object.values(positions))b.h=base-bottom
  const available=width-gap*(tray.length-1)
  const total=tray.reduce((s,o)=>s+o.weight,0)
- const limit=tray.reduce((s,o)=>s+minimum(o.kind),0)
+ const minWidth=o=>Math.max(...(groupOf(state,o.kind)?.tabs||[o.kind]).map(minimum))
+ const limit=tray.reduce((s,o)=>s+minWidth(o),0)
  const space=available-limit
  let x=0
  tray.forEach((item,j)=>{
-  const w=j===tray.length-1?width-x:Math.round(space<0?available*minimum(item.kind)/limit:minimum(item.kind)+space*item.weight/total)
+  const w=j===tray.length-1?width-x:Math.round(space<0?available*minWidth(item)/limit:minWidth(item)+space*item.weight/total)
   positions[item.kind]={x,y:height-bottom+gap,w,h:bottom-gap,place:'bottom'}
   x+=w+gap
  })

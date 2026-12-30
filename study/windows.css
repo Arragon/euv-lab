@@ -96,6 +96,7 @@
 @media(max-width:1210px){
  #layoutToggle span,#layoutToggle svg+span+svg{display:none}
  #layoutToggle{height:31px;width:31px;padding:0}
+ .benchHeader .actions #layoutToggle>svg:first-child{display:block;flex:none}
 }
 @media(min-width:821px) and (max-width:1090px){header nav{gap:9px}header{gap:12px;padding-inline:10px}}
 @media(max-width:820px){#layoutToggle{display:none}}
@@ -306,3 +307,25 @@
 }
 .usingWindows .scene.big{margin:0!important;z-index:10}
 body:has(.usingWindows .scene.big) #winLayer{visibility:hidden}
+
+/* One title row per group. The leading handle drags the slot, a tab moves its own panel. */
+#winLayer .winPositions{flex-wrap:wrap;width:max-content;max-width:calc(100% - 10px);justify-content:flex-start}
+#winLayer .winPositions>[data-where]{flex:1;min-width:39px;width:52px;white-space:nowrap}
+.winTabActions{display:flex;flex-basis:100%;align-items:center;gap:5px;border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.winTabActions:not(:has(:not([hidden]))){display:none}
+#winLayer .winTabActions [data-join]{flex:1;min-width:0;appearance:auto;border:1px solid var(--edge);background:white;border-radius:4px;padding:0 5px;height:28px;font-size:12px;color:var(--body)}
+#winLayer .winTabActions [data-detach]{height:28px;width:auto;white-space:nowrap;padding-inline:6px;font-size:12px;color:var(--accent)}
+#winLayer .tabbed .winMove{gap:3px;padding:0 3px 0 0}
+#winLayer .tabbed .winMove>:is(b,span,.targetKey){display:none}
+#winLayer .tabbed .winMove>svg{flex:none;width:18px}
+.winTabs{position:relative;display:flex;height:100%;flex:1;min-width:0;align-items:stretch;overflow:auto hidden;scrollbar-width:thin;touch-action:none}
+.winTabs::-webkit-scrollbar{height:3px}
+#winLayer .winTabs button{display:inline-flex;flex:none;align-items:center;height:100%;width:auto;min-width:47px;font-size:12px;white-space:nowrap;border-radius:0;border:0;border-right:1px solid #dce5ef;padding-inline:10px;cursor:grab;color:#385775}
+#winLayer .winTabs button[aria-selected=true]{box-shadow:inset 0 2px var(--accent);color:#075ab1;font-weight:600;background:white}
+#winLayer .winTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#winLayer .winTabs button:active{cursor:grabbing}
+.tabbed[data-place=stage].hasBelow [data-edge=s],.tabbed[data-place=stage].hasRight [data-edge=e]{display:block}
+@container instrument (max-width:475px){
+ #winLayer .tabbed .winBar .winMove time{display:none}
+ #winLayer .winTabs button{padding-inline:6px;min-width:40px}
+}

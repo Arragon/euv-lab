@@ -1,6 +1,37 @@
-# EUV Lab 9.2　前端开发与部件设计规范
+# EUV Lab 9.3　前端开发与部件设计规范
 
 适用对象为接手桌面工作台的本地 Agent、界面与仿真工程师。目录相对解压后的工程根目录。交互入口为 preview/EUV-Lab-Metrology.html。打开 preview/EUV-Frontend-Kit.html 可在无网络环境查看 16 组可运行示例、复制片段、下载独立 HTML 和起始页。与本文配套的业务协议在 docs/DATA_CONNECT.md，项目设计取舍在 DESIGN.md。
+
+## 9.3　回归界面与窗口开发
+
+页头的时钟区保留内容最小宽度。调整按钮后，在 1152 和 1280 px 宽度退出回归，依次切换模型、实时、历史，检查时钟与模式按钮的命中区域没有相交。布局按钮在 1210 px 及以下的桌面宽度隐藏文字时保留工作区图标和无障碍名称。
+
+先在模板库打开 `#regression` 与 `#window`，每个示例可独立下载和查看源代码。二者分别演示数据角色与标签状态。正式工作台的跨窗合并依赖窗口管理器。不要把示例的固定数据接到真实量测窗。
+
+| 用户动作 | 维护入口 | 必须保持的行为 |
+|---|---|---|
+| 选择 A 和 B | study/regression.mjs 的 shell、identity、badges，study/data-link.mjs 的 sourceSettings | #regOpen 显示来源、求解器与策略。#regMenu 管理来源、同发采样门和覆盖。取消后原记录不变。 |
+| 打开对比窗 | #regCompare、#regViews 与 desk.launch | 统一入口与原卡片快捷键共用窗口 ID。#regSignalTabs 使用 groupSignals 打开 DS、DP、DE，当前采样门决定先显示 SCAM 还是 PCAM。 |
+| 对比读数 | inlineResults、paint、imageWindow | A 橙色、B 蓝色，先核实数据来源、单位与质量，再显示 A − B。网关缺项不能用本地值补齐。组内时刻来自 meter.read。 |
+| 管理分区 | study/editor-dock.mjs 和同名 CSS | 复用 main > aside，保留原输入框和监听器。浮动时才切到固定定位。控制栏与量测行分隔线支持拖动、方向键和双击复位。 |
+| 合并窗口 | study/windows.mjs、window-tabs.mjs、window-layout.mjs | 拖动命中另一个标题栏时才合组。按 Alt 略过吸附。Esc 取消，键盘左右切换，Shift 加左右换序，Delete 关闭当前标签。 |
+| 恢复布局 | study/window-menu.mjs、parseLayout | 先完整验证，再替换当前布局。旧文件缺少可选字段时使用默认分区和独立窗口。 |
+
+### 新建可组合窗口
+
+1. 先复用现有类型。确有新分析窗时，在 analysisKinds 与 panels 同时登记唯一 ID 和中文名，在 regression.mjs 的 shell、boxes、mount 绑定内容，并按用途加入 #regViews。使用 `desk.launch(kind)`，不要直接插入第二个浮层或另建时间循环。
+2. 独立视图实现 draw、view、restore 和 dispose。view 只返回可序列化的白名单设置。隐藏页的画布可能为零尺寸，重绘前先检查可见尺寸。恢复时读取最新一次有效采样，不能缓存切走前的读数作为新发数据。
+3. 以 `groupOf(state,kind)` 查询分组。joinTabs 合并组，selectTab 只交换位置字段和列表槽位，separateTab 在拆出或销毁前转交原位置。reorderTab 只改标签顺序。避免用 DOM 顺序或当前标题当作持久 ID。
+4. 窗口坐标以主工作区左上角为原点。左停靠时，停靠布局用 article 宽度，渲染与拖拽预览补回 offset。浮窗使用 area.surface，允许覆盖控制栏。拖动和缩放后调用同一 persist，禁止写入输入、网关地址、图像与求解结果。
+5. 新增布局字段先扩展 parseLayout 的值域、空值和兼容处理。更新 test/window-layout.test.mjs 和 qa/workspace.py。测试互换三维与量测标签、跨组合并、从两项组拆出、切源、关闭与刷新。验收时检查实际点击命中、视角、采样时间和位置，不能只看截图。
+
+版本 2 的扩展示例只列新增字段。完整文件还需包含同名 windows 条目和原有大小、视图、停靠信息。
+
+```json
+{"groups":[{"tabs":["DS","DP","DE"],"active":"DP"}],"editor":{"place":"float","hidden":false,"width":390,"rect":{"x":990,"y":34,"w":398,"h":706},"meterHeight":120,"compact":false}}
+```
+
+每个 ID 最多属于一个组，组内至少两个标签，active 必须是成员。非活动项的 place 为 float，实际保持隐藏。分组不足两项时恢复为普通窗口。editor.width 与 meterHeight 为 0 表示随屏幕取默认值。layoutFile 导入失败后，当前布局必须继续可用。
 
 ## 9.2　量测时刻开发约定
 
@@ -24,7 +55,7 @@
 | 调激光 | 右栏常驻指向 + 中间参数 | 上方选择 PP、RP 或 MP 并调整横向 Y 和下落 X。FocusUp 中间只显示光学参数或脉冲与时序。全系统按所选功能模块分组。 |
 | 观察整发变化 | 右栏固定结果区 | renderOutputs 输出当前值、明确基准的差值与物理单位。全部指标使用原有可筛选指标表。 |
 | 探索输出、对照和资料 | 结果分析 | 当前视图报告、全链路对照、物理校验、模型与资料。避免再建跳到同一报告的按钮。 |
-| 查看仪表、布局和详情 | 下方腔内量测、量测布局 | 同步 SCAM、PCAM、EPD，放大或弹出，新增机位通过原窗口管理器创建。 |
+| 查看仪表、布局和详情 | 下方腔内量测、工作区布局 | 同步 SCAM、PCAM、EPD，放大或弹出，新增机位通过原窗口管理器创建。 |
 | 查看上报信号 | 时间浮窗「源信号」 | study/receiver.mjs 单独绘制带来源和质量的图，一键返回联看。数据缺失不补合成图。 |
 
 **禁止隐式改变工况。** 打开设置、拖窗口、换机位、看报告、观察切面均不得修改 p。实时和历史只读。确需试调时用「以此仿真」显式复制，保留原记录。一个按钮的名称、帮助、禁用判据、成功反馈必须指向同一动作。

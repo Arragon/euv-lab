@@ -68,3 +68,61 @@ test('Comparison windows restore independent layers without persisting experimen
   const obj=structuredClone(layout);bad(obj);assert.throws(()=>parseLayout(obj))
  }
 })
+
+test('editor state round-trips separately from measurements and cannot inject control values',()=>{
+ const l=row()
+ l.editor={place:'float',width:440,hidden:false,rect:{x:1020,y:20,w:390,h:780},meterHeight:144,compact:false}
+ const draft=structuredClone(l)
+ draft.editor.inputs={MP:700}
+ draft.editor.rect.color='#abc'
+ assert.deepEqual(parseLayout(draft),l)
+ assert.deepEqual(parseLayout(row()),row())
+ for(const invalid of [{place:'none'},{width:-1},{hidden:'true'},{meterHeight:Infinity},{rect:{x:-1,y:0,w:370,h:490}},{compact:0}]){
+  assert.throws(()=>parseLayout({...l,editor:{...l.editor,...invalid}}),/格式/)
+ }
+})
+test('full workspace supports overlap in float mode but restricts side docks to the article',()=>{
+ const article={width:1051,height:838,top:48,base:490}
+ const workspace={w:1440,h:838}
+ const rect={x:948,y:216,w:478,h:402}
+ assert.deepEqual(floatBox(rect,workspace),rect)
+ const pane=entry('DP','right')
+ pane.rect=rect
+ const layout={...emptyLayout(),windows:[pane]}
+ const {positions:{DP:box}}=arrange(layout,article)
+ assert.equal(box.x+box.w,article.width)
+ assert.deepEqual(pane.rect,rect)
+ const smaller=floatBox(rect,{w:1280,h:610})
+ assert.equal(smaller.x+smaller.w,1280)
+ assert.equal(smaller.y+smaller.h,610)
+})
+
+import {joinTabs,selectTab,separateTab,reorderTab,groupOf} from '../study/window-tabs.mjs'
+test('group switches transfer one shared slot but never swap sensor settings',()=>{
+ const state=row(),[a,b,c]=state.windows
+ a.place='right';a.side=448
+ b.view={choice:'P2',mag:2};c.view={tab:'wave',selected:'E3'}
+ assert.ok(joinTabs(state,b.kind,a.kind))
+ assert.ok(joinTabs(state,c.kind,b.kind))
+ assert.equal(c.place,'right');assert.equal(c.side,448)
+ const slot=arrange(state,wide).positions.EPD
+ selectTab(state,a.kind)
+ assert.deepEqual(arrange(state,wide).positions.SCAM,slot)
+ assert.deepEqual(b.view,{choice:'P2',mag:2});assert.equal(c.view.selected,'E3')
+ reorderTab(state,b.kind,0)
+ assert.deepEqual(groupOf(state,a.kind).tabs,['PCAM','SCAM','EPD'])
+ assert.deepEqual(parseLayout(state),state)
+ assert.equal(separateTab(state,a.kind),'EPD')
+ assert.equal(a.place,'float');assert.equal(c.place,'right')
+ assert.equal(separateTab(state,b.kind),'EPD');assert.equal(state.groups.length,0)
+})
+test('layout rejects duplicate, missing, hidden-docked or alien tab members',()=>{
+ const l=row()
+ joinTabs(l,'SCAM','PCAM')
+ assert.equal(joinTabs(l,'SCAM','PCAM'),false)
+ for(const mutate of [g=>g.tabs.push('SCAM'),g=>g.tabs.push('missing'),g=>g.active='EPD',
+  g=>g.tabs=['SCAM'],(g,l)=>l.groups.push({...g}),(g,l)=>l.windows.find(w=>w.kind==='PCAM').place='left']){
+  const bad=structuredClone(l);mutate(bad.groups[0],bad)
+  assert.throws(()=>parseLayout(bad),/格式/)
+ }
+})

@@ -5,7 +5,7 @@ import {Vector3} from 'three'
 const V=(...a)=>new Vector3(...a)
 const A=[215,106,23],B=[15,104,201],both=[15,146,129]
 const clamp=(n,l,h)=>Math.max(l,Math.min(h,n))
-export const modes={overlay:'叠加',a:'A 实 B 虚',b:'B 实 A 虚',diff:'差异',joint:'交集'}
+export const modes={overlay:'叠加',a:'突出 A',b:'突出 B',diff:'差异',joint:'交集'}
 import {MarchingCubes} from 'three/addons/objects/MarchingCubes.js'
 let mesh
 function surface(grid,key){

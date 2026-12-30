@@ -206,24 +206,44 @@ export const examples=[
   root.querySelector('[data-save]').onclick=()=>download('angle-example.json',JSON.stringify({example:true,yMicrorad:editor.value,shiftUm:editor.value*.5}),'application/json')
   return ()=>editor.destroy()
  }],
- ['window','独立窗口、缩放与停靠','示例用固定工况演示轨迹与残影显隐。工作台的 TARGET 使用 viewport 和 targetPanel，共用同一发的事件与物理坐标。',`
+ ['window','窗口与标签组','用左右键切换标签。示例保留各标签的设置，可拖动标题栏、从右下角调整大小。完整工作台用 window-tabs.mjs 管理合组、拆出和排序。',`
  <div class="row"><button class="sub" data-open>打开视图</button><button class="link" data-reset>复位窗口</button></div>
  <div style="height:200px;position:relative;background:var(--panel);overflow:hidden;border:1px solid var(--line)">
   <div data-window style="position:absolute;left:12px;top:10px;width:265px;height:155px;min-width:212px;max-width:100%;min-height:105px;max-height:100%;resize:both;overflow:auto;background:white;border:1px solid var(--edge);border-radius:5px">
    <div class="panelHead" style="padding:5px 9px;background:var(--panel);cursor:move;touch-action:none;user-select:none" tabindex="0" aria-label="方向键移动窗口">
-    打靶区<div class="row"><button class="link" data-dock>右停靠</button><button class="icon" aria-label="关闭窗口">×</button></div>
+    <div role="tablist" aria-label="窗口标签" class="kitTabs"><button role="tab" aria-selected="true" data-view="target">打靶区</button><button role="tab" aria-selected="false" tabindex="-1" data-view="epd">EPD</button></div><div class="row"><button class="link" data-dock>右停靠</button><button class="icon" aria-label="关闭窗口">×</button></div>
    </div>
-   <div class="row" style="padding:3px 9px"><label><input data-trail type="checkbox" checked>轨迹</label><label><input data-ghosts type="checkbox" checked>残影</label></div>
+   <div role="tabpanel" aria-label="打靶区" data-page="target"><div class="row" style="padding:3px 9px"><label><input data-trail type="checkbox" checked>轨迹</label><label><input data-ghosts type="checkbox" checked>残影</label></div>
    <svg role="img" aria-label="三脉冲对照示意，位置仅用于展示交互" width="100%" height="76" viewBox="0 0 228 78" fill="none">
     <path data-path d="M96 12L119 64" stroke="#687f99" stroke-dasharray="4 3"/>
     <g data-outlines><circle cx="96" cy="12" r="5" stroke="#00776e"/><ellipse cx="117" cy="56" rx="12" ry="16" stroke="#7440ad" stroke-dasharray="4 2"/>
     <path d="M6 12H101" stroke="#00776e"/><text x="133" y="16" fill="#00776e">PP</text><text x="142" y="48" fill="#7440ad">RP</text></g>
     <ellipse cx="119" cy="61" rx="12" ry="16" fill="#435e783a" stroke="#c74909"/><path d="M6 61H124" stroke="#c74909"/><text x="142" y="68" fill="#c74909">MP</text>
-   </svg>
+   </svg></div>
+   <div role="tabpanel" aria-label="EPD" data-page="epd" hidden style="padding:10px">
+   <label class="uiInline">探测器<select aria-label="EPD 通道"><option>E1</option><option>E2</option><option>E3</option><option>E4</option></select></label>
+   <p class="help">独立通道设置 · 与打靶区共用时刻</p></div>
   </div>
  </div>`,
  function init(root){
   const win=root.querySelector('[data-window]'),host=win.parentElement,bar=win.firstElementChild,dock=root.querySelector('[data-dock]')
+  const tabs=[...win.querySelectorAll('[role=tab]')]
+  for(const tab of tabs){
+   tab.onclick=()=>{
+    for(const button of tabs){
+     button.tabIndex=button===tab?0:-1
+     button.setAttribute('aria-selected',button===tab)
+    }
+    for(const page of win.querySelectorAll('[data-page]'))page.hidden=page.dataset.page!==tab.dataset.view
+    tab.focus({preventScroll:true})
+   }
+   tab.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+    e.preventDefault()
+    const i=tabs.indexOf(tab)
+    tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length].click()
+   }
+  }
   for(const [control,layer] of [['trail','path'],['ghosts','outlines']]){
    const input=win.querySelector('[data-'+control+']')
    input.onchange=()=>win.querySelector('[data-'+layer+']').style.display=input.checked?'':'none'
@@ -361,12 +381,13 @@ export const examples=[
   draw(+rail.value)
   return ()=>controller.abort()
  }],
- ['regression','仿测回归与共同视场','量测卡保留模型输出，点对比打开同门参照。修改 B 的偏移后切门，检查覆盖值保留。此处仅演示二维掩膜，完整的独立窗口使用工作台布局管理。',`
+ ['regression','仿测回归与共同视场','A 是只读的虚拟记录，B 为本地示例模型。切换采样门可查看 A、B 和 A − B。本例仅演示二维掩膜。工作台中通过「对比视图」打开同一时刻的独立窗口。',`
+ <div class="row kitPair"><b>仿测回归</b><span style="color:#99450a">A 基准 · 虚拟样例</span><span style="color:#075fb8">B 本地模型</span><span data-policy></span></div>
  <div class="row"><div class="seg" role="group" aria-label="模型输入">
- <button aria-pressed="false">固定初始工况</button><button aria-pressed="true">逐帧输入</button></div>
- <select aria-label="对比方式"><option>叠加</option><option>A 实 B 虚</option><option>B 实 A 虚</option><option>差异</option><option>交集</option></select></div>
+ <button aria-pressed="false">固定工况</button><button aria-pressed="true">逐帧跟随 A</button></div>
+ <select aria-label="对比方式"><option>叠加</option><option>突出 A</option><option>突出 B</option><option>差异</option><option>交集</option></select></div>
  <div class="row"><label class="uiInline">采样门<input type="range" min="0" max="4" value="3"></label>
- <span style="color:#a54a0a">A · 虚拟量测</span><span style="color:#075fb8">B · 模型</span></div>
+ <span data-values></span></div>
  <div class="row"><label>模型 B 偏移 <input type="number" data-shift min="-80" max="80" step="1" style="width:72px" placeholder="跟随"></label>
  <button data-unpin>跟随</button><button data-compare aria-pressed="true">对比</button></div>
  <canvas width="430" height="130" style="width:100%;max-width:430px" aria-label="共同视场中的两套掩膜"></canvas>
@@ -382,6 +403,8 @@ export const examples=[
    const active=compare.getAttribute('aria-pressed')==='true'
    const i=+range.value,mode=select.selectedIndex,fixed=group.firstElementChild.getAttribute('aria-pressed')==='true'
    const A=145+29*i,B=140+(fixed?0:26*i)+(shift.checkValidity()?+shift.value:0)
+   root.querySelector('[data-policy]').textContent=fixed?'固定工况':shift.value!==''?'逐帧覆盖 1 项':'逐帧跟随 A'
+   root.querySelector('[data-values]').textContent='A '+A+' px　B '+B+' px　A − B '+(A-B)+' px'
    g.clearRect(0,0,430,130)
    let n=0,k=0
    for(let x=0;x<430;x++)for(let y=0;y<130;y++){

@@ -6,7 +6,6 @@ import {readInputs,unpack,timeOf,stamp} from '../connect/protocol.mjs'
 import {axisSign,exportInputs} from '../src/controls.mjs'
 import {specs,stages} from '../src/model.mjs'
 import {segmented} from './components.mjs'
-import {origins} from './receiver.mjs'
 import {modes,volumeView,imagePair} from './reg-view.mjs'
 import {graph} from './reg-plots.mjs'
 const $=s=>document.querySelector(s)
@@ -24,25 +23,44 @@ function shell(icon){
  <div class="regHead"><select data-layer aria-label="图像对比方式">${options}</select>
  <label><input type="checkbox" data-edges checked>轮廓</label><div class="grow"></div>
  <select data-zoom aria-label="图像倍率"><option value="0">联动取景</option><option value="1">全幅</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select></div>
- <div class="regBody regImages"><span class="regA">A · 原图</span><span class="regB">B · 模型</span><span data-mode-name>叠加</span>
+ <div class="regBody regImages"><span class="regA" data-ref>A 基准</span><span class="regB" data-pred>B 模型</span><span data-mode-name>叠加</span>
  ${Array.from({length:6},(_,i)=>'<div><canvas data-img="'+i+'"></canvas><small></small><i hidden></i></div>').join('')}</div>
  <div class="regFoot"></div></div>`
- $('#sourceMode').after(Object.assign(document.createElement('button'),{id:'regOpen',textContent:'仿测回归'}))
- $('#regOpen').setAttribute('aria-pressed','false')
- $('#regOpen').setAttribute('aria-controls','regMenu')
- $('#regOpen').setAttribute('aria-expanded','false')
+ const arrow=icon('down',14)
+ $('#sourceMode').insertAdjacentHTML('afterend',`
+ <button id="regOpen" aria-pressed="false" aria-controls="regMenu" aria-expanded="false">
+  <strong>仿测回归</strong>
+  <span class="regScope"><b class="refMark">A</b><span class="refRole">基准</span><span id="regSourceName">待载入</span></span>
+  <span class="regScope"><b class="modelMark">B</b><span id="regModelName">本地模型</span><span id="regPolicyName">逐帧</span></span>
+  ${arrow}
+ </button>
+ <button id="regCompare" class="regLaunch" aria-controls="regViews" aria-expanded="false">${icon('pair',15)}对比视图${arrow}</button>`)
+ const shortcuts=(items)=>items.map(([k,i,label])=>`<button data-reg="${k}">${icon(i,16)}${label}</button>`).join('')
  document.body.insertAdjacentHTML('beforeend',`<section id="regMenu" class="ui regDock" role="region" aria-label="仿测回归设置" hidden>
- <div class="regLine"><strong>仿测回归</strong><button id="regHelp" class="regHelp" aria-label="回归与重建方法">i</button>
+ <div class="regLine"><strong>回归设置</strong><button id="regHelp" class="regHelp" aria-label="回归与重建方法">i</button>
  <span class="grow"></span><button id="regExit">退出回归</button></div>
- <div class="regLine"><b class="regA" id="regA">A 量测</b><span id="regOrigin"></span><span class="grow"></span><button class="sub" id="regFile">${icon('up',15)}载入记录</button></div>
+ <div class="regGroup">
+ <div class="regLine"><b class="refMark">A</b><strong>基准数据</strong><span class="regQuiet">只读</span><div class="grow"></div>
+ <select id="regChoose" aria-label="切换基准来源"><option value="">切换来源</option><option value="sample">内置虚拟样例</option><option value="live">实时接入</option><option value="history">本机历史记录</option><option value="gateway">网关历史记录</option></select>
+ <button class="sub" id="regFile">${icon('up',14)}载入 JSON</button></div>
+ <div class="regLine regRecord"><b id="regA" class="regA"></b><span id="regOrigin"></span><button class="sub" id="regLive" hidden>连接设置</button></div>
  <div class="regLine" id="regAt"><span id="regStamp"></span><div id="regGates" role="group" aria-label="同发采样门"></div></div>
- <div id="regEmpty" hidden><span>等待记录</span><button class="sub" id="regDemo">打开虚拟样例</button></div>
- <div class="regLine"><b class="regB">B 模型</b><select id="regEngine" aria-label="回归求解器"><option value="local">本地模型</option><option value="gateway">网关模型</option></select>
- <span class="grow"></span><button id="regParams" class="sub">查看输入</button></div>
- <div class="regLine">${buttons('Plan',{fixed:'固定工况',follow:'逐帧输入'},'follow')}<span id="regPolicy">跟随记录输入</span></div>
- <div id="regOverrides" hidden><div class="regLine"><b>逐帧覆盖</b><span class="grow"></span><button class="sub" id="regUnpin">全部跟随</button></div><div id="regOverrideRows"></div></div>
- <div class="regLine regShortcuts">${Object.entries(panels).map(([k,name])=>'<button data-reg="'+k+'">'+name+'</button>').join('')}</div>
- <div class="regLine"><span id="regStatus" role="status"></span><span class="grow"></span><button class="sub" id="regCSV">${icon('download',15)}导出 CSV</button></div>
+ <div id="regEmpty" hidden><span>等待记录</span><button class="sub" id="regDemo">使用虚拟样例</button></div>
+ </div>
+ <div class="regGroup">
+ <div class="regLine"><b class="modelMark">B</b><strong>模型计算</strong><span class="regQuiet">右栏可调</span><span class="grow"></span><select id="regEngine" aria-label="回归求解器"><option value="local">本地模型</option><option value="gateway">网关模型</option></select></div>
+ <div class="regLine"><span>模型输入</span>${buttons('Plan',{follow:'逐帧跟随 A',fixed:'固定工况'},'follow')}<span class="grow"></span><button id="regParams" class="sub">查看输入</button></div>
+ <div id="regPolicy"></div>
+ <div id="regOverrides" hidden><div class="regLine"><b>参数覆盖</b><span class="grow"></span><button class="sub" id="regUnpin">全部跟随</button></div><div id="regOverrideRows"></div></div>
+ </div>
+ <span id="regStatus" role="status"></span>
+ </section>
+ <section class="ui regDock" id="regViews" aria-label="对比视图" hidden>
+ <div class="regLine"><strong>对比视图</strong><span class="grow"></span><span>偏差 = <b class="regA">A 基准</b> − <b class="regB">B 模型</b></span></div>
+ <div class="regShortcuts">${shortcuts([['RESULT','columns','指标与形貌'],['TREND','activity','区间偏差'],['SHAPE','cube','三维重建']])}</div>
+ <div class="regShortcuts">${shortcuts([['DS','scan','SCAM'],['DP','png','PCAM'],['DE','activity','EPD']])}</div>
+ <button id="regSignalTabs">${icon('layers',15)}合并三路量测为标签组</button>
+ <button id="regCSV">${icon('download',15)}导出对比数据 CSV</button>
  </section>
  <section id="regBoard" hidden>
  <div class="regGrid">
@@ -52,7 +70,7 @@ function shell(icon){
  <div class="regFoot" id="regFigures"></div></div>
  ${imager('DS')}${imager('DP')}
  <div class="regBox" id="regResult"><div class="regHead"><button data-reg="TREND" class="sub">区间偏差</button><div class="grow"></div><small>Δ = A − B</small><button id="regMore" class="sub">明细</button></div>
- <div class="regResults"><table><thead><tr><th>指标</th><th class="regA">A</th><th class="regB">B</th><th>Δ</th></tr></thead><tbody id="regRows"></tbody></table><div id="regQuality"></div></div></div>
+ <div class="regResults"><table><thead><tr><th>指标</th><th class="regA" data-ref>A 基准</th><th class="regB" data-pred>B 模型</th><th>Δ</th></tr></thead><tbody id="regRows"></tbody></table><div id="regQuality"></div></div></div>
  </div>
  <div class="regLower">
  <div class="regBox" id="regTrend"><div class="regHead"><strong>区间回归</strong>
@@ -62,18 +80,19 @@ function shell(icon){
  <div class="regFoot" id="regRange"></div></div>
  <div class="regBox" id="regEPD"><div class="regHead"><strong>EPD 波形</strong>
  <select id="regChannel" aria-label="探测器通道"></select><div class="grow"></div>
- <span class="regA">━ A</span><span class="regB">┅ B</span><label><input type="checkbox" id="regResidual">仅偏差</label></div>
+ <span class="regA" data-ref>━ A</span><span class="regB" data-pred>┅ B</span><label><input type="checkbox" id="regResidual">仅偏差</label></div>
  <div class="regBody"><canvas id="regWave" aria-label="EPD 对齐波形"></canvas><span id="regWaveEmpty"></span></div>
  <div class="regFoot" id="regWaveStats"></div></div></div>
  </section><dialog id="regSetup" class="ui"></dialog>`)
  for(const [id,k] of Object.entries({timeLarge:'DS',pcBig:'DP',epdBig:'DE',details:'RESULT'})){
   $('#'+id).insertAdjacentHTML('beforebegin','<button class="regLaunch link accent" data-reg="'+k+'" aria-label="'+panels[k]+'">对比</button>')
  }
+ $('#meterTitle b').insertAdjacentHTML('afterend','<em id="regLocal" class="regLaunch">B 本地模型</em>')
  $('#modes').insertAdjacentHTML('beforebegin',`<button type="button" class="regLaunch" id="regScene" data-reg="scene" aria-pressed="false" title="切换三维对比图层">三维对比</button>`)
  document.body.insertAdjacentHTML('beforeend',`<section class="ui regDock" id="regSceneMenu" aria-label="三维对比图层" hidden>
  <div class="regLine"><b>三维对比</b><span class="grow"></span><button id="regFocus" class="sub">FocusUp</button><button data-reg="SHAPE" class="sub">独立重建窗</button></div>
- <div class="regLine regLegend"><span class="regA" id="regLabelA">A 记录</span><span class="regB">B 模型</span><span class="regCommon">交集</span></div>
- ${buttons('Mix',{off:'关',native:'原模型',...modes},'native')}<div id="regState"></div><button id="regBack" class="sub" hidden>回到采样门</button></section>`)
+ <div class="regLine regLegend"><span class="regA" id="regLabelA">A 记录</span><span class="regB" data-pred>B 模型</span><span class="regCommon">交集</span></div>
+ ${buttons('Mix',{off:'关',native:'A + 本地',...modes},'native')}<div id="regState"></div><button id="regBack" class="sub" hidden>回到采样门</button></section>`)
 }
 async function fixture(){
  const binary=Uint8Array.from(atob(__REG_DATA__),c=>c.charCodeAt(0))
@@ -115,13 +134,35 @@ export function regression(api){
   if(!Object.keys(overrides).length)return f.inputs
   return exportInputs({...readInputs(f.inputs),...overrides})
  }
+ function identity(){
+  const {run,mode,f}=ctx()
+  const live=mode==='live'
+  const label=!f?'等待数据':run?.id==='stereo-90-gates'&&run.source==='demo'&&!live?'虚拟样例':
+   ({device:live?'实时实测':'实测记录',demo:live?'虚拟实时':'虚拟记录',simulation:live?'实时仿真':'仿真记录',model:live?'模型实时':'模型记录'})[run?.source]||'未知来源'
+  const name=engine()==='local'?'本地模型':'网关模型'
+  const count=Object.keys(overrides).length
+  const policy=plan==='fixed'?'固定工况':count?'逐帧覆盖 '+count+' 项':'逐帧跟随 A'
+  text('SourceName',label);text('ModelName',name);text('PolicyName',policy)
+  text('A',label);text('Origin',run?.id||'')
+  $('#regOrigin').title=run?.id||''
+  $('#regAt').hidden=!f
+  $('#regLive').hidden=!live
+  $('#regPolicyName').classList.toggle('overrideCount',plan==='follow'&&!!count)
+  $('#regOpen').title='A 基准 · '+label+(run?' · '+run.id:'')+'　B '+name+' · '+policy
+  text('Local',!f?'本地预览 · 等待基准':engine()==='local'?'B 本地模型':'本地预览 · 非网关 B')
+  for(const el of document.querySelectorAll('[data-ref],[data-pred]')){
+   const ref=el.hasAttribute('data-ref')
+   el.textContent=(el.closest('#regEPD')?ref?'━ ':'┅ ':'')+(ref?'A '+label:'B '+name)
+  }
+ }
  function badges(){
   const keys=plan==='follow'?Object.keys(overrides):[]
   const input=active?readInputs(active.inputs):{}
   const list=$('#regOverrideRows')
   $('#regOverrides').hidden=!keys.length
-  text('Policy',plan==='fixed'?'右栏调参，只改 B':keys.length?'已覆盖 '+keys.length+' 项':'可在右栏单独覆盖')
-  text('Open',keys.length?'仿测回归 · '+keys.length:'仿测回归')
+  text('Policy',plan==='fixed'?'各帧使用同一工况 · '+(baseName||'等待数据'):
+   keys.length?'未覆盖的参数继续跟随 A。':'按帧读取 A 的工况。右栏调整只覆盖 B 的对应参数。')
+  if(opened)identity()
   list.replaceChildren()
   for(const k of keys){
    const [name,unit]=specs[k]||[k==='link'?'光束联动':'时序跟随','']
@@ -162,12 +203,11 @@ export function regression(api){
   $('#regEmpty').hidden=!!f
   $('#regCSV').disabled=!f
   $('#regParams').disabled=!f
-  text('Origin',run?origins[run.source]:'等待记录')
-  text('A',run?.source==='device'?'A 实测':run?.source==='demo'?'A 虚拟量测':'A 源端')
+  if(f&&active===f)identity()
   if(!f){badges();text('Stamp','');$('#regGates').hidden=true;paint();trend();return}
   if(!initial){initial={...f.inputs};baseName='首个所选帧'}
   const stampText=stamp(timeOf(run,f))+' UTC  ·  '+(f.shot?'#'+f.shot.id+'  ·  ':'')+'PP '+fmt(f.ppNs,2)+' ns'
-  text('Stamp',(f.shot?'#'+f.shot.id+'　':'')+'PP '+fmt(f.ppNs,2)+' ns');$('#regStamp').title=run.id+' · '+stampText
+  text('Stamp',(f.shot?'#'+f.shot.id+'　':'')+'PP '+delta(f.ppNs,2)+' ns');$('#regStamp').title=run.id+' · '+stampText
   const gates=$('#regGates'),list=range().filter(v=>v===f||v.shot&&v.shot.id===f.shot?.id)
   const oldFocus=gates.contains(document.activeElement)
   const name=v=>{
@@ -360,7 +400,7 @@ export function regression(api){
   const state=!atGate?'当前时刻无采样':!detail?errorMsg():detail.summary.issue||(
    detail.summary.sc?'锡靶 · 双视图轮廓交会':'相对发光估计 · 重叠 '+pct(detail.vol?.overlap))
   text('State',state)
-  text('LabelA',$('#regA').textContent)
+  text('LabelA','A '+$('#regA').textContent)
   $('#regBack').hidden=atGate||!active
   for(const el of document.querySelectorAll('[data-reg=scene]')){
    el.setAttribute('aria-pressed',enabled)
@@ -395,18 +435,60 @@ export function regression(api){
   const list=$('#results')
   if(!list?.querySelector('.columnNames'))return
   const header=list.querySelector('.columnNames')
-  header.children[1].textContent=engine()==='local'?'B 模型':'B 网关'
-  header.children[2].textContent='A − B'
+  const gateway=engine()==='gateway'
+  const near=list.querySelector('[data-metric=spot]')
+  if(near){
+   const strip=document.createElement('div')
+   strip.className='regLocalValues'
+   const label=document.createElement('span')
+   label.textContent='本地预览'
+   strip.append(label)
+   for(const k of ['spot','offset','frac']){
+    const row=list.querySelector('[data-metric='+k+']')
+    const sample=row.querySelector('.value')
+    const item=document.createElement('span')
+    item.append(row.firstElementChild,sample)
+    strip.append(item);row.remove()
+   }
+   const dose=document.createElement('div')
+   dose.dataset.metric='dose';dose.className='metric'
+   dose.innerHTML='<span>曝光剂量</span><span class="value">— <small>mJ/cm²</small></span><span class="change"></span>'
+   list.append(dose,strip)
+  }
+  if(!header.querySelector('.refValue')){
+   header.children[1].insertAdjacentHTML('beforebegin','<span class="refValue">A 基准</span>')
+   header.children[3].textContent='A − B'
+  }
+  header.children[2].textContent=gateway?'B 网关':'B 本地'
   for(const row of list.querySelectorAll('[data-metric]')){
    const k=row.dataset.metric
    const key={ifW:0,ce:1,dose:2}[k]
    const m=key!=null?detail?.summary.rows[key]:detail?.summary.performance?.find(v=>v.id===k)
    const change=row.querySelector('.change'),value=row.querySelector('.value')
+   if(!row.querySelector('.refValue')){
+    const unit=value.querySelector('small')
+    row.dataset.unit=unit?.textContent||''
+    unit?.remove()
+    row.dataset.preview=value.textContent.trim()
+    const caption=row.firstElementChild
+    const u=document.createElement('small')
+    u.textContent=' '+row.dataset.unit
+    caption.append(u)
+    value.insertAdjacentHTML('beforebegin','<span class="refValue"></span>')
+   }
+   const ref=row.querySelector('.refValue')
+   const raw=active?.outputs?.[k]
+   const a=m?.a??(Number.isFinite(raw)?raw*(row.dataset.unit==='%'?100:1):null)
+   const dp=m?.k??(['ce','dose'].includes(k)?3:2)
+   ref.textContent=fmt(a,dp)
+   ref.title=Number.isFinite(a)?'A 基准 · '+$('#regSourceName').textContent:'基准未提供该指标'
+   value.textContent=m?fmt(m.b,dp):gateway||!active?'—':row.dataset.preview
    change.className='change same'
-   change.textContent=m&&Number.isFinite(m.d)?delta(m.d,m.k)+' '+(m.unit==='%'?'百分点':m.unit):'—'
-   change.title=m&&Number.isFinite(m.a)?'A '+fmt(m.a,m.k)+' '+m.unit:'记录未提供该项'
-   if(engine()==='gateway'&&key!=null)value.textContent=m?fmt(m.b,m.k)+' '+m.unit:'—'
-   if(engine()==='gateway'&&key==null){value.textContent=m?fmt(m.b,m.k)+' '+m.unit:'—'}
+   change.textContent=Number.isFinite(m?.d)?delta(m.d,dp):'—'
+   if(Number.isFinite(m?.d)&&m.unit==='%'){
+    const unit=document.createElement('small');unit.textContent=' 点';unit.title='百分点';change.append(unit)
+   }
+   change.title=!Number.isFinite(a)?'基准未提供该指标':!Number.isFinite(m?.d)?errorMsg():'A − B · '+(m.unit==='%'?'百分点':m.unit)
   }
  }
  function paint(){
@@ -439,7 +521,7 @@ export function regression(api){
  function inputs(){
   const fixed=plan==='fixed'
   const data=readInputs(getInputs(active))
-  pop(fixed?'设置初始工况':'逐帧输入 · 当前采样门',`<p id="regBase">${fixed?'来源　'+baseName+'。修改仅作用于模型 B。':'这里列出 B 的有效输入。可在工作台右栏覆盖单项，在仿测回归菜单恢复跟随。'}</p>
+  pop(fixed?'设置初始工况':'逐帧输入 · 当前采样门',`<p id="regBase">${fixed?'来源　'+baseName+'。修改仅作用于模型 B。':'这里列出 B 的有效输入。可在工作台右栏覆盖单项，在回归设置中恢复跟随。'}</p>
   <select id="regStage" aria-label="工况模块">${stages.map(([v],i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select>
   <div class="regFields"></div><p role="alert" id="regProblem"></p>`,fixed?'<button id="regTake">使用当前帧</button><button id="regUseSim">使用仿真工况</button><button class="primary" id="regApply">应用并重算</button>':'')
   let label=baseName
@@ -489,10 +571,12 @@ export function regression(api){
    }
   }catch(e){status(e.message)}
  }
+ const views=$('#regViews'),compare=$('#regCompare')
  const menu=$('#regMenu'),mix=$('#regSceneMenu'),openBtn=$('#regOpen')
  let anchor
  function close(){
-  mix.hidden=menu.hidden=true
+  views.hidden=mix.hidden=menu.hidden=true
+  compare.setAttribute('aria-expanded','false')
   openBtn.setAttribute('aria-expanded','false')
  }
  function popup(node,btn){
@@ -500,6 +584,7 @@ export function regression(api){
   close()
   if(!show)return
   anchor=btn;node.hidden=false
+  compare.setAttribute('aria-expanded',!views.hidden)
   $('#regFocus').hidden=$('main').classList.contains('timeView')
   openBtn.setAttribute('aria-expanded',!menu.hidden)
   const r=btn.getBoundingClientRect()
@@ -512,6 +597,9 @@ export function regression(api){
   opened=on;close()
   document.body.classList.toggle('regression',on);document.querySelectorAll('.analysisWin .regDock').forEach(suspend)
   openBtn.setAttribute('aria-pressed',on)
+  $('#analysisToggle').firstChild.nodeValue=on?'工具与资料':'结果分析'
+  $('#regChoose').value=''
+  if(!on)openBtn.title='仿测回归'
   if(!on){
    ++exampleId;overrides={};clear();source=null;badges();api.desk.closeAnalysis()
    if(!leaving){
@@ -530,6 +618,16 @@ export function regression(api){
   if(!saved)api.apply()
  }
  openBtn.onclick=()=>{if(!opened)toggle(true);popup(menu,openBtn)}
+ compare.onclick=()=>popup(views,compare)
+ $('#regChoose').onchange=e=>{
+  const k=e.target.value;e.target.value=''
+  if(!k)return
+  if(k==='sample'){$('#regDemo').click();return}
+  close()
+  if(k==='history')api.history()
+  else api.sourceSettings(k==='live'?'live':'replay')
+ }
+ $('#regLive').onclick=()=>{close();api.sourceSettings('live')}
  $('#regExit').onclick=()=>toggle(false)
  $('#regBack').onclick=()=>{back();close()}
  $('#regFocus').onclick=()=>{close();api.focusGate();back()}
@@ -550,19 +648,29 @@ export function regression(api){
   close();api.desk.launch(k)
  })
  document.addEventListener('pointerdown',e=>{
-  if(!menu.contains(e.target)&&!mix.contains(e.target)&&!e.target.closest('#regOpen,[data-reg=scene],#regSetup'))close()
+  if(!menu.contains(e.target)&&!mix.contains(e.target)&&!views.contains(e.target)&&!e.target.closest('#regOpen,#regCompare,[data-reg=scene],#regSetup'))close()
  },true)
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&(!menu.hidden||!mix.hidden)&&!$('dialog[open]')){
+  if(menu.hidden&&mix.hidden&&views.hidden||$('dialog[open]'))return
+  if(e.key==='Tab'){
+   const node=[menu,mix,views].find(n=>!n.hidden)
+   const order=[anchor,...Array.from(node.querySelectorAll('button:enabled,select:enabled')).filter(b=>b.offsetWidth)]
+   const next=order.indexOf(document.activeElement)+(e.shiftKey?-1:1)
+   if(next>=0&&next<order.length){order[next].focus();e.preventDefault()}
+   else{close();anchor.focus()}
+  }
+  if(e.key==='Escape'){
    close();anchor?.focus();e.stopImmediatePropagation()
   }
  },true)
  window.addEventListener('resize',close)
- $('#regDemo').onclick=()=>{api.change('replay',true);demo()}
+ $('#regDemo').onclick=()=>{if(source?.id==='stereo-90-gates'&&active)return;api.change('replay',true);demo()}
  $('#regFile').onclick=()=>$('#runFile').click()
- $('#regCSV').onclick=exportCSV
+ $('#regSignalTabs').onclick=()=>{close();api.desk.groupSignals(detail?.summary.sc?'DS':'DP')}
+ $('#regCSV').onclick=()=>{exportCSV();close();compare.focus()}
  $('#regParams').onclick=inputs
  $('#regHelp').onclick=()=>pop('仿测回归与可辨识范围',`
+  <p><b>A 基准</b>为所选记录或实时流，标为虚拟、模型或仿真的数据不能作为设备实测。<b>B 模型</b>为本地或网关求解结果。偏差为 A 减 B，百分比之差以百分点计。底部量测显示本地预览，网关输出见对比窗。</p>
   <p><b>固定初始工况</b>　B 使用同一组参数按各门相对 PP 的时刻重新计算。可从工作台或当前帧取值。内置模型独立计算每发，不模拟跨发热积累。</p>
   <p><b>逐帧输入</b>　B 读取 A 的工况与采样时间，右栏改动只覆盖对应参数。点「跟随」撤销单项，换记录时清空。左上角选择 UTC 范围，点击趋势定位。出口按发去重，CE 差值为百分点。波形按 A 的 MP 时间对齐。</p>
   <p><b>锡靶</b>　用双 SCAM 半高轮廓交会估计外包络。差异按可见前表面的深度差着色。内部孔隙和背面细节无法确定。</p>
@@ -578,8 +686,6 @@ export function regression(api){
  segmented($('#regPlan'),b=>{
   if(plan===b.dataset.k)return
   plan=b.dataset.k
-  text('Policy',plan==='fixed'?'右栏可调，A 保持不变':'跟随记录输入')
-  $('#regOpen').title=plan==='fixed'?'固定工况':'逐帧输入'
   text('Params',plan==='fixed'?'设置工况':'查看输入')
   dirty();api.apply()
  })
