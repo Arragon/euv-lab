@@ -1,0 +1,10 @@
+{
+  "format": "euv-lab/config@1",
+  "name": "虚拟流 · 观察角与种子能量",
+  "values": {
+    "schupp.S1.theta": 85,
+    "inputs.seed": 56,
+    "inputs.x": 42,
+    "source.ifW": 300
+  }
+}

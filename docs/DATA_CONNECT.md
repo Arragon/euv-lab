@@ -1,10 +1,10 @@
-# EUV Lab 9.4　数据、量测、物理模型和执行器接入手册
+# EUV Lab 9.5　数据、量测、物理模型和执行器接入手册
 
 供接手源码包的本地 Agent 和仪器工程师使用。以下路径都相对解压后的项目根目录。本文是 9.1 的接入契约，覆盖本地虚拟源、真实数据适配、历史回放和外部模型。首次接入先运行虚拟链路，用一段已脱敏、已核对时间基准的记录完成复核，再考虑连接受控设备。
 
-## 9.4　配置与运行帧分流
+## 9.5　配置、运行帧与执行器分流
 
-[配置 API](CONFIG.md) 管理静态量。外部调用方用独立 CONFIG_TOKEN 访问 /v1/config，服务端按 baseVersion 保存，再按 version 发布，或在同一事务中指定 refresh=true。网关页面轮询 /v1/config/active，发布后更新本地计算和量测视图。离线文件通过 JSON 转移个人配置。配置库、活动配置、历史帧和工作区布局各自保存。
+[控制后台](CONFIG.md) 加载混合配置时自动分流。静态配置由 /v1/config 管理。实时设定进入 /v1/actuators/apply，执行器授权独立。原始帧由 /v1/frames 接入，/v1/stream 提供回读。详见第 9 节。外部调用方用独立 CONFIG_TOKEN 访问 /v1/config，服务端按 baseVersion 保存，再按 version 发布，或在同一事务中指定 refresh=true。网关页面轮询 /v1/config/active，发布后更新本地计算和量测视图。离线文件通过 JSON 转移个人配置。配置库、活动配置、历史帧和工作区布局各自保存。
 
 /v1/frames 保留 INGEST_TOKEN 和原帧格式。配置发布不能改变运行输入、时间戳、量测或回读。回归只改 B。外部 MODEL_MODULE 导出的 solve(q,p,{signal,configuration}) 按请求读取 configuration?.values 和 version，未启用时使用自身默认标定。记录实际使用的版本，避免跨异步任务串用。内置求解器按本次请求临时应用活动配置。点击「导出实时状态」取得 euv-lab/state@1，检查 frame 与 samples 的时间信息。它不是帧批次或配置，不能提交到这两个写入口。示例见 [客户端](../examples/config-client.mjs)。
 
@@ -53,7 +53,7 @@ npm run gateway
 | --- | --- | --- |
 | connect/protocol.mjs | 输入合法性、各通道、时间、去重排序、版本 | 保持前后端共用。扩字段要改校验、样例、消费端和测试。 |
 | connect/synthetic.mjs | 虚拟源、网关默认求解器 | 替换为自己的上游映射。不要把演示数据标成设备数据。 |
-| connect/gateway.mjs | 静态工作台、HTTP 路由、可插拔 solve、执行器预演 | 监听 127.0.0.1。真实部署前增加单独鉴权和数据隔离。 |
+| connect/gateway.mjs | 静态工作台、HTTP 路由、可插拔 solve、执行器预演与授权下发 | 监听 127.0.0.1。真实部署前增加单独鉴权和数据隔离。 |
 | connect/journal.mjs | SQLite 追加事务、去重、到达游标、历史读出 | 可替换为现有历史库，保留事件和到达顺序两个时间语义。 |
 | connect/ingest.mjs | 将文件经已授权的 HTTP 接口逐帧写入 | 作为采集进程示例，替换文件读取为设备 SDK、消息总线或数据库查询。 |
 | connect/model-example.mjs | 将模型请求转发给受信任的外部服务 | 仅服务器读取密钥。外部服务应理解协议并原样回传 requestId。 |
@@ -74,7 +74,8 @@ npm run gateway
 | GET /v1/history?id=abc | 指定记录 ID | 完整 euv-run/1。客户端按修正时间排序。 |
 | POST /v1/frames | Bearer 认证，提交一个非空记录或增量批次 | id、added、count、bytes。相同内容重复提交 added 为 0，冲突整批回滚。 |
 | POST /v1/model | euv-model/1 请求 | 同版本、同 requestId、provider 及 outputs，可含 scene、measurements。 |
-| POST /v1/actuators/preview | requestId、dryRun 为 true、完整 inputs | executed 为 false，reason 为 NO_ACTUATOR_DRIVER，setpoint 仅返回公共轴 x、y、z。没有写设备接口。 |
+| POST /v1/actuators/preview | requestId、dryRun 为 true、完整 inputs | executed 为 false，reason 为 NO_ACTUATOR_DRIVER，setpoint 仅返回公共轴 x、y、z。该入口只预演。 |
+| POST /v1/actuators/apply | requestId、run、values，设备需 expected | 202 表示受理，等待实时流返回相关帧。 |
 
 400 表示字段或版本等错误，403 表示写入未启用、鉴权或来源问题，404 表示接口不存在。失败返回 error 字段。网关使用本机进程和本机文件，默认数据库为当前目录 euv-lab.sqlite。LAB_DB 可指定绝对路径，测试用 :memory:。数据库及其 WAL 不要放入交付包。真实部署不得直接暴露演示网关，需由受控服务提供 TLS、读取授权、请求限额、审计和备份。
 
@@ -112,7 +113,7 @@ console.table(frame.measurements.map(m => ({channel:m.channel,...alignment(run,f
 | outputs | 可选，允许任意非空子集。ifW 为 IF 孔后带内平均功率 W，ce 为 0–1 比值，dose 为亮区剂量 mJ/cm²。缺失的项显示 —。 |
 | scene | 可选，锡靶或等离子体包络、法线和光斑，字段见第 10 节。 |
 | provider | 可选的模型名称或版本，格式同 id。 |
-| actuators | 可选，interlock 为 open、blocked 或 unknown，x、y 为实际回读 µrad，z 为束腰偏移 mm。缺失数值留空。 |
+| actuators | 可选，interlock 为 open、blocked 或 unknown，x、y 为实际回读 µrad，z 为束腰偏移 mm。缺失数值留空。可选 requestId 仅在完成实际采样后提供。 |
 | measurements | 可选，每个通道每帧最多一次。S1/S2、P1/P2、E1–E6，最多 10 个。 |
 
 相机项使用 channel、timeNs、quality、width、height、data 和可选 offsetNs。width、height 为 1–1024 的整数。data 按从左到右、从上到下排列，长度等于宽乘高，每个样本是 0–255 的整数。高位深原始图请保存在采集侧，按预先确认的黑电平和满量程转换预览，记录标定版本。不要每帧单独自动归一化后再声称可比较绝对亮度。
@@ -190,7 +191,44 @@ MODEL_MODULE=./connect/model-example.mjs PORT=4320 npm run gateway
 
 ## 9　执行器和上线前核查
 
-当前仅支持状态回读和预演。激光指向、归零、对靶、复位、回放和模型计算均不会写入硬件。现场若要执行真实动作，需单独设计经批准的设备服务，包括许可范围、校准映射、速度和行程限制、硬件联锁、命令去重、超时、读回确认与异常停机。任何浏览器状态都不能替代现场保护。
+### 9.1　通道与权限
+
+原有 /v1/actuators/preview 仍接受完整的公开工况和 dryRun=true，返回 executed=false。它与新增的 /v1/actuators/apply 共用输入校验。单凭预演、模型返回或 HTTP 成功不能确认任何设备动作。控制后台按字段分流，不向 /v1/config 投送运行输入，也不生成伪造的设备采集帧。
+
+| 数据环境 | 行为 |
+|---|---|
+| 离线虚拟流、时变模型 | 在浏览器中用相同命令契约改变后续虚拟发次，原帧不变。 |
+| 网关默认虚拟流 | 服务端保存本次流的稀疏覆盖，下一发重新计算量测和回读。不会调用物理驱动。 |
+| LIVE_RUN 已指定，未装现场驱动 | 仅查看与预演。 |
+| 授权设备流 | 必须是当前 LIVE_RUN，source=device，使用现场服务提供的字段许可和独立执行器令牌。 |
+| 回看、历史、仿测回归 | 不写设备。回归运行输入仅修改模型 B。 |
+
+GET /v1/stream 在 cursor 和 run 之外返回 control。kind 为 virtual、device 或 readonly。device 的 writable 是允许修改的完整路径数组。老网关不提供 control 时页面保持只读。提交时重新核对当前记录、采集是否更新、字段和联锁。
+
+### 9.2　接入经过现场批准的执行器服务
+
+默认包不含物理驱动。先执行 `python qa/actuators.py`，用临时模块和独立的采集进程验证，不需要真实设备。之后由现场管理员按当地审批流程接入可信 Node 模块。设置 LIVE_RUN、INGEST_TOKEN、ACTUATOR_TOKEN、ACTUATOR_MODULE 后重启网关。模块路径由管理员设置，浏览器不得选择模块或地址。CONFIG_TOKEN 只在使用静态发布时配置，三种令牌必须不同。浏览器在网关同源工作台的差异预览页输入执行器令牌，用于本次请求，勿把令牌放进 URL、配置文件或回执。远程站点须在受控 HTTPS 代理后部署并限制访问。
+
+模块导出 `writable` 数组和 `async dispatch(command, {signal})`。例如只允许 `['inputs.x','inputs.seed']`。只转交 values 中列出的变化项。适配器必须在执行点检查授权、互锁、时效、行程、速率、原设定与目标值，按 requestId 去重并支持中止。异常、掉线和停机保护由现场设备独立承担。网关只在最近的设备帧联锁为 open、校正时间不早于当前时间 5 秒且不超前 100 ms、原设定逐项匹配时调用适配器。模块须在 5 秒内返回 `{accepted:true,requestId:command.requestId}`。超时不代表命令未执行，不得自动重发。
+
+### 9.3　请求与采集回执
+
+POST /v1/actuators/apply 使用 application/json。真实设备使用独立的 Authorization Bearer ACTUATOR_TOKEN。下方为模拟示例，数值仅用于说明格式。
+
+```json
+{
+  "run": "mock-device",
+  "requestId": "trial-006",
+  "expected": {"inputs.x": 0, "inputs.seed": 80},
+  "values": {"inputs.x": 33, "inputs.seed": 56}
+}
+```
+
+expected 和 values 使用相同的公开字段集合。values 只能包含 inputs.*，单位见字段目录。设备请求号在 SQLite 库中去重，驱动即使超时也不允许用同一请求号再次调用。HTTP 403 表示无驱动或凭据无效。400 可能表示拒绝、重复请求、校验失败或设备未返回有效确认。202 的正文示例为 `{"accepted":true,"requestId":"trial-006","run":"mock-device","afterNs":"1800000000000000000"}`。afterNs 是网关执行前的数据源时间下界，按十进制整数字符串处理。
+
+采集端通过原有 /v1/frames 写入同一记录的后续帧。当采集端确认帧与命令相关时，在 actuators 中提供相同 requestId。每帧仍须有完整的公开 inputs 和合法时间。X、Y、Z 采用实测 actuators.x、y、z，不能用指令值代替。其余字段采用该关联帧中已生效的 inputs，若现场只能提供请求值、不能确认生效，就不能给该帧附加该 requestId。禁止把请求直接复制成采集数据。没有关联标识的旧帧仍可查看、回放。
+
+工作台从原实时流核对同一记录、同一请求号、时间严格大于下界的新帧。设备联锁须为 open。逐项按原始数值相等确认，界面舍入不计入判断。等待约 6 秒仍不一致时，分别标示回读偏差、缺少回读或回读超时。收到偏差后可点「重新回读」，只查原请求。切换记录后不能借下一段数据确认旧请求。保存与下发不构成跨设备事务，部分失败时已核对的静态变更保留。请导出回执与状态后再处理。
 
 交付前使用 qa/connect.py 验证联动、只读、回看不停收、重载、手动定位、异常帧、模型响应错配和旧工况。另用现场已知参考触发同时测相机门和 EPD，记录实际残差分布、时间域、容差判据和失锁处置。没有现场数据时只能报告接口和模拟测试通过。源端单位、通道或格式改动须按 docs/AGENT_HANDOFF.md 的同步规则更新本页、示例和回归。
 

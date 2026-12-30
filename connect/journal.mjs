@@ -48,6 +48,11 @@ export class Journal{
    return {id,added:n-(old?.n??0),count:n,bytes}
   }catch(e){db.exec('ROLLBACK');throw e}
  }
+ latest(id){
+  const row=this.db.prepare(`SELECT body FROM events WHERE run=?
+   ORDER BY CAST(json_extract(body,'$.timeNs') AS INTEGER) DESC,seq DESC LIMIT 1`).get(key(id))
+  return row?JSON.parse(row.body):null
+ }
  read(id,after=0,stream=false){
   const row=this.db.prepare('SELECT meta FROM runs WHERE id=?').get(key(id))
   requireThat(row,'找不到记录')

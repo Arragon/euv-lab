@@ -1,5 +1,9 @@
 # 本地开发入口
 
+## 9.5 控制后台
+
+静态与实时的目录、勾选和回读见 docs/CONFIG.md、docs/DATA_CONNECT.md 第 9 节。按 src/config.mjs 的 destination 和 splitSelection 分流。禁止写采集帧、将运行值塞入静态发布、把受理结果当作设备回读，或将回读重试变成重复下发。实际下发须由独立授权的现场适配器执行。测试使用隔离库和虚拟适配器，不接生产设备。保持实时对话框不暂停接收。前端、指南和模板同改，至少运行 test/actuators.test.mjs、qa/config.py、qa/config-views.py、qa/actuators.py 与 qa/kit.py。
+
 ## 9.4 控制后台
 
 先读 docs/CONFIG.md。静态参数从 src/calibration.mjs 注册，输入、结果和源端回读由 src/config.mjs 分权。界面与网关复用同一目录，勿手改 docs/config-fields.json。配置只读源帧，回归只修改 B，真实下发和采集沿用原通道。修改配置、网关、传感器标定时，同时核对计算、Worker、观察线、仪表、重建和离线包。同步 docs/CONFIG.md、前端与接入指南、模板 config、验收记录，执行 test/config.test.mjs、qa/config.py 和 qa/config-views.py。校验跨标签页、发布待同步、仅存档和回滚，切勿把令牌或本地记录入库。
@@ -8,9 +12,9 @@
 
 先核对 docs/GUIDE_STATUS.md、docs/AGENT_HANDOFF.md、docs/FRONTEND.md 的 9.3 部分，按 docs/ACCEPTANCE.md 验证。标签组状态见 study/window-tabs.mjs，控制栏见 study/editor-dock.mjs，接入统一使用 study/windows.mjs。换标签只共享窗口几何，禁止覆盖其他标签的取景、仪表状态和当前帧。回归数据入口在 study/regression.mjs，A 来源只读，网关结果和本地预览分别标识。涉及此流程时运行 qa/workspace.py、qa/regression.py、qa/windows.py、qa/viewports.py、qa/kit.py 和 test/window-layout.test.mjs。不要将布局和业务数据一起保存。
 
-## 当前版本 9.4 的同步规则
+## 当前版本 9.5 的同步规则
 
-优先读取 docs/GUIDE_STATUS.md 和 docs/AGENT_HANDOFF.md 的 9.4 部分。以下约定应用到后续部件、功能和设计变更。
+优先读取 docs/GUIDE_STATUS.md 和 docs/AGENT_HANDOFF.md 的 9.5 部分。以下约定应用到后续部件、功能和设计变更。
 
 - 量测时刻锁定见 study/gates.mjs、connect/shot.mjs 和 docs/DATA_CONNECT.md 第 11.5 节。主游标、各组相机曝光、EPD 波形采样须区分。固定相对时刻时不能跨发取图、挪动主游标或以接收时间代替事件时间。变更后复测 qa/unified.py、qa/fusion.py、qa/regression.py、qa/kit.py 及 test/shot.test.mjs。仅内置虚拟源可增加模拟曝光。
 
@@ -23,7 +27,7 @@
 - 时间与对比功能涉及 study/time-console.mjs、fusion.mjs、observed.mjs 和 connect/compare.mjs。改动时同时检查数据手册、前端规范、两组模板与 qa/fusion.py。新协议示例必须换记录 ID，旧历史保留。
 - 采集、回放、求解器、量测和控制接口更新 docs/DATA_CONNECT.md。协议或工况改变时同步示例、兼容性和迁移测试。物理变化更新 docs/PHYSICS.md。工作流或版本变化同步 docs/AGENT_HANDOFF.md 和 README.md。
 - 先看 npm run guides:check 的差异。检查实际界面、程序、示例与文档一致后执行 npm run guides:sync，随后运行 npm test、npm run build 和适用的浏览器回归。构建和测试会复核指纹。不能手改、删除、绕过基线或仅改空白让检查通过。
-- 交付需带 docs/guide-lock.json、docs/GUIDE_STATUS.md、完整模板和对应文档。列出已通过的交互、未连接的设备或未验证的现场条件。9.4 继续以桌面交互原型交付，浏览器不执行硬件动作。
+- 交付需带 docs/guide-lock.json、docs/GUIDE_STATUS.md、完整模板和对应文档。列出已通过的交互、未连接的设备或未验证的现场条件。9.5 使用桌面工作台，浏览器只向已授权网关申请下发。
 
 先读 README.md、PRODUCT.md 和 docs/AGENT_HANDOFF.md。显示规范见 DESIGN.md，物理契约见 docs/PHYSICS.md，来源编号见 docs/SOURCES.md。
 

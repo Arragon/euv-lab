@@ -1,3 +1,4 @@
+import {command,verifyEcho,virtualControl} from '../connect/actuators.mjs'
 import {regression} from './regression.mjs'
 import {transport} from './time-console.mjs'
 import {fusion,initFusion} from './fusion.mjs'
@@ -17,9 +18,9 @@ const fmt=(v,k=2)=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits
 const info=err=>err.name==='TimeoutError'?'请求超时':err.name==='TypeError'?'连接失败，请检查网关地址和同源配置':err.message
 const makeOption=(list,value,label)=>list.add(new Option(label,value))
 const newRun=source=>new RecordSet(demoHeader(uid(source),source))
-async function json(url,signal,data,limit=maxBatch){
+async function json(url,signal,data,limit=maxBatch,token=''){
  const res=await fetch(url,{method:data?'POST':'GET',signal:AbortSignal.any([signal,AbortSignal.timeout(9000)]),
-  ...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{}),cache:'no-store',credentials:'omit',redirect:'error'})
+  ...(data?{headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)}:{}),cache:'no-store',credentials:'omit',redirect:'error'})
  requireThat(Number(res.headers.get('Content-Length'))<=limit,'响应过大')
  const reader=res.body.getReader(),decoder=new TextDecoder()
  let text='',bytes=0
@@ -80,7 +81,7 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
  let run=null,selected=null,sim=null,recording=null,following=false,running=false
  let cycle=0,fetcher=null,delay,playTimer,playing=false,job=0,jobTimer,solver=null,pendingRequest='',lastKey='',recordKey=''
  let pendingLive=0,lastFrameAt=0,mutating=false
- let reg
+ let reg,virtual,channel
  const clock=transport(()=>({mode,modelStream:mode==='live'&&feed==='model',run,selected,playing,following,recording,remote}),i=>{pause();frameAt(i)},movie,activateShot,()=>pause())
  initFusion({save,repaint,solve:async(r,f,signal,continuous=false)=>{
   if(!continuous)pause()
@@ -219,6 +220,7 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
   ++job;clearTimeout(jobTimer);clearTimeout(clockTimer);solver?.abort();pendingRequest='';lastKey=''
  }
  function disconnect(){
+  channel=virtual=null
   ++cycle;clearTimeout(delay);fetcher?.abort();running=false;pause();cancelModel()
  }
  function catalog(){
@@ -292,17 +294,19 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
   running=following=true;pendingLive=0
   message();refresh();status('正在连接')
   let counter=0,seq=0,cursor=0,errors=0
-  if(feed!=='gateway')run=newRun(feed)
+  if(feed!=='gateway'){
+   run=newRun(feed);virtual=virtualControl();channel={kind:'virtual'}
+  }
   const poll=async()=>{
    try{
     if(feed!=='gateway'){
      if(counter>=600||run.bytes>maxBytes-maxBatch){run=newRun(feed);counter=seq=0;following=true;pause(false);notify('已保存前一段，开始下一段记录')}
-     const n=counter++,primary=virtualFrame(n,wall(),sim.p),frames=[primary]
+     const n=counter++,primary=virtualFrame(n,wall(),sim.p,null,virtual.state),frames=[primary]
      const p=readInputs(primary.inputs)
      if(gates.enabled)for(const t of gates.exposures(primary.shot,shotClock(p,simulate(p)))){
       if(Math.abs(primary.ppNs-t)<.0005)continue
       const stamp=String(BigInt(primary.shot.ppTimeNs)+BigInt(Math.round(t)))
-      frames.push(virtualFrame(n,stamp,sim.p,t))
+      frames.push(virtualFrame(n,stamp,sim.p,t,virtual.state))
      }
      for(const f of frames){
       f.seq=seq++
@@ -310,7 +314,7 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
       const v=await simulateShot(f,p)
       if(ticket!==cycle)return
       Object.assign(f,{outputs:v.outputs,provider:v.provider,scene:v.scene,measurements:v.measurements})
-      delete f.actuators
+      if(!f.actuators?.requestId)delete f.actuators
      }
      receive({...run.meta,frames},primary)
     }else{
@@ -332,6 +336,7 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
       run=next;cursor=0
      }
      requireThat(v.cursor>=cursor&&(!v.run.frames.length||v.cursor>cursor),'网关游标未前进')
+     channel=v.control
      receive(v.run)
      if((!selected||!run.frames.includes(selected))&&run.frames.length){lastFrameAt=Date.now();frameAt(run.frames.length-1)}
      cursor=v.cursor
@@ -403,7 +408,7 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
    <div id="server"><label>网关根地址<input id="gateway" autocomplete="off" spellcheck="false"></label>
    <p>使用同源网关或已授权的 HTTPS 服务。${editing?'应用后会发送完整工况和单发时刻。':'时间以源端声明的 UTC 校正量为准。'}</p></div>
    ${editing?`<label class="recordOption"><input type="checkbox" id="recordToggle">记录本次调参过程</label><p>在本机保存每次参数提交。外部模型只记录返回成功的计算结果。</p>`:live?`<p>接入时自动在本机记录。拖动回看不影响接收。新数据覆盖画面前，先校验工况和通道。</p>`:`<button type="button" id="serverList" class="sub">查询网关记录</button><select id="remoteList" aria-label="网关记录" hidden></select>`}
-   <p>${reg?.active?'切换基准后将清空逐帧覆盖，B 恢复为本地模型。':'源端几何和量测可在 FocusUp 与本地计算叠加。右栏保留本地估算，执行器仅回读。'}</p>
+   <p>${reg?.active?'切换基准后将清空逐帧覆盖，B 恢复为本地模型。':'源端几何和量测可在 FocusUp 与本地计算叠加。右栏显示本地估算，实时设定在控制后台按权限下发。'}</p>
    <div class="connError" role="alert"></div>
    <div class="connActions"><button type="button" id="cancelSource">取消</button><button class="primary" id="useSource">${editing?'应用':live?'连接并记录':'载入选中记录'}</button></div>
    </form>`)
@@ -522,6 +527,8 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
  }
  $('#recordSave').onclick=()=>save(JSON.stringify(run.pack()),run.id+'.json','application/json')
  function hold(e){
+  // Editing freezes the draft, not the acquisition cursor.
+  if(e.target.closest('#configPanel'))return
   if(mode==='sim'||!selected)return
   if(e.target.closest('#timeDeck,#shotPane,#epdscope,[data-fu-pulse],[data-life],#space')&&(e.target.id!=='space'||e.code==='Space'))pause()
   else if((following||playing)&&e.target.closest('#analysisToggle,#details,#layoutToggle,dialog'))pause()
@@ -582,9 +589,45 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
   }})
  initGates(()=>{repaint();reg?.retime()})
  if(location.hash==='#regression'||(!location.hash&&document.body.hasAttribute('data-regression')))reg.toggle(true)
+ function liveChannel(){
+  if(mode!=='live'||reg?.active)return null
+  const off=reason=>({kind:'readonly',reason})
+  if(!running||!selected)return off('尚未连接实时流')
+  if(!following)return off('回看中，返回最新帧后可下发')
+  if(issue||Date.now()-lastFrameAt>5000)return off('数据更新中断')
+  if(channel?.kind==='virtual'&&['demo','model'].includes(run.source))return {kind:'virtual'}
+  if(channel?.kind==='device'&&run.source==='device'&&Array.isArray(channel.writable)){
+   if(base!==location.origin)return off('请从设备网关同源页面打开')
+   if(selected.actuators?.interlock!=='open')return off('设备联锁未放行')
+   return {kind:'device',writable:channel.writable}
+  }
+  return off('未接入实时下发驱动')
+ }
+ function prepareWrite(context,values,expected){
+  const c=liveChannel()
+  requireThat(c&&c.kind===context.kind&&context.run===run?.id&&cycle===context.cycle&&c.kind!=='readonly',
+   c?.reason||'实时源已变化，请重新预览')
+  const device=c.kind==='device'
+  if(device)requireThat(Object.keys(values).every(id=>c.writable.includes(id)),'参数不在设备授权范围')
+  const request={requestId:uid('cmd'),run:run.id,values,expected}
+  const frame=run.frames.at(-1)
+  command(request,run.id,frame,device)
+  const ticket={...request,device,cycle,afterNs:frame.timeNs}
+  return {ticket,async send(token){
+   const ack=virtual?virtual.send(request,run.id,frame):
+    await json(base+'/v1/actuators/apply',fetcher.signal,request,maxBatch,token)
+   requireThat(ack?.accepted===true&&ack.requestId===request.requestId&&ack.run===request.run,'实时请求未获确认')
+   if(ns(ack.afterNs)>ns(ticket.afterNs))ticket.afterNs=ack.afterNs
+  }}
+ }
+ function readback(ticket){
+  requireThat(cycle===ticket.cycle&&run?.id===ticket.run,'实时源已切换，无法确认原请求')
+  return verifyEcho(ticket,run.id,run.frames)
+ }
  function currentSource(){
   const f=mode==='sim'?fusion.data?.f:selected
-  return {mode,regression:!!reg?.active,editable:mode==='sim'||!!reg?.editable,
+  const c=liveChannel()
+  return {mode,...(c?{control:{...c,cycle,run:run?.id}}:{}),regression:!!reg?.active,editable:mode==='sim'||!!reg?.editable,
    ...(f?{source:mode==='sim'?'model':run.source,run:mode==='sim'?null:run.id,
     utcNs:mode==='sim'?f.timeNs:String(timeOf(run,f)),frame:f}:{})}
  }
@@ -594,5 +637,5 @@ export function dataLink({desk,icon,read,put,show,save,notify,focusGate,repaint,
   else if(mode!=='sim')fusion.recalibrate()
   else if(mode==='sim'&&remote)model(true)
  }
- return {currentSource,recalibrate,change,model,onClock,inlineResults:reg.inlineResults,sampleGate,receiving:()=>mode!=='sim',blocked:()=>mode!=='sim'&&!reg?.editable&&!mutating,lock}
+ return {currentSource,prepareWrite,readback,recalibrate,change,model,onClock,inlineResults:reg.inlineResults,sampleGate,receiving:()=>mode!=='sim',blocked:()=>mode!=='sim'&&!reg?.editable&&!mutating,lock}
 }

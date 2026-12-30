@@ -1,6 +1,14 @@
-# EUV Lab 9.4　前端开发与部件设计规范
+# EUV Lab 9.5　前端开发与部件设计规范
 
 适用对象为接手桌面工作台的本地 Agent、界面与仿真工程师。目录相对解压后的工程根目录。交互入口为 preview/EUV-Lab-Metrology.html。打开 preview/EUV-Frontend-Kit.html 可在无网络环境查看 17 组可运行示例、复制片段、下载独立 HTML 和起始页。与本文配套的业务协议在 docs/DATA_CONNECT.md，项目设计取舍在 DESIGN.md。
+
+## 9.5　分区、混合预览与回读
+
+- 入口仍在 study/workbench.mjs。study/control-center.mjs 维护同一个草稿、选区和显式修改集合。两个分区切换树与表格，不能创建第二份字段副本。搜索跨分区，分组按字段来源，复核按实际去向。表头批选只针对当前列表，右上角的全选按钮按分区切换。配色和图标见 [设计说明](../DESIGN.md)。
+- study/data-link.mjs 暴露 currentSource、prepareWrite、readback。打开后台持续接收，约每 300 ms 检查当前帧。只更新读数与未编辑的设定，不能在刷新时抢焦点。预览时按同一帧取值，避免把数据漂移当作命令。相同值不下发，首选虚拟源验证。
+- src/config.mjs 的 destination 和 splitSelection 是分流依据。实时源在预览和提交时都需检查会话、运行记录、能力与字段范围。固定模型和回归 B 仅修改模型。历史记录、普通回看、计算结果和原始回读都不能下发。
+- 后台有编辑、配置库、预览和结果四种视图。实时项需核对请求号、新帧时间及逐项回读。禁止把 HTTP 成功直接画成已生效。回读期间锁定重复提交。失败后允许导出回执和重新查询，令牌不得出现在 URL、归档、布局、浏览器存储或截图。
+- [config 模板](../preview/EUV-Frontend-Kit.html#config) 仅演示内存交互。生产接线与事件契约以 [执行器手册](DATA_CONNECT.md) 为准。验收运行 qa/config.py、qa/config-views.py、qa/actuators.py、qa/kit.py。
 
 ## 9.4　配置编辑与复核
 

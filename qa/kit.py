@@ -34,6 +34,9 @@ with sync_playwright() as pw:
    assert '90 ° → 93 °' in one.inner_text('output')
    one.click('[data-back]');assert one.input_value('[aria-label="S1 极角"]')=='93'
    one.click('[data-review]');one.click('[data-save]');assert '已更新 1 项' in one.inner_text('output')
+   one.fill('[aria-label="MP 种子能量"]','66');one.click('[data-review]')
+   assert '实时下发' in one.inner_text('output')
+   one.click('[data-save]');one.wait_for_function("document.querySelector('output').textContent.includes('模拟回读一致')")
   if key=='regression':
    assert 'Δu 14 px' in one.inner_text('output')
    assert '逐帧跟随 A' in one.inner_text('[data-policy]')

@@ -25,7 +25,8 @@
       "max": 3,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "amp.ppCeiling",
@@ -39,7 +40,8 @@
       "max": 40,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "amp.preRef",
@@ -53,7 +55,8 @@
       "max": 35,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "amp.powerRef",
@@ -67,7 +70,8 @@
       "max": 1000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "amp.ppSeedRef",
@@ -81,7 +85,8 @@
       "max": 6,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "amp.ppRef",
@@ -95,7 +100,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "amp.efficiency",
@@ -109,7 +115,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.focal",
@@ -123,7 +130,8 @@
       "max": 2000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.radius",
@@ -137,7 +145,8 @@
       "max": 30,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.length",
@@ -151,7 +160,8 @@
       "max": 200,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.ppWave",
@@ -165,7 +175,8 @@
       "max": 15,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.ppFocus",
@@ -179,7 +190,8 @@
       "max": 2,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.rpWave",
@@ -193,7 +205,8 @@
       "max": 15,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.rpFocus",
@@ -207,7 +220,8 @@
       "max": 2,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.mpWave",
@@ -221,7 +235,8 @@
       "max": 15,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ffa.mpFocus",
@@ -235,7 +250,8 @@
       "max": 2,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "drop.speed",
@@ -249,7 +265,8 @@
       "max": 200,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "drop.height",
@@ -263,7 +280,8 @@
       "max": 1000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "drop.density",
@@ -277,7 +295,8 @@
       "max": 9000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "drop.tension",
@@ -291,7 +310,8 @@
       "max": 1.5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.exponent",
@@ -305,7 +325,8 @@
       "max": 1.5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.waist",
@@ -319,7 +340,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.energy",
@@ -333,7 +355,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.diameter",
@@ -347,7 +370,8 @@
       "max": 45,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.push",
@@ -361,7 +385,8 @@
       "max": 120,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.expand",
@@ -375,7 +400,8 @@
       "max": 150,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "impact.fragment",
@@ -389,7 +415,8 @@
       "max": 1000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "rp.fluence",
@@ -403,7 +430,8 @@
       "max": 10000000000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "rp.formation",
@@ -417,7 +445,8 @@
       "max": 800,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "rp.lateral",
@@ -431,7 +460,8 @@
       "max": 1200,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "rp.axial",
@@ -445,7 +475,8 @@
       "max": 2400,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ce.ceScale",
@@ -459,7 +490,8 @@
       "max": 0.3,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ce.thicknessUM",
@@ -473,7 +505,8 @@
       "max": 5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ce.intensity",
@@ -487,7 +520,8 @@
       "max": 100000000000000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ce.logWidth",
@@ -501,7 +535,8 @@
       "max": 5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "ce.sigma",
@@ -515,7 +550,8 @@
       "max": 100,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.tauLaser",
@@ -529,7 +565,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.radShare",
@@ -543,7 +580,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.thinShare",
@@ -557,7 +595,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.tempPeak",
@@ -571,7 +610,8 @@
       "max": 120,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.tempWidth",
@@ -585,7 +625,8 @@
       "max": 60,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.expansion",
@@ -599,7 +640,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.lateral",
@@ -613,7 +655,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.coreArea",
@@ -627,7 +670,8 @@
       "max": 25,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "radiation.tempScale",
@@ -641,7 +685,8 @@
       "max": 5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "thermal.width",
@@ -655,7 +700,8 @@
       "max": 80,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "thermal.charge",
@@ -669,7 +715,8 @@
       "max": 50,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "thermal.temperature",
@@ -683,7 +730,8 @@
       "max": 100,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "thermal.floor",
@@ -697,7 +745,8 @@
       "max": 30,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "thermal.excitation",
@@ -711,7 +760,8 @@
       "max": 100,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "thermal.depth",
@@ -725,7 +775,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.front",
@@ -739,7 +790,8 @@
       "max": 1.5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.mix",
@@ -753,7 +805,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.compression",
@@ -767,7 +820,8 @@
       "max": 5,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.scale",
@@ -781,7 +835,8 @@
       "max": 2,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.corona",
@@ -795,7 +850,8 @@
       "max": 3,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.back",
@@ -809,7 +865,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.density",
@@ -823,7 +880,8 @@
       "max": 15,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.frontAbs",
@@ -837,7 +895,8 @@
       "max": 2,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "plume.backAbs",
@@ -851,7 +910,8 @@
       "max": 30,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "angular.theta",
@@ -865,7 +925,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "angular.phi1",
@@ -879,7 +940,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "angular.phi2",
@@ -893,7 +955,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "angular.phi3",
@@ -907,7 +970,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "collector.omega",
@@ -921,7 +985,8 @@
       "max": 6.283185307179586,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "collector.area",
@@ -935,7 +1000,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "collector.density",
@@ -949,7 +1015,8 @@
       "max": 9000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "collector.mobilize",
@@ -963,7 +1030,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "collector.absorption",
@@ -977,7 +1045,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "intermediate.magnification",
@@ -991,7 +1060,8 @@
       "max": 100,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "intermediate.sigma",
@@ -1005,7 +1075,8 @@
       "max": 4,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scanner.illum",
@@ -1019,7 +1090,8 @@
       "max": 16,
       "integer": true,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scanner.projection",
@@ -1033,7 +1105,8 @@
       "max": 16,
       "integer": true,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scanner.efficiency",
@@ -1047,7 +1120,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scanner.field",
@@ -1061,7 +1135,8 @@
       "max": 60,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scanner.k1",
@@ -1075,7 +1150,8 @@
       "max": 1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scanner.fullNA",
@@ -1089,7 +1165,8 @@
       "max": 0.9,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scam.gate",
@@ -1103,7 +1180,8 @@
       "max": 50,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scam.wave",
@@ -1117,7 +1195,8 @@
       "max": 2,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scam.acceptance",
@@ -1131,7 +1210,8 @@
       "max": 0.1,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scam.blur",
@@ -1145,7 +1225,8 @@
       "max": 10,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "scam.span",
@@ -1159,7 +1240,8 @@
       "max": 3000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "pcam.span",
@@ -1173,7 +1255,8 @@
       "max": 3000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "pcam.blur",
@@ -1187,7 +1270,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S1.distance",
@@ -1201,7 +1285,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S1.theta",
@@ -1215,7 +1300,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S1.phi",
@@ -1229,7 +1315,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S1.roll",
@@ -1243,7 +1330,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S1.offsetU",
@@ -1257,7 +1345,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S1.offsetV",
@@ -1271,7 +1360,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S2.distance",
@@ -1285,7 +1375,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S2.theta",
@@ -1299,7 +1390,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S2.phi",
@@ -1313,7 +1405,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S2.roll",
@@ -1327,7 +1420,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S2.offsetU",
@@ -1341,7 +1435,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.S2.offsetV",
@@ -1355,7 +1450,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P1.distance",
@@ -1369,7 +1465,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P1.theta",
@@ -1383,7 +1480,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P1.phi",
@@ -1397,7 +1495,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P1.roll",
@@ -1411,7 +1510,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P1.offsetU",
@@ -1425,7 +1525,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P1.offsetV",
@@ -1439,7 +1540,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P2.distance",
@@ -1453,7 +1555,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P2.theta",
@@ -1467,7 +1570,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P2.phi",
@@ -1481,7 +1585,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P2.roll",
@@ -1495,7 +1600,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P2.offsetU",
@@ -1509,7 +1615,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.P2.offsetV",
@@ -1523,7 +1630,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.distance",
@@ -1537,7 +1645,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.theta",
@@ -1551,7 +1660,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.phi",
@@ -1565,7 +1675,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.roll",
@@ -1579,7 +1690,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.offsetU",
@@ -1593,7 +1705,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.offsetV",
@@ -1607,7 +1720,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.diameter",
@@ -1621,7 +1735,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E1.field",
@@ -1635,7 +1750,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.distance",
@@ -1649,7 +1765,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.theta",
@@ -1663,7 +1780,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.phi",
@@ -1677,7 +1795,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.roll",
@@ -1691,7 +1810,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.offsetU",
@@ -1705,7 +1825,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.offsetV",
@@ -1719,7 +1840,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.diameter",
@@ -1733,7 +1855,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E2.field",
@@ -1747,7 +1870,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.distance",
@@ -1761,7 +1885,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.theta",
@@ -1775,7 +1900,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.phi",
@@ -1789,7 +1915,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.roll",
@@ -1803,7 +1930,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.offsetU",
@@ -1817,7 +1945,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.offsetV",
@@ -1831,7 +1960,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.diameter",
@@ -1845,7 +1975,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E3.field",
@@ -1859,7 +1990,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.distance",
@@ -1873,7 +2005,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.theta",
@@ -1887,7 +2020,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.phi",
@@ -1901,7 +2035,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.roll",
@@ -1915,7 +2050,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.offsetU",
@@ -1929,7 +2065,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.offsetV",
@@ -1943,7 +2080,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.diameter",
@@ -1957,7 +2095,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "schupp.E4.field",
@@ -1971,7 +2110,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.distance",
@@ -1985,7 +2125,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.theta",
@@ -1999,7 +2140,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.phi",
@@ -2013,7 +2155,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.roll",
@@ -2027,7 +2170,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.offsetU",
@@ -2041,7 +2185,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.offsetV",
@@ -2055,7 +2200,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.diameter",
@@ -2069,7 +2215,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E1.field",
@@ -2083,7 +2230,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.distance",
@@ -2097,7 +2245,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.theta",
@@ -2111,7 +2260,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.phi",
@@ -2125,7 +2275,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.roll",
@@ -2139,7 +2290,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.offsetU",
@@ -2153,7 +2305,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.offsetV",
@@ -2167,7 +2320,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.diameter",
@@ -2181,7 +2335,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E2.field",
@@ -2195,7 +2350,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.distance",
@@ -2209,7 +2365,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.theta",
@@ -2223,7 +2380,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.phi",
@@ -2237,7 +2395,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.roll",
@@ -2251,7 +2410,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.offsetU",
@@ -2265,7 +2425,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.offsetV",
@@ -2279,7 +2440,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.diameter",
@@ -2293,7 +2455,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E3.field",
@@ -2307,7 +2470,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.distance",
@@ -2321,7 +2485,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.theta",
@@ -2335,7 +2500,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.phi",
@@ -2349,7 +2515,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.roll",
@@ -2363,7 +2530,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.offsetU",
@@ -2377,7 +2545,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.offsetV",
@@ -2391,7 +2560,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.diameter",
@@ -2405,7 +2575,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "cymer.E4.field",
@@ -2419,7 +2590,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.distance",
@@ -2433,7 +2605,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.theta",
@@ -2447,7 +2620,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.phi",
@@ -2461,7 +2635,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.roll",
@@ -2475,7 +2650,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.offsetU",
@@ -2489,7 +2665,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.offsetV",
@@ -2503,7 +2680,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.diameter",
@@ -2517,7 +2695,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E1.field",
@@ -2531,7 +2710,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.distance",
@@ -2545,7 +2725,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.theta",
@@ -2559,7 +2740,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.phi",
@@ -2573,7 +2755,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.roll",
@@ -2587,7 +2770,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.offsetU",
@@ -2601,7 +2785,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.offsetV",
@@ -2615,7 +2800,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.diameter",
@@ -2629,7 +2815,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E2.field",
@@ -2643,7 +2830,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.distance",
@@ -2657,7 +2845,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.theta",
@@ -2671,7 +2860,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.phi",
@@ -2685,7 +2875,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.roll",
@@ -2699,7 +2890,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.offsetU",
@@ -2713,7 +2905,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.offsetV",
@@ -2727,7 +2920,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.diameter",
@@ -2741,7 +2935,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E3.field",
@@ -2755,7 +2950,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.distance",
@@ -2769,7 +2965,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.theta",
@@ -2783,7 +2980,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.phi",
@@ -2797,7 +2995,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.roll",
@@ -2811,7 +3010,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.offsetU",
@@ -2825,7 +3025,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.offsetV",
@@ -2839,7 +3040,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.diameter",
@@ -2853,7 +3055,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E4.field",
@@ -2867,7 +3070,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.distance",
@@ -2881,7 +3085,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.theta",
@@ -2895,7 +3100,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.phi",
@@ -2909,7 +3115,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.roll",
@@ -2923,7 +3130,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.offsetU",
@@ -2937,7 +3145,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.offsetV",
@@ -2951,7 +3160,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.diameter",
@@ -2965,7 +3175,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E5.field",
@@ -2979,7 +3190,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.distance",
@@ -2993,7 +3205,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.theta",
@@ -3007,7 +3220,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.phi",
@@ -3021,7 +3235,8 @@
       "max": 360,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.roll",
@@ -3035,7 +3250,8 @@
       "max": 180,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.offsetU",
@@ -3049,7 +3265,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.offsetV",
@@ -3063,7 +3280,8 @@
       "max": 500,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.diameter",
@@ -3077,7 +3295,8 @@
       "max": 12,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "asml.E6.field",
@@ -3091,7 +3310,8 @@
       "max": 900,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "camera.laser",
@@ -3105,7 +3325,8 @@
       "max": 4000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "camera.shadow",
@@ -3119,7 +3340,8 @@
       "max": 4000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "camera.source",
@@ -3133,7 +3355,8 @@
       "max": 4000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "camera.focus",
@@ -3147,7 +3370,8 @@
       "max": 50,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "gate.S.ref",
@@ -3169,7 +3393,8 @@
         "主峰",
         "EUV 峰"
       ],
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "gate.S.offset",
@@ -3183,7 +3408,8 @@
       "max": 1000000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "gate.P.ref",
@@ -3205,7 +3431,8 @@
         "主峰",
         "EUV 峰"
       ],
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "gate.P.offset",
@@ -3219,7 +3446,8 @@
       "max": 1000000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "gate.E.ref",
@@ -3241,7 +3469,8 @@
         "主峰",
         "EUV 峰"
       ],
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "gate.E.offset",
@@ -3255,7 +3484,8 @@
       "max": 1000000,
       "integer": false,
       "kind": "static",
-      "remoteWritable": true
+      "remoteWritable": true,
+      "writeChannel": "config"
     },
     {
       "id": "inputs.seed",
@@ -3269,7 +3499,8 @@
       "max": 160,
       "value": 80,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppSeed",
@@ -3283,7 +3514,8 @@
       "max": 6,
       "value": 2,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.freq",
@@ -3297,7 +3529,8 @@
       "max": 50,
       "value": 50,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.width",
@@ -3311,7 +3544,8 @@
       "max": 40,
       "value": 15,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.pre",
@@ -3325,7 +3559,8 @@
       "max": 35,
       "value": 25,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.gain",
@@ -3339,7 +3574,8 @@
       "max": 1000,
       "value": 720,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.g1",
@@ -3353,7 +3589,8 @@
       "max": 120,
       "value": 100,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.g2",
@@ -3367,7 +3604,8 @@
       "max": 120,
       "value": 100,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.g3",
@@ -3381,7 +3619,8 @@
       "max": 120,
       "value": 100,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.g4",
@@ -3395,7 +3634,8 @@
       "max": 120,
       "value": 100,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.tip",
@@ -3409,7 +3649,8 @@
       "max": 180,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.expand",
@@ -3423,7 +3664,8 @@
       "max": 4,
       "value": 2.5,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.aperture",
@@ -3437,7 +3679,8 @@
       "max": 32,
       "value": 32,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.transport",
@@ -3451,7 +3694,8 @@
       "max": 100,
       "value": 88,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.x",
@@ -3465,7 +3709,8 @@
       "max": 500,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.y",
@@ -3479,7 +3724,8 @@
       "max": 500,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.z",
@@ -3493,7 +3739,8 @@
       "max": 25,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.m2",
@@ -3507,7 +3754,8 @@
       "max": 2.4,
       "value": 1.4,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.tin",
@@ -3521,7 +3769,8 @@
       "max": 35,
       "value": 25,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppX",
@@ -3535,7 +3784,8 @@
       "max": 120,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppY",
@@ -3549,7 +3799,8 @@
       "max": 120,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.trigger",
@@ -3563,7 +3814,8 @@
       "max": 800,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.delay",
@@ -3577,7 +3829,8 @@
       "max": 3,
       "value": 2,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.err",
@@ -3591,7 +3844,8 @@
       "max": 160,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppRadius",
@@ -3605,7 +3859,8 @@
       "max": 140,
       "value": 80,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rp",
@@ -3623,7 +3878,8 @@
         "关闭",
         "开启"
       ],
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpMJ",
@@ -3637,7 +3893,8 @@
       "max": 20,
       "value": 4,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpLead",
@@ -3651,7 +3908,8 @@
       "max": 800,
       "value": 160,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpX",
@@ -3665,7 +3923,8 @@
       "max": 180,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpY",
@@ -3679,7 +3938,8 @@
       "max": 180,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpWaist",
@@ -3693,7 +3953,8 @@
       "max": 160,
       "value": 80,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppZ",
@@ -3707,7 +3968,8 @@
       "max": 120,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpZ",
@@ -3721,7 +3983,8 @@
       "max": 200,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppM2",
@@ -3735,7 +3998,8 @@
       "max": 2.4,
       "value": 1.4,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpM2",
@@ -3749,7 +4013,8 @@
       "max": 2.4,
       "value": 1.4,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppHX",
@@ -3763,7 +4028,8 @@
       "max": 3,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.ppHY",
@@ -3777,7 +4043,8 @@
       "max": 3,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpHX",
@@ -3791,7 +4058,8 @@
       "max": 3,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rpHY",
@@ -3805,7 +4073,8 @@
       "max": 3,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.mpHX",
@@ -3819,7 +4088,8 @@
       "max": 3,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.mpHY",
@@ -3833,7 +4103,8 @@
       "max": 3,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.resolved",
@@ -3851,7 +4122,8 @@
         "快速模型",
         "分时模型"
       ],
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.tail",
@@ -3865,7 +4137,8 @@
       "max": 85,
       "value": 65,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.gradient",
@@ -3879,7 +4152,8 @@
       "max": 180,
       "value": 55,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.opacity",
@@ -3893,7 +4167,8 @@
       "max": 4,
       "value": 0.5,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.relax",
@@ -3907,7 +4182,8 @@
       "max": 8,
       "value": 2,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.contrast",
@@ -3921,7 +4197,8 @@
       "max": 100,
       "value": 70,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.hours",
@@ -3935,7 +4212,8 @@
       "max": 120,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.capture",
@@ -3949,7 +4227,8 @@
       "max": 200,
       "value": 45,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.clean",
@@ -3963,7 +4242,8 @@
       "max": 0.6,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.film",
@@ -3977,7 +4257,8 @@
       "max": 20,
       "value": 0,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.bias",
@@ -3991,7 +4272,8 @@
       "max": 95,
       "value": 45,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.rc",
@@ -4005,7 +4287,8 @@
       "max": 70,
       "value": 60,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.gas",
@@ -4019,7 +4302,8 @@
       "max": 0.5,
       "value": 0.12,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.spf",
@@ -4033,7 +4317,8 @@
       "max": 100,
       "value": 85,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.stop",
@@ -4047,7 +4332,8 @@
       "max": 6,
       "value": 4,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.r",
@@ -4061,7 +4347,8 @@
       "max": 72,
       "value": 68,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.mask",
@@ -4075,7 +4362,8 @@
       "max": 72,
       "value": 65,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.pel",
@@ -4089,7 +4377,8 @@
       "max": 100,
       "value": 90,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.speed",
@@ -4103,7 +4392,8 @@
       "max": 800,
       "value": 300,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.na",
@@ -4117,7 +4407,8 @@
       "max": 0.33,
       "value": 0.33,
       "integer": false,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.link",
@@ -4136,7 +4427,8 @@
         "双色共指向",
         "CO₂ 同束双峰"
       ],
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "inputs.sync",
@@ -4154,7 +4446,8 @@
         "固定高度",
         "按速度跟随"
       ],
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": "actuators"
     },
     {
       "id": "output.ppDx",
@@ -4165,7 +4458,8 @@
       "label": "PP 偏心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppDy",
@@ -4176,7 +4470,8 @@
       "label": "PP 偏心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppDelta",
@@ -4187,7 +4482,8 @@
       "label": "预光偏心距",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ux",
@@ -4198,7 +4494,8 @@
       "label": "反冲速度 X",
       "unit": "m/s",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.uy",
@@ -4209,7 +4506,8 @@
       "label": "反冲速度 Y",
       "unit": "m/s",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.uz",
@@ -4220,7 +4518,8 @@
       "label": "反冲速度 Z",
       "unit": "m/s",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.expansion",
@@ -4231,7 +4530,8 @@
       "label": "初始径向速度",
       "unit": "m/s",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.capTime",
@@ -4242,7 +4542,8 @@
       "label": "毛细时间",
       "unit": "µs",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.breakupTime",
@@ -4253,7 +4554,8 @@
       "label": "破碎特征时间",
       "unit": "µs",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.weber",
@@ -4264,7 +4566,8 @@
       "label": "韦伯数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.peakTime",
@@ -4275,7 +4578,8 @@
       "label": "最大展开时刻",
       "unit": "µs",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.radius",
@@ -4286,7 +4590,8 @@
       "label": "锡靶半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.radialSpeed",
@@ -4297,7 +4602,8 @@
       "label": "径向速度",
       "unit": "m/s",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.flat",
@@ -4308,7 +4614,8 @@
       "label": "展平系数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.sheet",
@@ -4319,7 +4626,8 @@
       "label": "薄片质量分数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rim",
@@ -4330,7 +4638,8 @@
       "label": "轮缘质量分数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ligaments",
@@ -4341,7 +4650,8 @@
       "label": "液丝质量分数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.fragments",
@@ -4352,7 +4662,8 @@
       "label": "碎片质量分数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.thickness",
@@ -4363,7 +4674,8 @@
       "label": "锡靶厚度",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rimDiameter",
@@ -4374,7 +4686,8 @@
       "label": "轮缘直径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.dropNg",
@@ -4385,7 +4698,8 @@
       "label": "单滴质量",
       "unit": "ng",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.minor",
@@ -4396,7 +4710,8 @@
       "label": "投影短半轴",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.tiltDeg",
@@ -4407,7 +4722,8 @@
       "label": "锡靶倾角",
       "unit": "°",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.azimuth",
@@ -4418,7 +4734,8 @@
       "label": "方位角",
       "unit": "rad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.tx",
@@ -4429,7 +4746,8 @@
       "label": "靶心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ty",
@@ -4440,7 +4758,8 @@
       "label": "靶心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.advance",
@@ -4451,7 +4770,8 @@
       "label": "推靶位移",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppOverlap",
@@ -4462,7 +4782,8 @@
       "label": "PP 几何重叠",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppCaptured",
@@ -4473,7 +4794,8 @@
       "label": "PP 截获能量",
       "unit": "mJ",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppCx",
@@ -4484,7 +4806,8 @@
       "label": "PP 落点 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppCy",
@@ -4495,7 +4818,8 @@
       "label": "PP 落点 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppInside",
@@ -4506,7 +4830,8 @@
       "label": "PP 光轴命中",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppSurface",
@@ -4517,7 +4842,8 @@
       "label": "PP 表面交点",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pushX",
@@ -4528,7 +4854,8 @@
       "label": "推靶位移 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pushY",
@@ -4539,7 +4866,8 @@
       "label": "推靶位移 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpDx",
@@ -4550,7 +4878,8 @@
       "label": "MP 偏心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpDy",
@@ -4561,7 +4890,8 @@
       "label": "MP 偏心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpU",
@@ -4572,7 +4902,8 @@
       "label": "MP 靶面坐标 u",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpV",
@@ -4583,7 +4914,8 @@
       "label": "MP 靶面坐标 v",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpDepth",
@@ -4594,7 +4926,8 @@
       "label": "MP 轴向交点",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpDistance",
@@ -4605,7 +4938,8 @@
       "label": "MP 靶面偏心",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpInside",
@@ -4616,7 +4950,8 @@
       "label": "MP 光轴命中",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpValid",
@@ -4627,7 +4962,8 @@
       "label": "有效稀化时序",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpTime",
@@ -4638,7 +4974,8 @@
       "label": "稀化时刻",
       "unit": "µs",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpBx",
@@ -4649,7 +4986,8 @@
       "label": "RP 光轴 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpBy",
@@ -4660,7 +4998,8 @@
       "label": "RP 光轴 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpTx",
@@ -4671,7 +5010,8 @@
       "label": "RP 靶心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpTy",
@@ -4682,7 +5022,8 @@
       "label": "RP 靶心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpRadius",
@@ -4693,7 +5034,8 @@
       "label": "RP 靶半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpMinor",
@@ -4704,7 +5046,8 @@
       "label": "RP 投影短半轴",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpDx",
@@ -4715,7 +5058,8 @@
       "label": "RP 偏心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpDy",
@@ -4726,7 +5070,8 @@
       "label": "RP 偏心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpDepth",
@@ -4737,7 +5082,8 @@
       "label": "RP 轴向交点",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpInside",
@@ -4748,7 +5094,8 @@
       "label": "RP 光轴命中",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpOverlap",
@@ -4759,7 +5106,8 @@
       "label": "RP 几何重叠",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpCaptured",
@@ -4770,7 +5118,8 @@
       "label": "RP 截获能量",
       "unit": "mJ",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpCx",
@@ -4781,7 +5130,8 @@
       "label": "RP 落点 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpCy",
@@ -4792,7 +5142,8 @@
       "label": "RP 落点 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpDrive",
@@ -4803,7 +5154,8 @@
       "label": "稀化驱动系数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.depletion",
@@ -4814,7 +5166,8 @@
       "label": "局部耗尽率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.patchSigma",
@@ -4825,7 +5178,8 @@
       "label": "耗尽区 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudMass",
@@ -4836,7 +5190,8 @@
       "label": "云团质量分数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.residual",
@@ -4847,7 +5202,8 @@
       "label": "残留质量分数",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudX",
@@ -4858,7 +5214,8 @@
       "label": "云团中心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudY",
@@ -4869,7 +5226,8 @@
       "label": "云团中心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudZ",
@@ -4880,7 +5238,8 @@
       "label": "云团中心 Z",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudSigma",
@@ -4891,7 +5250,8 @@
       "label": "云团 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudDepth",
@@ -4902,7 +5262,8 @@
       "label": "云团轴向厚度",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudDensity",
@@ -4913,7 +5274,8 @@
       "label": "云团密度",
       "unit": "kg/m³",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.columnUM",
@@ -4924,7 +5286,8 @@
       "label": "等效柱厚",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.coreThickness",
@@ -4935,7 +5298,8 @@
       "label": "核心厚度",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.patchDepth",
@@ -4946,7 +5310,8 @@
       "label": "耗尽深度",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.patchU",
@@ -4957,7 +5322,8 @@
       "label": "耗尽区中心 u",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.patchV",
@@ -4968,7 +5334,8 @@
       "label": "耗尽区中心 v",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.patchA",
@@ -4979,7 +5346,8 @@
       "label": "耗尽区半轴 a",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.patchB",
@@ -4990,7 +5358,8 @@
       "label": "耗尽区半轴 b",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.coldCoupling",
@@ -5001,7 +5370,8 @@
       "label": "残靶耦合",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudCoupling",
@@ -5012,7 +5382,8 @@
       "label": "稀化云耦合",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.intercept",
@@ -5023,7 +5394,8 @@
       "label": "截获比例",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.opacitySigma",
@@ -5034,7 +5406,8 @@
       "label": "光学厚度分布 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cloudPeak",
@@ -5045,7 +5418,8 @@
       "label": "云团峰值",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.coupling",
@@ -5056,7 +5430,8 @@
       "label": "光靶耦合",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.emitSigma",
@@ -5067,7 +5442,8 @@
       "label": "发射区 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.sx",
@@ -5078,7 +5454,8 @@
       "label": "发射中心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.sy",
@@ -5089,7 +5466,8 @@
       "label": "发射中心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.fluence",
@@ -5100,7 +5478,8 @@
       "label": "局部能量面密度",
       "unit": "J/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.critical",
@@ -5111,7 +5490,8 @@
       "label": "临界电子密度",
       "unit": "m⁻³",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.flowLength",
@@ -5122,7 +5502,8 @@
       "label": "有效流动长度",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.meanTe",
@@ -5133,7 +5514,8 @@
       "label": "平均电子温度",
       "unit": "eV",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.peakTe",
@@ -5144,7 +5526,8 @@
       "label": "峰值电子温度",
       "unit": "eV",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.meanCharge",
@@ -5155,7 +5538,8 @@
       "label": "平均电荷态",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.peakNe",
@@ -5166,7 +5550,8 @@
       "label": "峰值电子密度",
       "unit": "m⁻³",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.peakTau",
@@ -5177,7 +5562,8 @@
       "label": "峰值光学厚度",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.availableJ",
@@ -5188,7 +5574,8 @@
       "label": "耦合能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.uncoupledJ",
@@ -5199,7 +5586,8 @@
       "label": "未耦合能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.unabsorbedJ",
@@ -5210,7 +5598,8 @@
       "label": "未吸收能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.absorbedJ",
@@ -5221,7 +5610,8 @@
       "label": "吸收能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.absorbedFraction",
@@ -5232,7 +5622,8 @@
       "label": "吸收率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.thermalJ",
@@ -5243,7 +5634,8 @@
       "label": "剩余热能",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.kineticJ",
@@ -5254,7 +5646,8 @@
       "label": "动能",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.radiatedJ",
@@ -5265,7 +5658,8 @@
       "label": "辐射能",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.reprocessedJ",
@@ -5276,7 +5670,8 @@
       "label": "再吸收能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.band4J",
@@ -5287,7 +5682,8 @@
       "label": "全空间带内能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.band2J",
@@ -5298,7 +5694,8 @@
       "label": "回向半球带内能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.bandShare",
@@ -5309,7 +5706,8 @@
       "label": "带内份额",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.backFraction",
@@ -5320,7 +5718,8 @@
       "label": "回向半球份额",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.angularAcceptance",
@@ -5331,7 +5730,8 @@
       "label": "角分布接收率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.timePeak",
@@ -5342,7 +5742,8 @@
       "label": "峰值相对时刻",
       "unit": "ns",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.timeMean",
@@ -5353,7 +5754,8 @@
       "label": "发射平均时刻",
       "unit": "ns",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.peakBandMW",
@@ -5364,7 +5766,8 @@
       "label": "带内峰值功率",
       "unit": "MW",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.plasmaSigma",
@@ -5375,7 +5778,8 @@
       "label": "等离子体 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ceTime",
@@ -5386,7 +5790,8 @@
       "label": "分时模型 CE",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.port1",
@@ -5397,7 +5802,8 @@
       "label": "虚拟角采样 1",
       "unit": "mJ/sr",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.port2",
@@ -5408,7 +5814,8 @@
       "label": "虚拟角采样 2",
       "unit": "mJ/sr",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.port3",
@@ -5419,7 +5826,8 @@
       "label": "虚拟角采样 3",
       "unit": "mJ/sr",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppS",
@@ -5430,7 +5838,8 @@
       "label": "PP 距束腰",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppZR",
@@ -5441,7 +5850,8 @@
       "label": "PP 瑞利距离",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppSpot",
@@ -5452,7 +5862,8 @@
       "label": "PP 光斑半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppSlopeX",
@@ -5463,7 +5874,8 @@
       "label": "PP 斜率 X",
       "unit": "mrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppSlopeY",
@@ -5474,7 +5886,8 @@
       "label": "PP 斜率 Y",
       "unit": "mrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppWalkX",
@@ -5485,7 +5898,8 @@
       "label": "PP 光轴平移 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppWalkY",
@@ -5496,7 +5910,8 @@
       "label": "PP 光轴平移 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppCurvature",
@@ -5507,7 +5922,8 @@
       "label": "PP 波前曲率",
       "unit": "mm⁻¹",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppFluence",
@@ -5518,7 +5934,8 @@
       "label": "PP 能量面密度",
       "unit": "J/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpS",
@@ -5529,7 +5946,8 @@
       "label": "RP 距束腰",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpZR",
@@ -5540,7 +5958,8 @@
       "label": "RP 瑞利距离",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpSpot",
@@ -5551,7 +5970,8 @@
       "label": "RP 光斑半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpSlopeX",
@@ -5562,7 +5982,8 @@
       "label": "RP 斜率 X",
       "unit": "mrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpSlopeY",
@@ -5573,7 +5994,8 @@
       "label": "RP 斜率 Y",
       "unit": "mrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpWalkX",
@@ -5584,7 +6006,8 @@
       "label": "RP 光轴平移 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpWalkY",
@@ -5595,7 +6018,8 @@
       "label": "RP 光轴平移 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpCurvature",
@@ -5606,7 +6030,8 @@
       "label": "RP 波前曲率",
       "unit": "mm⁻¹",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpFluence",
@@ -5617,7 +6042,8 @@
       "label": "RP 能量面密度",
       "unit": "J/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpS",
@@ -5628,7 +6054,8 @@
       "label": "MP 距束腰",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpZR",
@@ -5639,7 +6066,8 @@
       "label": "MP 瑞利距离",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpSpot",
@@ -5650,7 +6078,8 @@
       "label": "MP 光斑半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpSlopeX",
@@ -5661,7 +6090,8 @@
       "label": "MP 斜率 X",
       "unit": "mrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpSlopeY",
@@ -5672,7 +6102,8 @@
       "label": "MP 斜率 Y",
       "unit": "mrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpWalkX",
@@ -5683,7 +6114,8 @@
       "label": "MP 光轴平移 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpWalkY",
@@ -5694,7 +6126,8 @@
       "label": "MP 光轴平移 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpCurvature",
@@ -5705,7 +6138,8 @@
       "label": "MP 波前曲率",
       "unit": "mm⁻¹",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mpFluence",
@@ -5716,7 +6150,8 @@
       "label": "MP 能量面密度",
       "unit": "J/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ceQuick",
@@ -5727,7 +6162,8 @@
       "label": "快速模型 CE",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.acceptance",
@@ -5738,7 +6174,8 @@
       "label": "集光角份额",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mobilized",
@@ -5749,7 +6186,8 @@
       "label": "可迁移比例",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.tinFeed",
@@ -5760,7 +6198,8 @@
       "label": "锡供给速率",
       "unit": "g/h",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.toMirror",
@@ -5771,7 +6210,8 @@
       "label": "到镜质量流率",
       "unit": "mg/h",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.deposition",
@@ -5782,7 +6222,8 @@
       "label": "沉积速率",
       "unit": "nm/h",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.retention",
@@ -5793,7 +6234,8 @@
       "label": "反射保持率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.filmNm",
@@ -5804,7 +6246,8 @@
       "label": "平均膜厚",
       "unit": "nm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.minNm",
@@ -5815,7 +6258,8 @@
       "label": "最小膜厚",
       "unit": "nm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.maxNm",
@@ -5826,7 +6270,8 @@
       "label": "最大膜厚",
       "unit": "nm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rcEffective",
@@ -5837,7 +6282,8 @@
       "label": "有效反射率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.incident",
@@ -5848,7 +6294,8 @@
       "label": "集光镜入射功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cleanIF",
@@ -5859,7 +6306,8 @@
       "label": "洁净 IF 功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cleanDose",
@@ -5870,7 +6318,8 @@
       "label": "洁净曝光剂量",
       "unit": "mJ/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ifLost",
@@ -5881,7 +6330,8 @@
       "label": "膜层引起的 IF 损失",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.doseLost",
@@ -5892,7 +6342,8 @@
       "label": "剂量损失",
       "unit": "mJ/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ifWidth",
@@ -5903,7 +6354,8 @@
       "label": "IF 半高全宽",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.scanStep",
@@ -5914,7 +6366,8 @@
       "label": "每发扫描步距",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.waferEfficiency",
@@ -5925,7 +6378,8 @@
       "label": "到晶圆效率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.preW",
@@ -5936,7 +6390,8 @@
       "label": "预放大功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pa1",
@@ -5947,7 +6402,8 @@
       "label": "一级输出功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pa2",
@@ -5958,7 +6414,8 @@
       "label": "二级输出功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pa3",
@@ -5969,7 +6426,8 @@
       "label": "三级输出功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppAmp",
@@ -5980,7 +6438,8 @@
       "label": "PP 放大后能量",
       "unit": "mJ",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ppMJ",
@@ -5991,7 +6450,8 @@
       "label": "PP 到靶能量",
       "unit": "mJ",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.axis",
@@ -6002,7 +6462,8 @@
       "label": "共路偏转角",
       "unit": "µrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.walk",
@@ -6013,7 +6474,8 @@
       "label": "共路偏移",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pupil",
@@ -6024,7 +6486,8 @@
       "label": "净孔通过率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.transmission",
@@ -6035,7 +6498,8 @@
       "label": "光路传输效率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.beamRadius",
@@ -6046,7 +6510,8 @@
       "label": "光束半径",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.defocus",
@@ -6057,7 +6522,8 @@
       "label": "离焦量",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.captured",
@@ -6068,7 +6534,8 @@
       "label": "截获能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.missed",
@@ -6079,7 +6546,8 @@
       "label": "未截获能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.hz",
@@ -6090,7 +6558,8 @@
       "label": "发次频率",
       "unit": "Hz",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.seedW",
@@ -6101,7 +6570,8 @@
       "label": "种子功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.preJ",
@@ -6112,7 +6582,8 @@
       "label": "预放大能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ampJ",
@@ -6123,7 +6594,8 @@
       "label": "功放脉冲能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ampW",
@@ -6134,7 +6606,8 @@
       "label": "功放平均功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.joules",
@@ -6145,7 +6618,8 @@
       "label": "MP 到靶能量",
       "unit": "J",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.drive",
@@ -6156,7 +6630,8 @@
       "label": "主光功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.peak",
@@ -6167,7 +6642,8 @@
       "label": "峰值功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.w0",
@@ -6178,7 +6654,8 @@
       "label": "主光束腰半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.zr",
@@ -6189,7 +6666,8 @@
       "label": "瑞利距离",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.waist",
@@ -6200,7 +6678,8 @@
       "label": "主光到靶半径",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.bx",
@@ -6211,7 +6690,8 @@
       "label": "光束中心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.by",
@@ -6222,7 +6702,8 @@
       "label": "光束中心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.intensity",
@@ -6233,7 +6714,8 @@
       "label": "峰值强度",
       "unit": "W/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.delta",
@@ -6244,7 +6726,8 @@
       "label": "主光偏心",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.overlap",
@@ -6255,7 +6738,8 @@
       "label": "光靶几何重叠",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.response",
@@ -6266,7 +6750,8 @@
       "label": "强度响应",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ce",
@@ -6277,7 +6762,8 @@
       "label": "带内 CE",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.plasma",
@@ -6288,7 +6774,8 @@
       "label": "等离子体带内功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.sourceSigma",
@@ -6299,7 +6786,8 @@
       "label": "源像 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.collect",
@@ -6310,7 +6798,8 @@
       "label": "集光功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.beforeIF",
@@ -6321,7 +6810,8 @@
       "label": "IF 孔前功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ix",
@@ -6332,7 +6822,8 @@
       "label": "IF 像心 X",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.iy",
@@ -6343,7 +6834,8 @@
       "label": "IF 像心 Y",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.sigma",
@@ -6354,7 +6846,8 @@
       "label": "IF 像斑 σ",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.through",
@@ -6365,7 +6858,8 @@
       "label": "IF 孔径透过率",
       "unit": "1",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.ifW",
@@ -6376,7 +6870,8 @@
       "label": "IF 带内功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.mj",
@@ -6387,7 +6882,8 @@
       "label": "IF 单发能量",
       "unit": "mJ",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.photons",
@@ -6398,7 +6894,8 @@
       "label": "光子通量",
       "unit": "s⁻¹",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.illum",
@@ -6409,7 +6906,8 @@
       "label": "掩模入射功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.reflected",
@@ -6420,7 +6918,8 @@
       "label": "掩模反射功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.wafer",
@@ -6431,7 +6930,8 @@
       "label": "晶圆功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.dose",
@@ -6442,7 +6942,8 @@
       "label": "曝光剂量",
       "unit": "mJ/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.cd",
@@ -6453,7 +6954,8 @@
       "label": "特征尺寸",
       "unit": "nm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pitch",
@@ -6464,7 +6966,8 @@
       "label": "锡滴间距",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.pupilY",
@@ -6475,7 +6978,8 @@
       "label": "入瞳横移 Y",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.deltaX",
@@ -6486,7 +6990,8 @@
       "label": "两脉冲间隔 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.deltaY",
@@ -6497,7 +7002,8 @@
       "label": "两脉冲间隔 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.deltaZ",
@@ -6508,7 +7014,8 @@
       "label": "两脉冲间隔 Z",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.transverse",
@@ -6519,7 +7026,8 @@
       "label": "PP 至 MP 横向间距",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.distance",
@@ -6530,7 +7038,8 @@
       "label": "PP 至 MP 空间距离",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.flightX",
@@ -6541,7 +7050,8 @@
       "label": "飞行位移 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.flightY",
@@ -6552,7 +7062,8 @@
       "label": "飞行位移 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.flightZ",
@@ -6563,7 +7074,8 @@
       "label": "飞行位移 Z",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "output.rpDelivered",
@@ -6574,7 +7086,8 @@
       "label": "RP 到靶能量",
       "unit": "mJ",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.ifW",
@@ -6585,7 +7098,8 @@
       "label": "源端 IF 功率",
       "unit": "W",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.ce",
@@ -6596,7 +7110,8 @@
       "label": "源端 CE",
       "unit": "",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.dose",
@@ -6607,7 +7122,8 @@
       "label": "源端剂量",
       "unit": "mJ/cm²",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.ppNs",
@@ -6618,7 +7134,8 @@
       "label": "源端采样时刻",
       "unit": "ns",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.seq",
@@ -6629,7 +7146,8 @@
       "label": "源端帧号",
       "unit": "",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.centerX",
@@ -6640,7 +7158,8 @@
       "label": "中心 X",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.centerY",
@@ -6651,7 +7170,8 @@
       "label": "中心 Y",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.centerZ",
@@ -6662,7 +7182,8 @@
       "label": "中心 Z",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.radius",
@@ -6673,7 +7194,8 @@
       "label": "靶半径 / 发射区 σ",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.depth",
@@ -6684,7 +7206,8 @@
       "label": "厚度 / 标长",
       "unit": "µm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.tilt",
@@ -6695,7 +7218,8 @@
       "label": "倾角",
       "unit": "°",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.readX",
@@ -6706,7 +7230,8 @@
       "label": "执行器 X 回读",
       "unit": "µrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.readY",
@@ -6717,7 +7242,8 @@
       "label": "执行器 Y 回读",
       "unit": "µrad",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     },
     {
       "id": "source.readZ",
@@ -6728,7 +7254,8 @@
       "label": "执行器 Z 回读",
       "unit": "mm",
       "readOnly": true,
-      "remoteWritable": false
+      "remoteWritable": false,
+      "writeChannel": null
     }
   ]
 }

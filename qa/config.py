@@ -42,12 +42,16 @@ try:
   for w,h in [(1152,720),(1280,720),(1440,900),(1920,1080),(1366,768)]:
    p.set_viewport_size({'width':w,'height':h})
    assert p.evaluate("""()=>['#configPanel','#cfgList','.cfgTop','.cfgTools','.cfgFoot','#cfgTree'].every(q=>{let e=document.querySelector(q);return e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().bottom<=innerHeight})"""),w
+  assert not p.locator('#cfgList [data-key^="inputs."]').count()
+  click('#cfgRuntime')
+  assert p.locator('#cfgList [data-key^="inputs."]').count()==63 and not p.locator('#cfgList [data-key^="amp."]').count()
+  click('#cfgStatic')
   p.fill('#cfgName','光路校准 A');click('#cfgStar');edit('schupp.S1.theta',86)
   shot('panel');pos=box('#cfgPreview')
   query('inputs.seed');edit('inputs.seed',999);click('#cfgPreview')
   assert p.is_visible('#cfgMessage.wrong') and sample()['model']==before['model']
   edit('inputs.seed',67);query('PCAM');click('#cfgSelected')
-  assert p.locator('#cfgList tbody tr').count()==2 and box('#cfgPreview')==pos
+  assert p.locator('#cfgList tbody tr[data-key]').count()==2 and p.locator('#cfgList .cfgGroup').count()==2 and box('#cfgPreview')==pos
   click('#cfgPreview');shot('review')
   assert '86' in p.inner_text('#cfgList') and sample()['calibration']['schupp.S1.theta']==90
   click('#cfgBack');assert p.input_value('[data-field="inputs.seed"]')=='67'
@@ -91,16 +95,57 @@ try:
   discard();wait("EUVConfig.state().calibration['schupp.S1.theta']===84")
   print('PASS JSON import, focus, remote save/refresh and pending edit conflict')
   click('[data-source=live]');wait("EUVConfig.state().frame?.seq>=0")
-  openpanel();query('inputs.seed');assert not p.locator('[data-field="inputs.seed"]').count()
+  openpanel();query('inputs.seed');assert p.locator('[data-field="inputs.seed"]').is_editable()
   query('source.ifW');assert '源端 · 只读' in p.inner_text('#cfgList')
   query('output.ifW');assert '计算值 · 只读' in p.inner_text('#cfgList')
   click('[data-scope=all]');frozen=download('#cfgExport');assert 'source.ifW' in frozen['values']
   state=download('#cfgLive')
   assert state['mode']=='live' and isinstance(state['utcNs'],str) and state['frame']['measurements']
   assert state['model']['inputs']==state['frame']['inputs']
-  discard();click('[data-source=sim]');click('[data-source=replay]')
+  discard()
+  openpanel()
+  assert p.get_attribute('#configPanel','data-domain')=='runtime'
+  first=p.inner_text('#cfgFrame')
+  edit('inputs.seed',53)
+  wait("x=>document.querySelector('#cfgFrame').textContent!==x",arg=first)
+  assert p.input_value('[data-field="inputs.seed"]')=='53'
+  shot('runtime')
+  click('#cfgStatic');edit('schupp.S1.theta',87)
+  click('#cfgRuntime');assert p.input_value('[data-field="inputs.seed"]')=='53'
+  click('#cfgPreview')
+  assert p.inner_text('#cfgSummary')=='静态配置 1　实时下发 1'
+  click('#cfgApply');p.wait_for_selector('#cfgDone:enabled')
+  assert '已确认 2 / 2' in p.inner_text('#cfgMessage'),p.inner_text('#cfgMessage')
+  assert sample()['model']['inputs']['seed']==53 and sample()['calibration']['schupp.S1.theta']==87
+  click('#cfgDone')
+  traffic=[]
+  p.on('request',lambda r:traffic.append((r.url,r.post_data_json)) if r.method=='POST' else None)
+  click('#sourceSetup');p.select_option('#adapter','gateway');click('#useSource')
+  wait("EUVConfig.state().run?.startsWith('gw-')")
+  openpanel();p.set_input_files('#cfgFile','examples/config-mixed.json')
+  wait("document.querySelector('#cfgName').value.includes('虚拟流')")
+  click('#cfgPreview')
+  assert '仅存档 1' in p.inner_text('#cfgSummary')
+  assert p.locator('[data-scope-group=live] tr[data-key]').count()==2
+  shot('dispatch')
+  click('#cfgApply');p.wait_for_selector('#cfgDone:enabled')
+  assert '已确认 3 / 3' in p.inner_text('#cfgMessage'),p.inner_text('#cfgMessage')
+  shot('receipt')
+  receipt=download('#cfgReceipt')
+  assert receipt['ok'] and receipt['items']['inputs.x']['value']==42
+  assert len(traffic)==1 and traffic[0][0].endswith('/v1/actuators/apply') and traffic[0][1]['values']=={'inputs.seed':56,'inputs.x':42},traffic
+  confirmed=sample()
+  assert confirmed['frame']['actuators']['requestId']==receipt['ticket']['requestId']
+  assert confirmed['frame']['inputs']['seed']==56 and confirmed['frame']['actuators']['x']==42
+  assert confirmed['frame']['outputs']['ifW']!=300 and confirmed['calibration']['schupp.S1.theta']==85
+  assert request('')['values']['schupp.S1.theta']==84
+  click('#cfgDone')
+  print('PASS live sampling, separate domains, mixed file, gateway dispatch, matched stream readback')
+  click('[data-source=sim]');click('[data-source=replay]')
   p.set_input_files('#runFile','fixtures/shots.json');wait("EUVConfig.state().mode==='replay'&&EUVConfig.state().frame")
-  f=sample()['frame'];openpanel();edit('schupp.S1.theta',82);submit()
+  f=sample()['frame'];openpanel();query('inputs.seed')
+  assert not p.locator('[data-field="inputs.seed"]').count()
+  query('schupp.S1.theta');edit('schupp.S1.theta',82);submit()
   assert sample()['frame']==f
   print('PASS read-only acquisition and replay, real-time state export')
   assert not errors,errors

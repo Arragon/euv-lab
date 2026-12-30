@@ -1,6 +1,12 @@
 # 本地 Agent 接管协议
 
-## 9.4　当前接管入口
+## 9.5　当前接管入口
+
+从 [控制后台](CONFIG.md) 和 [数据接入第 9 节](DATA_CONNECT.md) 开始。先启动内置虚拟流，载入 examples/config-mixed.json，检查静态 1、实时 2、仅存档 1，保存后核对回执。再用 qa/actuators.py 演练现场适配器的受理、独立采集、超时、错误回读、纠正和联锁拒绝。该脚本只启用临时模拟驱动。
+
+connect/actuators.mjs 负责预演、命令检查与回读匹配，connect/actuator-service.mjs 处理设备授权范围、去重和转交。新字段要同步 src/config.mjs、数据契约、实际消费者、模板和测试。旧配置可继续加载。旧采集帧缺少 requestId 仍可查看，不能用于确认命令。升级时保持执行器模块和令牌未设置，完成现场授权与联锁验收后再开放。版本检查按 AGENTS.md 执行。
+
+## 9.4　静态配置接管
 
 先查 [指南状态](GUIDE_STATUS.md)、[后台及接口](CONFIG.md)、[字段目录](config-fields.json) 和 [前端模板](../preview/EUV-Frontend-Kit.html#config)。从量测工作台右上角齿轮载入 examples/config-s1.json，取消选中两个偏移，只应用极角，验证 S1 与其余通道的差异。再按接口手册在隔离库中预览、导入、发布和恢复版本 0。
 

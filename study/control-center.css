@@ -22,7 +22,7 @@
 #configPanel .cfgTools label:focus-within{outline:2px solid var(--focus);outline-offset:1px}
 #configPanel #cfgQuery{border:0;background:transparent;width:100%;outline:0;padding:0 8px}
 #cfgSelected{width:82px}
-#cfgCaption,#cfgCount,#cfgNote,#cfgMessage,#configPanel small{color:var(--dim);font-size:12px}
+#cfgCount,#cfgNote,#cfgMessage,#configPanel small{color:var(--dim);font-size:12px}
 .cfgBody{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:0}
 #cfgTree{border-right:1px solid var(--line);background:var(--panel);padding:10px 8px 12px;overflow:auto;scrollbar-width:thin}
 .cfgMini{display:block;padding:6px 10px 10px;color:var(--ink)}
@@ -56,10 +56,18 @@
 #cfgMessage{flex:1;overflow:auto;max-height:52px;overflow-wrap:anywhere}
 #cfgMessage.wrong{color:var(--danger)}
 #cfgName{width:208px}
-#configPanel:not([data-mode=edit]) :is(.cfgTools button,#cfgCaption,#cfgPreview,#cfgExport),
+#configPanel:not([data-mode=edit]) :is(.cfgTools button,#cfgPreview,#cfgExport),
 #configPanel:not([data-mode=review]) :is(#cfgBack,#cfgApply),
 #configPanel[data-mode=library] :is(#cfgNameBox,#cfgStar,#cfgDiscard){display:none}
-#configPanel[data-mode=review] .cfgTools:after{content:"核对差异后，确认保存并刷新";color:var(--dim)}
+#configPanel [hidden]{display:none!important}
+#configPanel[data-mode=result] :is(#cfgNameBox,#cfgStar){display:none}
+#cfgSummary{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+#cfgList [data-state=ok]{color:#126449;font-weight:600}
+#cfgList [data-state=warning],#cfgList [data-route=blocked]{color:var(--danger)}
+#cfgList [data-state] small{font-weight:400}
+#cfgList td button.link{margin-left:6px;height:26px}
+#cfgToken{width:138px}
+#cfgNote{overflow:auto;overflow-wrap:anywhere}
 #configPanel[data-mode=review] .cfgNum{white-space:normal}
 @media(max-width:1110px){
  .cfgBody{grid-template-columns:210px minmax(0,1fr)}
@@ -75,3 +83,34 @@
  .benchHeader:has(#configOpen) nav>*{flex:none}
  .benchHeader:has(#configOpen) nav #scenarios{width:103px}
 }
+#cfgDomains{display:flex;gap:2px;background:#eef2f7;border:1px solid #dbe3ee;border-radius:6px;padding:2px;margin-right:6px}
+#cfgDomains button{display:flex;align-items:center;gap:6px;padding:0 12px;height:28px;color:var(--dim);background:transparent;border:1px solid transparent;white-space:nowrap}
+#cfgDomains button[aria-pressed=true]{background:#fff;border-color:#cedae9;box-shadow:0 1px 2px #2030400c;color:var(--accent)}
+#configPanel #cfgDomains button svg{fill:none}
+#configPanel:not([data-mode=edit]) #cfgDomains{display:none}
+#configPanel[data-mode=edit] .cfgTools label{width:clamp(226px,28%,340px)}
+#configPanel[data-domain=runtime] .cfgNav.chosen{background:#e4f3f1}
+#configPanel[data-domain=runtime] .cfgNav.chosen button,#cfgDomains #cfgRuntime[aria-pressed=true],#cfgFrame{color:#076d69}
+#cfgFrame{border-left:1px solid var(--line);padding-left:12px;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cfgList .cfgGroup td{height:34px;padding-block:3px;background:#edf4fd;color:#1d538c;border-bottom:1px solid #deebf9}
+#cfgList .cfgGroup svg{display:inline-block;vertical-align:middle;margin:-2px 8px 0 2px}
+#cfgList .cfgGroup span{font-size:12px;margin-left:10px;font-variant-numeric:tabular-nums}
+#cfgList tbody:is([data-scope-group=input],[data-scope-group=live],[data-scope-group=model]) .cfgGroup td{background:#e8f6f4;color:#07645e;border-color:#d9eeea}
+#cfgList tbody:is([data-scope-group=same],[data-scope-group=archive],[data-scope-group=output],[data-scope-group=source]) .cfgGroup td{background:#f2f5f8;color:var(--dim);border-color:var(--line)}
+#cfgList tbody[data-scope-group=blocked] .cfgGroup td{background:#fff4e8;color:#8c490f}
+#cfgList td[data-latest]{font-variant-numeric:tabular-nums}
+#cfgList .modified [data-latest]{color:#096c67}
+#configPanel[data-mode=review] #cfgList th:last-child{text-align:right}
+#cfgList td[data-route]{text-align:right}
+#configPanel[data-mode=result] #cfgList td[data-route]{text-align:left}
+#cfgList td[data-route=live]{color:#07645e}
+#configPanel[data-mode=review] #cfgList .cfgGroup td{text-align:left}
+@media(max-width:1100px){#cfgDomains button{padding-inline:6px}#configPanel .cfgTools{gap:4px}}
+
+#configPanel[data-mode=edit] #cfgList tr[data-key] td:last-child{color:var(--dim);font-variant-numeric:tabular-nums}
+#configPanel:is([data-mode=review],[data-mode=result]) #cfgList tr.modified td{background:transparent}
+#configPanel:is([data-mode=review],[data-mode=result]) #cfgList tr.modified:hover td{background:#f6f9fb}
+#configPanel[data-mode=review] #cfgList td[data-route=static]{color:var(--dim)}
+#configPanel .cfgFoot #cfgNameBox{flex-shrink:1;min-width:100px;white-space:nowrap}
+#configPanel #cfgNameBox input{min-width:0}
+@media(max-width:1210px){#configPanel #cfgAuth input{width:96px}#configPanel .cfgFoot{gap:6px}}

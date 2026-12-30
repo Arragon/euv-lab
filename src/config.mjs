@@ -83,7 +83,7 @@ export function sourceFields(f){
 }
 export const fields=[...staticFields,...inputs,...outputs,...telemetry]
 export const byId=new Map(fields.map(f=>[f.id,f]))
-export function schema(){return {format:CONFIG,sections,fields:fields.map(f=>({...f,remoteWritable:f.kind==='static'}))}}
+export function schema(){return {format:CONFIG,sections,fields:fields.map(f=>({...f,remoteWritable:f.kind==='static',writeChannel:f.kind==='input'?'actuators':f.kind==='static'?'config':null}))}}
 const prefix=(s,o)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[s+'.'+k,v===0?0:v]))
 export const readings=s=>({...cal,...prefix('inputs',s.inputs),...prefix('output',s.output)})
 export function liveInputs(p,values){
@@ -131,4 +131,23 @@ export function scope(values,selection){
   part.forEach(f=>keys.add(f.id))
  }
  return Object.fromEntries([...keys].map(k=>[k,values[k]]))
+}
+
+// One route per field. Snapshot contents are independent of the write set.
+export function destination(f,context){
+ if(f.kind==='static')return 'static'
+ if(f.kind!=='input')return 'archive'
+ if(context.regression)return context.editable?'model':'archive'
+ if(context.mode==='sim')return 'model'
+ if(context.mode!=='live')return 'archive'
+ const c=context.control
+ return c?.kind==='virtual'||c?.kind==='device'&&c.writable.includes(f.id)?'live':'blocked'
+}
+export function splitSelection(values,current,context){
+ const groups={static:{},model:{},live:{},blocked:{},archive:{},same:{}}
+ for(const [id,value] of Object.entries(checkValues(values))){
+  const route=destination(byId.get(id),context)
+  groups[route!=='archive'&&current[id]===value?'same':route][id]=value
+ }
+ return groups
 }

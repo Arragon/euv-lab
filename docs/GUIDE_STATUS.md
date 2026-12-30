@@ -1,15 +1,15 @@
-# 本地 Agent 指南索引 · 9.4.0
+# 本地 Agent 指南索引 · 9.5.0
 
-本页由 tools/guides.mjs 生成。项目有 136 个纳入跟踪的实现文件。每次变更先读目标指南，更新后运行同步和检查。指纹只判断对应文件是否有变更，内容是否正确仍需对照界面和协议验收。
+本页由 tools/guides.mjs 生成。项目有 138 个纳入跟踪的实现文件。每次变更先读目标指南，更新后运行同步和检查。指纹只判断对应文件是否有变更，内容是否正确仍需对照界面和协议验收。
 
 | 影响范围 | 对应文档 | 文档指纹前 12 位 |
 | --- | --- | --- |
-| 前端部件、导航与交互 | [docs/FRONTEND.md](FRONTEND.md) | 6082b0eb1a97 |
-| 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | 161f44bbeaee |
-| 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | e0526fc44d4f |
-| 物理计算与坐标 | [docs/PHYSICS.md](PHYSICS.md) | a828c308d18a |
-| 配置、参数目录和远程发布 | [docs/CONFIG.md](CONFIG.md) | 9fb47ca69647 |
-| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | 86b5f839859e |
+| 前端部件、导航与交互 | [docs/FRONTEND.md](FRONTEND.md) | 6a771bbc694d |
+| 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | c49c7ad11157 |
+| 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | 3e4350932c40 |
+| 物理计算与坐标 | [docs/PHYSICS.md](PHYSICS.md) | 434fbb70dac4 |
+| 配置、参数目录和远程发布 | [docs/CONFIG.md](CONFIG.md) | 381b36eb6d7e |
+| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | 2661d99642bd |
 
 ## 当前契约
 

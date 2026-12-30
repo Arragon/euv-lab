@@ -1323,7 +1323,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{
     movie.go(ns)
    }
   })
-  controlCenter({icon,notify,save,source:dataDesk.currentSource,
+  controlCenter({icon,notify,save,source:dataDesk.currentSource,prepareWrite:dataDesk.prepareWrite,readback:dataDesk.readback,
    read:()=>({p,r,ns:movie.state?.ns??p.delay*1000}),
    fork:()=>dataDesk.change('sim',true),
    refresh:(next,calibrated)=>{

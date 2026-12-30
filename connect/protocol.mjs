@@ -112,7 +112,8 @@ export function checkFrame(r,f){
   requireThat(new Set(ms.map(m=>m.channel)).size===ms.length,'同一帧含重复通道')
  }
  if(f.actuators!==undefined){
-  shape(f.actuators,'x y z interlock','执行器反馈')
+  shape(f.actuators,'x y z interlock requestId','执行器反馈')
+  if(f.actuators.requestId!==undefined)key(f.actuators.requestId)
   requireThat(['open','blocked','unknown'].includes(f.actuators.interlock)&&['x','y','z'].every(k=>f.actuators[k]===undefined||Number.isFinite(f.actuators[k])),'执行器反馈无效')
  }
  return f
