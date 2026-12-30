@@ -345,4 +345,4 @@ python qa/inspector.py
 
 ## GitHub 交付
 
-目标为 https://github.com/Arragon/euv-lab.git 的 main。每次交付前核对私有状态，合并远端更新，检查源码、离线构建、文档与测试。排除凭证、临时文件及现场数据。直接推送后核对远端提交号，发布版本另在 Releases 上传完整 ZIP 与离线 HTML 并校验。若非私有或权限不足，保留本地提交并报告。
+目标为 https://github.com/Arragon/euv-lab.git 的 main。每次交付前沿用仓库当前可见性，合并远端更新，检查源码、离线构建、文档与测试。排除凭证、临时文件及现场数据。直接推送后核对远端提交号，发布版本另在 Releases 上传完整 ZIP 与离线 HTML 并校验。若权限不足，保留本地提交并报告。

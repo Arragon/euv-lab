@@ -1,7 +1,7 @@
 {
   "version": "9.2.0",
   "files": {
-    "AGENTS.md": "b73b0e095305a052c73e75bce9a5dbcd764126e9eb6180537e18b4de50c43a08",
+    "AGENTS.md": "588e36108a9889031110d6a4f2281bc577447250338ab23127ec32b983b24121",
     "build.mjs": "0bd4d2b2c1a5868f745e9c648a18df688214577189352409a7a3823feecf8c12",
     "connect/compare.mjs": "b0b50c299e6153cc90409115650710fb51264776fb8e7279caba8bdd66e3c81f",
     "connect/fixture.mjs": "ffa9a6572bfd52e8aa931f512bf6f687990b8d4fee14dc6edc78d332c6d4ce00",
@@ -135,6 +135,6 @@
     "DESIGN.md": "3767b1bf43188e4b64b95fe02ff54b18d5e63653115b0acbf5df0c8a987decc4",
     "docs/DATA_CONNECT.md": "289dec55e97573a3eddd25b80054bdc51d81528ba0c96385d66e1da4cb9322be",
     "docs/PHYSICS.md": "c8158bc681491fac2e22d9727302576057a4f34acfb2bd0c3beb21155856cba7",
-    "docs/AGENT_HANDOFF.md": "bd4ccfa58796a8622ccc799c6ba0093cdc8a57044d4610016a1a05f3ef09ab2c"
+    "docs/AGENT_HANDOFF.md": "d25f68ee627eb9c81b974db340472218f35809a5745bcf16aa8d4991c45724be"
   }
 }
