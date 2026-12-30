@@ -44,3 +44,7 @@
 5.3.0 的单发时间轴、三组光路与 +Y 剖面见 docs/PHYSICS.md 第 13 节和 docs/AGENT_HANDOFF.md 末节。工况协议沿用 5.2.0。修改时序、投影及显示层请执行 qa/timeline.py，保持离线文件与网页导出一致。
 
 5.4.0 的入口为 preview/EUV-Lab-Metrology.html 或 /#live。读 docs/AGENT_HANDOFF.md 最后一节、docs/PHYSICS.md 第 14 节。工况沿用 5.2.0。主视图和时间轴的 PCAM、EPD 及功率读数共享 src/live-diagnostics.mjs。修改后同时检查 qa/live.py、qa/metrology.py、qa/timeline.py 和 qa/layers.py。
+
+## GitHub 同步
+
+每次更新完成并验证后，直接将本次变更同步到私人仓库 Arragon/euv-lab 的 main 分支。先核实仓库仍为 private，检查远端更新，禁止强推。版本发布时附完整 ZIP 和离线 HTML。

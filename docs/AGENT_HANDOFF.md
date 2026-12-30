@@ -342,3 +342,7 @@ python qa/inspector.py
 ### 工作区与打包范围
 
 开发工作区可能留有未接入构建的旧三维试验 study/index.html、study/demo.js 和 study/demo.mjs。保留原文件。它们不属于当前工作台、指纹索引或 7.0 源码包。正式入口始终从 study/workbench.html 生成。网关进程级验收可在根目录运行 python qa/gateway.py，使用临时端口与内存数据库。
+
+## GitHub 交付
+
+目标为 https://github.com/Arragon/euv-lab.git 的 main。每次交付前核对私有状态，合并远端更新，检查源码、离线构建、文档与测试。排除凭证、临时文件及现场数据。直接推送后核对远端提交号，发布版本另在 Releases 上传完整 ZIP 与离线 HTML 并校验。若非私有或权限不足，保留本地提交并报告。

@@ -8,7 +8,7 @@
 | 色彩、样式和模板 | [DESIGN.md](../DESIGN.md) | 3767b1bf4318 |
 | 实时、记录、回放和接入 | [docs/DATA_CONNECT.md](DATA_CONNECT.md) | 289dec55e975 |
 | 物理计算与坐标 | [docs/PHYSICS.md](PHYSICS.md) | c8158bc68149 |
-| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | 27398b2ac516 |
+| 开发工作流和版本 | [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md) | bd4ccfa58796 |
 
 ## 当前契约
 
