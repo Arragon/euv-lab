@@ -17,7 +17,7 @@ with sync_playwright() as pm:
   page.screenshot(path='scratch/'+n+'.png')
   print(n,page.inner_text('#mtNote') if page.is_visible('#mtNote') else '',flush=True)
   assert page.evaluate('document.body.scrollWidth<=innerWidth')
-  assert page.locator('dialog').evaluate('d=> d.scrollWidth<=d.clientWidth+1')
+  assert page.locator('dialog[aria-labelledby=dialogTitle]').evaluate('d=> d.scrollWidth<=d.clientWidth+1')
  click('#layoutToggle');click('#metrology');see('mtS')
  init=val()
  click('[data-id=S1]');assert val()!=init
